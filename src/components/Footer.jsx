@@ -35,8 +35,8 @@ export default function Footer() {
           {/* Right - Contact & Copyright */}
           <div className="text-center md:text-right">
             <div className="flex flex-col gap-1 text-sm text-slate-600">
-              <a href="mailto:kgghodadara@gmail.com" className="hover:text-indigo-600">
-                kgghodadara@gmail.com
+              <a href="mailto:techkeyseller@gmail.com" className="hover:text-indigo-600">
+                techkeyseller@gmail.com
               </a>
               <a href="tel:+917623922532" className="hover:text-indigo-600">
                 +91 76239 22532

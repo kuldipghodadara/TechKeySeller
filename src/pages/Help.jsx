@@ -8,8 +8,8 @@ export default function Help() {
         <div className="space-y-8 text-left">
           <div className="border-l-4 border-indigo-600 pl-6">
             <p className="font-semibold text-slate-700 text-lg">Email Support</p>
-            <a href="mailto:kgghodadara@gmail.com" className="text-indigo-600 hover:underline text-xl">
-              kgghodadara@gmail.com
+            <a href="mailto:techkeyseller@gmail.com" className="text-indigo-600 hover:underline text-xl">
+              techkeyseller@gmail.com
             </a>
           </div>
 
