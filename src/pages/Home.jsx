@@ -20,7 +20,7 @@ export default function Home() {
 
           {/* Windows 10/11 64-bit */}
           <a
-            href="https://www.dropbox.com/scl/fi/oedaqmr7n12ifv6ddna2n/TechKey-Seller-Desk-1.0.0.exe?rlkey=4r7ugwxf6r2z5fc4v0jknni4i&st=g55nh5tb&dl=1"
+            href="https://drive.google.com/file/d/1NlB1615ibSJwYI_cHVAUBttfPFGsNgLN/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-white text-slate-900 font-bold px-8 py-4 rounded-2xl hover:bg-slate-100 transition text-lg"
