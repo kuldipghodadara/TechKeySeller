@@ -127,7 +127,7 @@ export default function FlipkartPage() {
       }
 
       const pdfBytes = await finalDoc.save();
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const blob = new Blob([pdfBytes.buffer], { type: "application/pdf" });
       
       setCroppedPdfBlob(blob);
       setTotalLabels(labelCount);
