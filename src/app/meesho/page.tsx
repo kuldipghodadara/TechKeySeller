@@ -150,7 +150,7 @@ export default function MeeshoPage() {
       }
 
       const pdfBytes = await finalDoc.save();
-      const blob = new Blob([pdfBytes.buffer], { type: "application/pdf" });
+      const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
       
       setCroppedPdfBlob(blob);
       setTotalLabels(labelCount);
