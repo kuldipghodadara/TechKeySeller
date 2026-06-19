@@ -62,7 +62,7 @@ export default function PlansPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: idx * 0.1 }}
             whileHover={{ y: -8 }}
-            className={`bg-white p-6 rounded-[2rem] border border-slate-200/80 shadow-md flex flex-col justify-between ${card.color || ""}`}
+            className={`bg-white p-6 rounded-[2rem] border border-slate-200/80 shadow-md flex flex-col justify-between ${card.colors?.border || ""}`}
           >
             <div className="space-y-6">
 
