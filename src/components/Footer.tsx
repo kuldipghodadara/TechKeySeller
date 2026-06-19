@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { KeyRound, Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
@@ -12,8 +13,14 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-secondary text-white shadow-md">
-                <KeyRound size={16} className="rotate-45" />
+              <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="TechKeySeller Logo"
+                  fill
+                  sizes="32px"
+                  className="object-contain"
+                />
               </div>
               <span className="font-extrabold text-lg tracking-tight text-white">
                 TechKeySeller

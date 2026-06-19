@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, KeyRound, ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -28,8 +29,15 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-secondary text-white shadow-md shadow-primary/20 group-hover:scale-105 transition-transform duration-200">
-                <KeyRound size={18} className="rotate-45" />
+              <div className="relative w-9 h-9 group-hover:scale-105 transition-transform duration-200 shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="TechKeySeller Logo"
+                  fill
+                  sizes="36px"
+                  className="object-contain rounded-xl"
+                  priority
+                />
               </div>
               <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
                 TechKeySeller
