@@ -41,7 +41,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-sm">
               <li><Link href="/meesho" className="hover:text-white transition-colors">Meesho PDF Label Cropper</Link></li>
               <li><Link href="/flipkart" className="hover:text-white transition-colors">Flipkart PDF Label Cropper</Link></li>
-              <li><a href="#" className="hover:text-white transition-colors opacity-60 cursor-not-allowed">Amazon Crop (Soon)</a></li>
+              <li><Link href="/amazon" className="hover:text-white transition-colors">Amazon PDF Label Cropper</Link></li>
               <li><a href="#" className="hover:text-white transition-colors opacity-60 cursor-not-allowed">Myntra Crop (Soon)</a></li>
             </ul>
           </div>
@@ -52,7 +52,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-sm text-slate-400">
               <li className="flex items-center gap-2">
                 <Mail size={16} className="text-primary" />
-                <a href="mailto:support@techkeyseller.com" className="hover:text-white transition-colors">support@techkeyseller.com</a>
+                <a href="mailto:techkeyseller@gmail.com" className="hover:text-white transition-colors">techkeyseller@gmail.com</a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={16} className="text-primary" />

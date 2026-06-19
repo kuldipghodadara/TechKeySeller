@@ -303,8 +303,8 @@ export default function HomePage() {
                   amazon
                 </div>
               ),
-              route: "#",
-              available: false,
+              route: "/amazon",
+              available: true,
               bullets: [
                 { text: "7 Days Free trial.", type: "trial" },
                 { text: "Bulk Order Process.", type: "process" },

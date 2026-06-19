@@ -21,7 +21,7 @@ export default function RefundsPage() {
 
         <h3 className="text-lg font-bold text-slate-900">3. Contacting support for refund</h3>
         <p>
-          To submit a request, please contact our support team at <a href="mailto:support@techkeyseller.com" className="text-primary hover:underline">support@techkeyseller.com</a> with your transaction receipt, registered email, and a description of the technical error.
+          To submit a request, please contact our support team at <a href="mailto:techkeyseller@gmail.com" className="text-primary hover:underline">techkeyseller@gmail.com</a> with your transaction receipt, registered email, and a description of the technical error.
         </p>
       </section>
     </div>

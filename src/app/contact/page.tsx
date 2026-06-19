@@ -92,8 +92,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email Address</h4>
-                  <a href="mailto:support@techkeyseller.com" className="text-sm font-bold text-slate-700 hover:text-primary transition-colors mt-0.5 block">
-                    support@techkeyseller.com
+                  <a href="mailto:techkeyseller@gmail.com" className="text-sm font-bold text-slate-700 hover:text-primary transition-colors mt-0.5 block">
+                    techkeyseller@gmail.com
                   </a>
                 </div>
               </div>

@@ -4,8 +4,8 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { PDFDocument } from "pdf-lib";
-import { 
-  Upload, FileText, Trash2, CheckCircle2, 
+import {
+  Upload, FileText, Trash2, CheckCircle2,
   RefreshCw, FileDown, Crop, ArrowRight,
   Download, Settings, Layers, HelpCircle,
   Sparkles
@@ -75,7 +75,6 @@ export default function FlipkartPage() {
     setFiles(prev => prev.filter((_, i) => i !== index));
   };
 
-  // Perform PDF Crop
   const handleCrop = async () => {
     if (files.length === 0) {
       toast.warning("⚠ Invalid PDF: Please upload at least one PDF file.");
@@ -89,35 +88,56 @@ export default function FlipkartPage() {
       const messages = [
         { msg: "Uploading PDF...", progress: 20 },
         { msg: "Processing PDF...", progress: 40 },
-        { msg: "Cropping Pages...", progress: 70 },
+        { msg: "Cropping Labels...", progress: 70 },
         { msg: "Preparing Download...", progress: 90 },
       ];
 
-      // Step-by-step progress UI simulation
       for (const item of messages) {
         setLoaderMessage(item.msg);
         setLoaderProgress(item.progress);
-        await new Promise(r => setTimeout(r, 600));
+        await new Promise((r) => setTimeout(r, 600));
       }
 
-      // PDF crop logic (Identical DIM parameters as Meesho instruction)
       const finalDoc = await PDFDocument.create();
       let labelCount = 0;
 
       for (const file of files) {
         const arrayBuffer = await file.arrayBuffer();
         const srcDoc = await PDFDocument.load(arrayBuffer);
-        const pageIndices = srcDoc.getPageIndices();
 
-        for (const pageIdx of pageIndices) {
-          const [copiedPage] = await finalDoc.copyPages(srcDoc, [pageIdx]);
-          const { height } = copiedPage.getSize();
-          
-          // Crop configuration
-          const DIM = 600.36;
-          copiedPage.setCropBox(0, height - DIM, DIM, DIM);
-          
-          finalDoc.addPage(copiedPage);
+        for (const page of srcDoc.getPages()) {
+          const { width, height } = page.getSize();
+
+          /**
+           * Flipkart Label Area
+           * Matches uploaded sample PDF
+           */
+
+          const cropX = 178;
+          const cropWidth = 240;
+
+          const cropHeight = 385;
+          const cropY = height - cropHeight;
+
+          const embeddedPage = await finalDoc.embedPage(page, {
+            left: cropX,
+            right: cropX + cropWidth,
+            bottom: cropY,
+            top: height - 20,
+          });
+
+          const newPage = finalDoc.addPage([
+            cropWidth,
+            cropHeight,
+          ]);
+
+          newPage.drawPage(embeddedPage, {
+            x: 0,
+            y: 0,
+            width: cropWidth,
+            height: cropHeight,
+          });
+
           labelCount++;
         }
       }
@@ -127,21 +147,30 @@ export default function FlipkartPage() {
       }
 
       const pdfBytes = await finalDoc.save();
-      const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-      
+
+      const blob = new Blob([pdfBytes as any], {
+        type: "application/pdf",
+      });
+
       setCroppedPdfBlob(blob);
       setTotalLabels(labelCount);
+
       setLoaderMessage("Download Ready");
       setLoaderProgress(100);
-      
-      await new Promise(r => setTimeout(r, 400));
+
+      await new Promise((r) => setTimeout(r, 400));
+
       setProcessState("completed");
       toast.success("✅ PDF Cropped Successfully");
-
     } catch (err: any) {
-      console.error("Flipkart processing failed:", err);
+      console.error(err);
+
       setProcessState("idle");
-      toast.error(`❌ Processing Failed: ${err.message || "An unexpected error occurred."}`);
+
+      toast.error(
+        `❌ Processing Failed: ${err.message || "An unexpected error occurred."
+        }`
+      );
     }
   };
 
@@ -170,7 +199,7 @@ export default function FlipkartPage() {
 
   return (
     <div className="space-y-12 max-w-4xl mx-auto">
-      
+
       {/* 1. HERO SECTION */}
       <section className="text-center space-y-4">
         <motion.div
@@ -217,9 +246,9 @@ export default function FlipkartPage() {
 
       {/* 3. CORE TOOL CONTAINER */}
       <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-6 sm:p-10 relative overflow-hidden">
-        
+
         <AnimatePresence mode="wait">
-          
+
           {/* STATE A: IDLE (Upload Form) */}
           {processState === "idle" && (
             <motion.div
@@ -236,11 +265,10 @@ export default function FlipkartPage() {
                 onDragLeave={handleDrag}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${
-                  isDragActive 
-                    ? "border-blue-500 bg-blue-500/5 scale-[0.99]" 
-                    : "border-slate-300 hover:border-blue-500 hover:bg-slate-50"
-                }`}
+                className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
+                  ? "border-blue-500 bg-blue-500/5 scale-[0.99]"
+                  : "border-slate-300 hover:border-blue-500 hover:bg-slate-50"
+                  }`}
               >
                 <input
                   type="file"
@@ -250,11 +278,11 @@ export default function FlipkartPage() {
                   multiple
                   className="hidden"
                 />
-                
+
                 <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center shadow-inner">
                   <Upload size={28} />
                 </div>
-                
+
                 <div className="space-y-1">
                   <p className="text-base font-bold text-slate-800">
                     Drag & drop your PDF label files here
@@ -263,7 +291,7 @@ export default function FlipkartPage() {
                     or click to browse your local device
                   </p>
                 </div>
-                
+
                 <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
                   Supports multiple PDF documents
                 </span>
@@ -340,7 +368,7 @@ export default function FlipkartPage() {
                   {loaderMessage}
                 </h3>
                 <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative border border-slate-200/50">
-                  <motion.div 
+                  <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${loaderProgress}%` }}
                     className="h-full bg-gradient-to-r from-blue-600 to-indigo-600"
@@ -452,8 +480,8 @@ export default function FlipkartPage() {
               desc: "Sort labels dynamically by SKU categories, separate multi-orders and packing parameters."
             }
           ].map((item, idx) => (
-            <div 
-              key={idx} 
+            <div
+              key={idx}
               className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between"
             >
               <div>
@@ -478,7 +506,7 @@ export default function FlipkartPage() {
             Download our lightweight desktop application to crop and process Flipkart shipping labels offline in bulk.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button 
+            <button
               onClick={() => {
                 toast.success("✅ Download Started: techkeyseller_flipkart_cropper.exe");
                 toast.info("ℹ Starting client package installer download...");
