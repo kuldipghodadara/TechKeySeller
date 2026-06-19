@@ -497,7 +497,7 @@ export default function FlipkartPage() {
       </section>
 
       {/* DESKTOP APPLICATION MOCKUP */}
-      <section className="relative glass border border-slate-200/50 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden flex flex-col lg:flex-row gap-8 items-center">
+      {/*    <section className="relative glass border border-slate-200/50 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden flex flex-col lg:flex-row gap-8 items-center">
         <div className="flex-1 space-y-4 text-left">
           <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
             Flipkart Invoice Cropper Desktop
@@ -518,7 +518,6 @@ export default function FlipkartPage() {
           </div>
         </div>
 
-        {/* Windows Mockup */}
         <div className="flex-1 w-full max-w-md bg-slate-950 rounded-2xl border border-slate-800 p-2 shadow-2xl relative">
           <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-slate-900/60">
             <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
@@ -537,6 +536,7 @@ export default function FlipkartPage() {
             </div>
           </div>
         </div>
-      </section>    </div>
+      </section>   */}
+    </div>
   );
 }

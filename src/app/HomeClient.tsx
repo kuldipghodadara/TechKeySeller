@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
+import { platforms } from "@/config/platforms";
 import { 
   Zap, Crop, Download, ArrowUpDown, Truck, 
   FileSpreadsheet, Layers, Activity, Users, 
@@ -271,111 +273,29 @@ export default function HomePage() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
         >
-          {[
-            {
-              name: "Flipkart",
-              color: "border-t-4 border-t-blue-500",
-              logo: (
-                <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-2xl shadow-sm border border-blue-100 select-none">
-                  F
-                </div>
-              ),
-              route: "/flipkart",
-              available: true,
-              bullets: [
-                { text: "7 Days Free trial.", type: "trial" },
-                { text: "Bulk Order Process.", type: "process" },
-                { text: "Process IMEI Orders.", type: "imei" },
-                { text: "SKU Wise labels.", type: "sku" },
-                { text: "Courier Company Wise.", type: "courier" },
-                { text: "Bulk Inward Quality.", type: "inward" },
-                { text: "Bulk Lost Quality.", type: "lost" },
-                { text: "Courier Company Wise.", type: "courier" },
-                { text: "100% data privacy.", type: "privacy" },
-                { text: "Multi PC Support.", type: "support" }
-              ]
-            },
-            {
-              name: "Amazon Flex",
-              color: "border-t-4 border-t-amber-500",
-              logo: (
-                <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center font-extrabold text-xl shadow-sm border border-amber-100 select-none">
-                  amazon
-                </div>
-              ),
-              route: "/amazon",
-              available: true,
-              bullets: [
-                { text: "7 Days Free trial.", type: "trial" },
-                { text: "Bulk Order Process.", type: "process" },
-                { text: "MSKU On labels.", type: "msku" },
-                { text: "Order ID On labels.", type: "orderid" },
-                { text: "Product Full Name On labels.", type: "fullname" },
-                { text: "SKU Wise labels.", type: "sku" },
-                { text: "Separate Gift labels.", type: "gift" },
-                { text: "Custom Box Setting.", type: "box" },
-                { text: "100% data privacy.", type: "privacy" },
-                { text: "Multi PC Support.", type: "support" }
-              ]
-            },
-            {
-              name: "Myntra",
-              color: "border-t-4 border-t-pink-500",
-              logo: (
-                <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-2xl shadow-sm border border-rose-100 select-none">
-                  M
-                </div>
-              ),
-              route: "#",
-              available: false,
-              bullets: [
-                { text: "7 Days Free trial.", type: "trial" },
-                { text: "Bulk Order Process.", type: "process" },
-                { text: "SKU On labels.", type: "sku" },
-                { text: "Split Multi Order.", type: "split" },
-                { text: "Process Selected Orders Only.", type: "selected" },
-                { text: "SKU Wise labels.", type: "sku" },
-                { text: "Get Summary File(.CSV).", type: "csv" },
-                { text: "Custom Box Setting.", type: "box" },
-                { text: "100% data privacy.", type: "privacy" },
-                { text: "Multi PC Support.", type: "support" }
-              ]
-            },
-            {
-              name: "Meesho",
-              color: "border-t-4 border-t-pink-600",
-              logo: (
-                <div className="w-16 h-16 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center font-black text-lg shadow-sm border border-pink-100 select-none">
-                  meesho
-                </div>
-              ),
-              route: "/meesho",
-              available: true,
-              bullets: [
-                { text: "7 Days Free trial.", type: "trial" },
-                { text: "Remove Blank Page From PDF.", type: "blank" },
-                { text: "SKU Wise labels.", type: "sku" },
-                { text: "Multi File Process.", type: "multifile" },
-                { text: "Courier Company Wise.", type: "courier" },
-                { text: "Add Bookmark On Pdf.", type: "bookmark" },
-                { text: "Get Order & AWS File(.CSV).", type: "aws" },
-                { text: "Get Summary File(.CSV).", type: "csv" },
-                { text: "100% data privacy.", type: "privacy" },
-                { text: "Single PC Support.", type: "support" }
-              ]
-            }
-          ].map((card, idx) => (
+          {platforms.map((card, idx) => (
             <motion.div
               key={idx}
               variants={itemVariants}
               whileHover={{ y: -8 }}
-              className={`bg-white p-8 rounded-[2rem] border border-slate-200/80 shadow-md flex flex-col justify-between ${card.color}`}
+              className={`bg-white p-8 rounded-[2rem] border border-slate-200/80 shadow-md flex flex-col justify-between ${card.colors.border}`}
             >
               <div className="space-y-6">
                 
                 {/* Logo and Name */}
                 <div className="flex flex-col items-center text-center space-y-4">
-                  {card.logo}
+                  <div className="relative w-full h-24 flex items-center justify-center select-none">
+                    <div className="relative w-32 h-20">
+                      <Image
+                        src={card.logoSrc}
+                        alt={card.name}
+                        fill
+                        sizes="128px"
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
+                  </div>
                   <h3 className="text-xl font-extrabold text-slate-800 tracking-tight">
                     {card.name}
                   </h3>
@@ -383,7 +303,7 @@ export default function HomePage() {
 
                 {/* Features List */}
                 <ul className="space-y-2.5 text-xs font-semibold text-slate-600 pl-2">
-                  {card.bullets.map((bullet, bIdx) => (
+                  {card.homeBullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="flex items-center gap-2">
                       <span className="text-slate-400 shrink-0 select-none font-sans">•</span>
                       <span>{bullet.text}</span>
@@ -400,14 +320,20 @@ export default function HomePage() {
                     import("sonner").then(({ toast }) => {
                       toast.success(`✅ Client download started for ${card.name}!`);
                       toast.info("ℹ Starting client package installer download...");
+                      window.open(card.downloadUrl || "YOUR_SERVER_URL_HERE", "_blank");
                     });
                   }}
-                  className="text-primary hover:text-secondary transition-colors cursor-pointer"
+                  disabled={card.name !== "Meesho"}
+                  className={`transition-colors ${
+                    card.name !== "Meesho"
+                      ? "opacity-50 cursor-not-allowed text-primary/50"
+                      : "text-primary hover:text-secondary cursor-pointer"
+                  }`}
                 >
                   Download Now
                 </button>
                 <span className="text-slate-300 font-normal">|</span>
-                {card.available ? (
+                {card.isReadMoreActive ? (
                   <Link 
                     href={card.route} 
                     className="text-primary hover:text-secondary transition-colors"

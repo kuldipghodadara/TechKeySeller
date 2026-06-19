@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { PDFDocument } from "pdf-lib";
 import { useQuery } from "@tanstack/react-query";
-import { 
-  Upload, FileText, Trash2, CheckCircle2, 
+import {
+  Upload, FileText, Trash2, CheckCircle2,
   ArrowRight, RefreshCw, AlertCircle, FileDown,
   Crop, Download, Settings, Layers, HelpCircle,
   ChevronDown, ChevronUp, Sparkles, Check
@@ -135,11 +135,11 @@ export default function MeeshoPage() {
         for (const pageIdx of pageIndices) {
           const [copiedPage] = await finalDoc.copyPages(srcDoc, [pageIdx]);
           const { height } = copiedPage.getSize();
-          
+
           // Crop configuration
           const DIM = 600.36;
           copiedPage.setCropBox(0, height - DIM, DIM, DIM);
-          
+
           finalDoc.addPage(copiedPage);
           labelCount++;
         }
@@ -151,12 +151,12 @@ export default function MeeshoPage() {
 
       const pdfBytes = await finalDoc.save();
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-      
+
       setCroppedPdfBlob(blob);
       setTotalLabels(labelCount);
       setLoaderMessage("Download Ready");
       setLoaderProgress(100);
-      
+
       await new Promise(r => setTimeout(r, 400));
       setProcessState("completed");
       toast.success("✅ PDF Cropped Successfully");
@@ -193,7 +193,7 @@ export default function MeeshoPage() {
 
   return (
     <div className="space-y-12 max-w-4xl mx-auto">
-      
+
       {/* 1. HERO SECTION */}
       <section className="text-center space-y-4">
         <motion.div
@@ -240,9 +240,9 @@ export default function MeeshoPage() {
 
       {/* 3. CORE TOOL CONTAINER */}
       <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-6 sm:p-10 relative overflow-hidden">
-        
+
         <AnimatePresence mode="wait">
-          
+
           {/* STATE A: IDLE (Upload Form) */}
           {processState === "idle" && (
             <motion.div
@@ -259,11 +259,10 @@ export default function MeeshoPage() {
                 onDragLeave={handleDrag}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${
-                  isDragActive 
-                    ? "border-pink-500 bg-pink-500/5 scale-[0.99]" 
+                className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
+                    ? "border-pink-500 bg-pink-500/5 scale-[0.99]"
                     : "border-slate-300 hover:border-pink-500 hover:bg-slate-50"
-                }`}
+                  }`}
               >
                 <input
                   type="file"
@@ -273,11 +272,11 @@ export default function MeeshoPage() {
                   multiple
                   className="hidden"
                 />
-                
+
                 <div className="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center shadow-inner">
                   <Upload size={28} />
                 </div>
-                
+
                 <div className="space-y-1">
                   <p className="text-base font-bold text-slate-800">
                     Drag & drop your PDF label files here
@@ -286,7 +285,7 @@ export default function MeeshoPage() {
                     or click to browse your local device
                   </p>
                 </div>
-                
+
                 <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
                   Supports multiple PDF documents
                 </span>
@@ -363,7 +362,7 @@ export default function MeeshoPage() {
                   {loaderMessage}
                 </h3>
                 <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative border border-slate-200/50">
-                  <motion.div 
+                  <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${loaderProgress}%` }}
                     className="h-full bg-gradient-to-r from-pink-500 to-purple-600"
@@ -475,8 +474,8 @@ export default function MeeshoPage() {
               desc: "Process files from multiple different seller accounts simultaneously without crossing data inputs."
             }
           ].map((item, idx) => (
-            <div 
-              key={idx} 
+            <div
+              key={idx}
               className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between"
             >
               <div>
@@ -501,10 +500,11 @@ export default function MeeshoPage() {
             Prefer an offline solution? Download our lightweight desktop utility client. Drag and drop PDF label sheets instantly right from your Windows desktop.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button 
+            <button
               onClick={() => {
                 toast.success("✅ Download Started: techkeyseller_meesho_cropper.exe");
                 toast.info("ℹ Starting client package installer download...");
+                window.open("YOUR_SERVER_URL_HERE", "_blank"); // PASTE YOUR ORIGINAL SERVER URL HERE
               }}
               className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
             >
@@ -556,11 +556,10 @@ export default function MeeshoPage() {
             });
 
             return (
-              <div 
+              <div
                 key={plan.id}
-                className={`bg-white rounded-[2rem] p-6 border transition-all duration-300 flex flex-col justify-between hover:shadow-xl ${
-                  plan.is_active ? "border-slate-200/80 shadow-sm" : "border-slate-200/40 opacity-70"
-                }`}
+                className={`bg-white rounded-[2rem] p-6 border transition-all duration-300 flex flex-col justify-between hover:shadow-xl ${plan.is_active ? "border-slate-200/80 shadow-sm" : "border-slate-200/40 opacity-70"
+                  }`}
               >
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
@@ -590,50 +589,31 @@ export default function MeeshoPage() {
 
                   {/* Features List */}
                   <div>
-                    <button
-                      onClick={() => setExpandedPlanId(isExpanded ? null : plan.id)}
-                      className="w-full flex items-center justify-between text-[11px] font-bold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-wider py-1.5 cursor-pointer"
-                    >
-                      <span>Show Included Features</span>
-                      {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <ul className="space-y-2 pt-2">
-                            {plan.features.map((feat, fIdx) => (
-                              <li key={fIdx} className="flex items-center gap-2 text-xs text-slate-600 font-medium">
-                                <Check size={12} className="text-emerald-500 shrink-0" />
-                                <span>{feat}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider py-1.5 mb-1">
+                      Included Features
+                    </span>
+                    <ul className="space-y-2">
+                      {plan.features.map((feat, fIdx) => (
+                        <li key={fIdx} className="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                          <Check size={12} className="text-emerald-500 shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2">
-                  <button
+                  {/*     <button
                     onClick={() => {
                       setDownloadingPlanId(plan.id);
                       setTimeout(() => {
                         setDownloadingPlanId(null);
                         toast.success("✅ Free trial download started!");
-                        // Mock invoice/link download
+                        // Trigger file download using server URL
                         const el = document.createElement("a");
-                        const file = new Blob([
-                          `TechKeySeller Client Receipt\n============================\nPlan Name: ${plan.name.toUpperCase()}\nPrice: ${formattedPrice}\nDuration: ${plan.duration} Months\n`
-                        ], { type: 'text/plain' });
-                        el.href = URL.createObjectURL(file);
-                        el.download = `TechKeySeller_${plan.name}_Trial.txt`;
+                        el.href = "YOUR_SERVER_URL_HERE"; // PASTE YOUR ORIGINAL SERVER URL HERE
+                        el.target = "_blank";
                         document.body.appendChild(el);
                         el.click();
                         document.body.removeChild(el);
@@ -645,13 +625,8 @@ export default function MeeshoPage() {
                     {isDownloading ? (
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     ) : "Try For Free"}
-                  </button>
-                  <button
-                    onClick={() => setExpandedPlanId(isExpanded ? null : plan.id)}
-                    className="w-full bg-slate-50 hover:bg-slate-100 text-slate-600 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center"
-                  >
-                    {isExpanded ? "Hide Details" : "Read More"}
-                  </button>
+                  </button> */}
+
                 </div>
               </div>
             );

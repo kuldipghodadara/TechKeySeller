@@ -15,6 +15,7 @@ const navItems = [
   { name: "Plans", href: "/plans" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
+  { name: "Download", href: "/download" },
 ];
 
 export default function Navbar() {
@@ -46,14 +47,14 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-2 xl:gap-6">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="relative px-3 py-2 text-sm font-medium transition-colors hover:text-primary text-slate-600"
+                  className="relative px-1.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors hover:text-primary text-slate-600 whitespace-nowrap"
                 >
                   <span>{item.name}</span>
                   {isActive && (
@@ -69,12 +70,12 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center shrink-0">
             <Link href="/plans">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 cursor-pointer"
+                className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 cursor-pointer whitespace-nowrap"
               >
                 Start Free Trial
                 <ArrowRight size={14} />
@@ -83,7 +84,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile hamburger button */}
-          <div className="flex md:hidden">
+          <div className="flex lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none transition-colors"
@@ -106,7 +107,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 top-16 bg-slate-900/20 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 top-16 bg-slate-900/20 backdrop-blur-sm z-40 lg:hidden"
             />
             {/* Menu Drawer */}
             <motion.div
@@ -114,7 +115,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-16 bottom-0 w-80 max-w-full bg-white shadow-2xl z-50 md:hidden border-l border-slate-100 flex flex-col p-6"
+              className="fixed right-0 top-16 bottom-0 w-80 max-w-full bg-white shadow-2xl z-50 lg:hidden border-l border-slate-100 flex flex-col p-6"
             >
               <div className="flex flex-col gap-4 flex-1">
                 {navItems.map((item) => {

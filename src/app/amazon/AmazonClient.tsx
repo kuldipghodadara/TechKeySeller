@@ -237,8 +237,8 @@ export default function AmazonPage() {
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
-                    ? "border-amber-500 bg-amber-500/5 scale-[0.99]"
-                    : "border-slate-300 hover:border-amber-500 hover:bg-slate-50"
+                  ? "border-amber-500 bg-amber-500/5 scale-[0.99]"
+                  : "border-slate-300 hover:border-amber-500 hover:bg-slate-50"
                   }`}
               >
                 <input
@@ -454,7 +454,7 @@ export default function AmazonPage() {
       </section>
 
       {/* 5. OFFLINE APP CTA SECTION */}
-      <section className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+      {/*    <section className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
         <div className="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="space-y-4 max-w-xl text-left">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-400 text-xs font-bold uppercase tracking-wide">
@@ -494,7 +494,6 @@ export default function AmazonPage() {
             <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
           </div>
 
-          {/* Mock Console */}
           <div className="font-mono text-[9px] text-slate-400 space-y-1">
             <p className="text-slate-500">&gt; npm run start</p>
             <p className="text-amber-400">Loading labels...</p>
@@ -506,7 +505,7 @@ export default function AmazonPage() {
             v1.2.0-stable
           </div>
         </div>
-      </section>
+      </section> */}
 
     </div>
   );
