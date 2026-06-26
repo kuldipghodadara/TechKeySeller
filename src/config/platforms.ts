@@ -4,7 +4,7 @@ export const platforms = [
     name: "Meesho",
     desktopName: "Meesho Desktop",
     logoSrc: "/Meesho_Logo_Full.png",
-    downloadUrl: "https://drive.google.com/file/d/1a7oHg9MFmkvwNyuAlcy9snoDcxLg6OTm/view?usp=sharing",
+    downloadUrl: "https://drive.google.com/file/d/17foluR-AK_gOy_Jkg_eJvkh4R5-teq6m/view?usp=sharing",
     isDownloadActive: true,
     isReadMoreActive: true,
     route: "/meesho/read-more",
