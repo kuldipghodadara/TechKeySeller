@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, KeyRound, ArrowRight } from "lucide-react";
+import { Menu, X, KeyRound, ArrowRight, User, LogOut } from "lucide-react";
 import Image from "next/image";
 
 const navItems = [
@@ -21,7 +22,13 @@ const navItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-
+  const { user, logout } = useAuth();
+  
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  
+  useEffect(() => {
+    setIsLoggedIn(!!user || !!localStorage.getItem("techkey_token"));
+  }, [user]);
   return (
     <header className="sticky top-0 z-50 w-full glass border-b border-slate-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,17 +77,43 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center shrink-0">
-            <Link href="/plans">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 cursor-pointer whitespace-nowrap"
-              >
-                Start Free Trial
-                <ArrowRight size={14} />
-              </motion.button>
-            </Link>
+          <div className="hidden lg:flex items-center shrink-0 gap-3">
+            {!isLoggedIn ? (
+              <>
+                <Link href="/login">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                  >
+                    Login
+                    <ArrowRight size={14} />
+                  </motion.button>
+                </Link>
+              </>
+            ) : (
+              <div className="hidden md:flex items-center gap-4">
+                <Link 
+                  href="/profile"
+                  className="flex items-center gap-3 bg-slate-50 border border-slate-200 pl-2 pr-4 py-1.5 rounded-full hover:bg-slate-100 hover:border-slate-300 transition-all group"
+                >
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white shadow-sm group-hover:shadow-md transition-shadow">
+                    <User size={16} />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-xs font-bold text-slate-800 leading-none">{user?.seller_name || user?.mobile || "My Profile"}</span>
+                    <span className="text-[10px] font-semibold text-primary/80 uppercase tracking-wide mt-0.5">{user?.plan || 'Free'} Plan</span>
+                  </div>
+                </Link>
+                <button 
+                  onClick={logout}
+                  className="flex items-center gap-2 text-slate-500 hover:text-red-500 font-semibold text-sm transition-colors"
+                >
+                  <LogOut size={16} />
+                  Logout
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Mobile hamburger button */}
@@ -139,12 +172,31 @@ export default function Navbar() {
               </div>
 
               <div className="pt-6 border-t border-slate-100">
-                <Link href="/plans" onClick={() => setIsOpen(false)}>
-                  <button className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-secondary text-white py-3.5 rounded-2xl text-base font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
-                    Start Free Trial
-                    <ArrowRight size={18} />
-                  </button>
-                </Link>
+                {!isLoggedIn ? (
+                  <div className="space-y-3">
+                    <Link href="/login" onClick={() => setIsOpen(false)}>
+                      <button className="w-full flex items-center justify-center bg-slate-100 text-slate-700 py-3.5 rounded-2xl text-base font-bold hover:bg-slate-200 transition-all">
+                        Login
+                      </button>
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <Link href="/profile" onClick={() => setIsOpen(false)} className="block bg-slate-50 p-4 rounded-xl border border-slate-100 text-center hover:bg-slate-100 transition-colors">
+                      <p className="font-bold text-slate-800">{user?.seller_name || "My Profile"}</p>
+                      <p className="text-xs text-slate-500">Plan: {user?.plan || "Free"}</p>
+                    </Link>
+                    <button
+                      onClick={() => {
+                        logout();
+                        setIsOpen(false);
+                      }}
+                      className="w-full flex items-center justify-center gap-2 bg-rose-50 text-rose-600 py-3.5 rounded-2xl text-base font-bold hover:bg-rose-100 transition-colors"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
               </div>
             </motion.div>
           </>

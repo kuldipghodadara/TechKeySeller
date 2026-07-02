@@ -10,8 +10,11 @@ import {
   Download, Settings, Layers, HelpCircle,
   Sparkles
 } from "lucide-react";
+import { useFeatureAccess } from "@/hooks/useFeatureAccess";
+import { FEATURES, FeatureKey } from "@/constants/features";
 
 export default function AmazonPage() {
+  const { checkAccess } = useFeatureAccess();
   const [files, setFiles] = useState<File[]>([]);
   const [isDragActive, setIsDragActive] = useState(false);
   const [processState, setProcessState] = useState<"idle" | "processing" | "completed">("idle");
@@ -417,31 +420,40 @@ export default function AmazonPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
+          {([] as {title: string, desc: string, feature: FeatureKey}[]).concat([
             {
               title: "Extract Labels Only",
-              desc: "Automatically filter out the invoice pages, keeping only the AWB shipping label pages to print."
+              desc: "Automatically filter out the invoice pages, keeping only the AWB shipping label pages to print.",
+              feature: FEATURES.CROP
             },
             {
               title: "Single / Bulk Process",
-              desc: "Upload one PDF containing multiple orders or multiple files at once. All labels are merged into one file."
+              desc: "Upload one PDF containing multiple orders or multiple files at once. All labels are merged into one file.",
+              feature: FEATURES.HIGH_QTY
             },
             {
               title: "100% Privacy Secured",
-              desc: "Data processes entirely client-side. Your label PDFs never leave your browser or visit any remote servers."
+              desc: "Data processes entirely client-side. Your label PDFs never leave your browser or visit any remote servers.",
+              feature: FEATURES.CROP
             },
             {
               title: "A6 Size Printer Ready",
-              desc: "Discards the unnecessary A4 invoice page so you can print directly onto 4x6 thermal tags."
+              desc: "Discards the unnecessary A4 invoice page so you can print directly onto 4x6 thermal tags.",
+              feature: FEATURES.CROP
             }
-          ].map((item, idx) => (
+          ]).map((item, idx) => (
             <div
               key={idx}
-              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between"
+              onClick={() => {
+                if (checkAccess(item.feature)) {
+                  toast.success(`${item.title} logic will be executed here!`);
+                }
+              }}
+              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md hover:border-amber-500/30 transition-all group"
             >
               <div>
-                <h3 className="font-bold text-slate-800 mb-1 flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-amber-500" />
+                <h3 className="font-bold text-slate-800 mb-1 flex items-center gap-2 group-hover:text-amber-600 transition-colors">
+                  <div className="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform" />
                   {item.title}
                 </h3>
                 <p className="text-xs font-semibold text-slate-500 leading-relaxed">

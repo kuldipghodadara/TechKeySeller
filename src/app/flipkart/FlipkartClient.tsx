@@ -10,8 +10,11 @@ import {
   Download, Settings, Layers, HelpCircle,
   Sparkles
 } from "lucide-react";
+import { useFeatureAccess } from "@/hooks/useFeatureAccess";
+import { FeatureKey } from "@/constants/features";
 
 export default function FlipkartPage() {
+  const { checkAccess } = useFeatureAccess();
   const [files, setFiles] = useState<File[]>([]);
   const [isDragActive, setIsDragActive] = useState(false);
   const [processState, setProcessState] = useState<"idle" | "processing" | "completed">("idle");
@@ -462,33 +465,42 @@ export default function FlipkartPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
+          {([] as {title: string, desc: string, feature: FeatureKey}[]).concat([
             {
               title: "Bulk Order Process",
-              desc: "Process all of your picklists in bulk with a single click in a matter of minutes."
+              desc: "Process all of your picklists in bulk with a single click in a matter of minutes.",
+              feature: "high_qty"
             },
             {
               title: "Bulk Create Picklist",
-              desc: "Generate all pickup lists based on order tags with a single click."
+              desc: "Generate all pickup lists based on order tags with a single click.",
+              feature: "high_qty"
             },
             {
               title: "Process IMEI Orders",
-              desc: "Software will automatically retrieve and match IMEI numbers to electronic items."
+              desc: "Software will automatically retrieve and match IMEI numbers to electronic items.",
+              feature: "sort_sku"
             },
             {
               title: "SKU Wise labels",
-              desc: "Sort labels dynamically by SKU categories, separate multi-orders and packing parameters."
+              desc: "Sort labels dynamically by SKU categories, separate multi-orders and packing parameters.",
+              feature: "sort_sku"
             }
-          ].map((item, idx) => (
+          ]).map((item, idx) => (
             <div
               key={idx}
-              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between"
+              onClick={() => {
+                if (checkAccess(item.feature)) {
+                  toast.success(`${item.title} logic will be executed here!`);
+                }
+              }}
+              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md hover:border-blue-500/30 transition-all group"
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold mb-4">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold mb-4 group-hover:scale-110 transition-transform">
                   {idx + 1}
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2 text-base leading-tight">{item.title}</h3>
+                <h3 className="font-bold text-slate-900 mb-2 text-base leading-tight group-hover:text-blue-600 transition-colors">{item.title}</h3>
                 <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.desc}</p>
               </div>
             </div>
