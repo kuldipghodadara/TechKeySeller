@@ -2,10 +2,16 @@ import TermsClient from "./TermsClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - TechKeySeller",
+  title: "Terms of Service | TechKeySeller",
   description:
-    "Read the terms of service and conditions for using TechKeySeller's marketplace automation tools.",
-  keywords: "terms of service, terms and conditions, terms of use",
+    "Read the terms of service and conditions for using TechKeySeller's marketplace automation tools. Secure data, 24*7 support, transparent terms.",
+  keywords: "terms of service, terms and conditions, terms of use, techkeyseller terms, secure data, 24*7 support, meesho page crop, text invoice free, sorting, excel report seller wise",
+  category: "E-commerce Automation Tool",
+  openGraph: {
+    title: "Terms of Service | TechKeySeller",
+    description: "Read the terms of service and conditions for using TechKeySeller's marketplace automation tools.",
+    images: ["/api/og?title=Terms%20of%20Service%20%7C%20TechKeySeller"],
+  },
 };
 
 export default function Page() {

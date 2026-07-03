@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -16,11 +16,57 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0f172a",
+};
+
 export const metadata: Metadata = {
-  title: "TechKeySeller - Automate Your Marketplace Operations",
+  title: {
+    template: "%s | TechKeySeller - Automate Your Marketplace Operations",
+    default: "TechKeySeller - Automate Your Marketplace Operations",
+  },
   description:
-    "Process, Crop, Download & Manage thousands of Meesho and Flipkart marketplace orders in seconds. The ultimate automated tool for Indian e-commerce sellers.",
-  keywords: "meesho, flipkart, pdf cropper, label crop, label download, courier sort, sku sort, seller tool, e-commerce automation",
+    "Process, Crop, Download & Manage thousands of Meesho and Flipkart marketplace orders in seconds. The ultimate automated tool for Indian e-commerce sellers with secure data, excel report seller wise, sorting, and 24*7 support.",
+  keywords: "meesho page crop, text invoice free, sorting, high qty, excel report seller wise, 7 day free, login, register, secure data, 24*7 support, meesho, flipkart, pdf cropper, label crop, label download, courier sort, sku sort, seller tool, e-commerce automation",
+  authors: [{ name: "TechKeySeller" }],
+  category: "E-commerce Automation Tool",
+  openGraph: {
+    title: "TechKeySeller - Automate Your Marketplace Operations",
+    description: "Process, Crop, Download & Manage thousands of Meesho and Flipkart marketplace orders in seconds. 7 day free trial, 24*7 support, secure data.",
+    url: "https://techkeyseller.in",
+    siteName: "TechKeySeller",
+    images: [
+      {
+        url: "/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations",
+        width: 1200,
+        height: 630,
+        alt: "TechKeySeller E-commerce Automation",
+      }
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TechKeySeller - Automate Your Marketplace Operations",
+    description: "Automate your Meesho and Flipkart operations. Crop pages, sort by courier, excel report seller wise, and secure data.",
+    images: ["/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({
