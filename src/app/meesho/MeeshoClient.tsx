@@ -26,10 +26,32 @@ interface CheckboxOption {
   hideWhenLoggedIn?: boolean;
 }
 
+const DEFAULT_SORT_OPTIONS: Record<string, boolean> = {
+  [FEATURES.CROP]: false,
+  [FEATURES.CROP_WITHOUT_LOGIN]: false,
+  [FEATURES.AUTO_CROP]: false,
+  [FEATURES.SORT_COURIER]: false,
+  [FEATURES.SORT_SKU]: false,
+  [FEATURES.PRIORITY_SKU_EXCEL]: false,
+  [FEATURES.SORT_ADVANCED]: false,
+  [FEATURES.INVOICE_LABEL_ONLY]: false,
+  [FEATURES.INVOICE_TEXT_ONLY]: false,
+  [FEATURES.EXCEL]: false,
+  [FEATURES.SELLER_EXCEL]: false,
+  [FEATURES.ORDER_SUMMARY]: false,
+  [FEATURES.PDF]: false,
+  [FEATURES.HIGH_QTY]: false,
+  [FEATURES.BARCODE]: false,
+  [FEATURES.DUPLICATE_CHECK]: false,
+  [FEATURES.REMOVE_DUPLICATE]: false,
+  [FEATURES.MERGE]: false,
+  [FEATURES.IMAGE_RENAME]: false,
+};
+
 export default function MeeshoClient() {
   const router = useRouter();
   const { checkAccess, hasAccess, showUpgradeModal, setShowUpgradeModal } = useFeatureAccess();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
 
   const [files, setFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -84,6 +106,17 @@ export default function MeeshoClient() {
     [FEATURES.MERGE]: false,
     [FEATURES.IMAGE_RENAME]: false,
   });
+
+  const [highQtyDefaultApplied, setHighQtyDefaultApplied] = useState(false);
+
+  // Adjust state during render (per React's recommended pattern) once auth
+  // finishes loading, instead of syncing it via an Effect.
+  if (!isLoading && !highQtyDefaultApplied) {
+    setHighQtyDefaultApplied(true);
+    if (user && hasAccess(FEATURES.HIGH_QTY)) {
+      setSortOptions(prev => ({ ...prev, [FEATURES.HIGH_QTY]: true }));
+    }
+  }
 
   const handleOptionToggle = (key: string) => {
     // If turning ON, check access
@@ -187,6 +220,7 @@ export default function MeeshoClient() {
       setFiles([]);
       setCompletedStats(stats);
       triggerDownload(stats.generatedFiles);
+      setTimeout(() => resetToIdle(), 3000);
     } catch (err: any) {
       console.error(err);
       toast.error("Processing failed: " + err.message);
@@ -200,6 +234,25 @@ export default function MeeshoClient() {
     if (completedStats?.generatedFiles) {
       triggerDownload(completedStats.generatedFiles);
     }
+  };
+
+  const resetToIdle = () => {
+    setFiles([]);
+    setCompletedStats(null);
+    setProgress(0);
+    setProgressMessage("");
+    setCrop4x4(true);
+    setSortOptions({
+      ...DEFAULT_SORT_OPTIONS,
+      [FEATURES.HIGH_QTY]: !!(user && hasAccess(FEATURES.HIGH_QTY)),
+    });
+    setSortPrimaryFactor("");
+    setSortFullOrder("");
+    setActiveSortMatrixGroups({ Courier: false, SKU: false, Size: false, Color: false });
+    setIsInvoiceChecked(false);
+    setWithoutTextInvoice(false);
+    setOnlyTextInvoice(false);
+    setPriorityExcelFile(null);
   };
 
   const toggleMatrixGroup = (group: string) => {
@@ -696,11 +749,7 @@ export default function MeeshoClient() {
                       Download Files
                     </button>
                     <button
-                      onClick={() => {
-                        setFiles([]);
-                        setCompletedStats(null);
-                        setProgress(0);
-                      }}
+                      onClick={resetToIdle}
                       className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-400 rounded-xl font-bold transition-all"
                     >
                       Process Another
