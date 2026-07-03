@@ -194,7 +194,7 @@ export default function AmazonPage() {
       {/* 2. PROCESS FLOW */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start">
-          <div className="w-10 h-10 rounded-xl bg-amber-600/10 text-amber-600 flex items-center justify-center font-bold text-lg shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">
             1
           </div>
           <div>
@@ -206,7 +206,7 @@ export default function AmazonPage() {
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start">
-          <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold text-lg shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold text-lg shrink-0">
             2
           </div>
           <div>
@@ -240,8 +240,8 @@ export default function AmazonPage() {
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
-                  ? "border-amber-500 bg-amber-500/5 scale-[0.99]"
-                  : "border-slate-300 hover:border-amber-500 hover:bg-slate-50"
+                  ? "border-blue-500 bg-blue-500/5 scale-[0.99]"
+                  : "border-slate-300 hover:border-blue-500 hover:bg-slate-50"
                   }`}
               >
                 <input
@@ -253,7 +253,7 @@ export default function AmazonPage() {
                   className="hidden"
                 />
 
-                <div className="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center shadow-inner">
+                <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center shadow-inner">
                   <Upload size={28} />
                 </div>
 
@@ -261,12 +261,12 @@ export default function AmazonPage() {
                   <p className="text-base font-bold text-slate-800">
                     Drag & drop your PDF label files here
                   </p>
-                  <p className="text-sm font-semibold text-slate-500">
+                  <p className="text-sm text-slate-400 font-medium">
                     or click to browse your local device
                   </p>
                 </div>
 
-                <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/60 px-3 py-1 rounded-full">
                   Supports multiple PDF documents
                 </span>
               </div>
@@ -274,84 +274,92 @@ export default function AmazonPage() {
               {/* Selected Files List */}
               {files.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider pl-1">
+                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                    <FileText size={16} className="text-blue-600" />
                     Selected Files ({files.length})
-                  </h3>
-                  <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto pr-1">
+                  </h4>
+                  <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl">
                     {files.map((file, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-100 rounded-xl text-sm"
-                      >
-                        <div className="flex items-center gap-2.5 truncate">
-                          <FileText size={18} className="text-amber-600 shrink-0" />
-                          <span className="font-semibold text-slate-700 truncate">{file.name}</span>
-                          <span className="text-xs text-slate-400 font-bold shrink-0">
-                            ({(file.size / 1024 / 1024).toFixed(2)} MB)
-                          </span>
+                      <div key={idx} className="flex items-center justify-between p-3.5 bg-slate-50/50">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <FileText size={18} className="text-slate-400 shrink-0" />
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-slate-700 truncate">{file.name}</p>
+                            <p className="text-xs text-slate-400 font-medium">
+                              {(file.size / 1024).toFixed(1)} KB
+                            </p>
+                          </div>
                         </div>
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
                             removeFile(idx);
                           }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                         >
                           <Trash2 size={16} />
                         </button>
                       </div>
                     ))}
                   </div>
-
-                  <div className="flex justify-end gap-3 pt-3">
-                    <button
-                      onClick={handleReset}
-                      className="px-5 py-3 border border-slate-200 text-slate-600 font-bold rounded-xl text-sm hover:bg-slate-50 transition-colors"
-                    >
-                      Clear All
-                    </button>
-                    <button
-                      onClick={handleCrop}
-                      className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold rounded-xl text-sm shadow-md shadow-amber-500/25 hover:shadow-lg hover:shadow-amber-500/35 transition-all flex items-center gap-2"
-                    >
-                      Process Amazon labels
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
                 </div>
               )}
+
+              {/* Crop Trigger Button */}
+              <button
+                onClick={handleCrop}
+                disabled={files.length === 0}
+                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/25 disabled:from-slate-200 disabled:to-slate-300 disabled:shadow-none text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer"
+              >
+                <Crop size={22} />
+                Process Amazon Labels
+              </button>
+
             </motion.div>
           )}
 
-          {/* STATE B: PROCESSING (Loader) */}
+          {/* STATE B: PROCESSING (Animated Loader & Console log) */}
           {processState === "processing" && (
             <motion.div
               key="processing"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="py-12 flex flex-col items-center justify-center gap-6"
+              className="py-12 flex flex-col items-center justify-center text-center space-y-8"
             >
-              <div className="relative flex items-center justify-center">
-                <div className="w-16 h-16 rounded-full border-4 border-amber-200 border-t-amber-600 animate-spin" />
-                <Settings size={20} className="text-amber-600 absolute animate-pulse" />
+              {/* Spinner */}
+              <div className="relative w-24 h-24">
+                <div className="absolute inset-0 rounded-full border-4 border-slate-100" />
+                <div className="absolute inset-0 rounded-full border-4 border-t-blue-600 border-r-blue-600 animate-spin" />
+                <div className="absolute inset-2 bg-white rounded-full flex items-center justify-center shadow-inner">
+                  <Crop size={28} className="text-blue-600 animate-pulse" />
+                </div>
               </div>
-              <div className="text-center space-y-2 max-w-xs">
-                <h3 className="font-extrabold text-slate-800 text-lg">
+
+              {/* Progress Bar & Text */}
+              <div className="space-y-3 w-full max-w-md">
+                <h3 className="text-xl font-bold text-slate-800 tracking-tight">
                   {loaderMessage}
                 </h3>
                 <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative border border-slate-200/50">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${loaderProgress}%` }}
-                    className="h-full bg-gradient-to-r from-amber-500 to-orange-500"
-                    transition={{ duration: 0.3 }}
+                    className="h-full bg-gradient-to-r from-blue-600 to-indigo-600"
                   />
                 </div>
-                <p className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-                  Please do not close this window
+                <p className="text-xs text-slate-400 font-mono">
+                  Progress: {loaderProgress}% | Processing on sandbox engine
                 </p>
               </div>
+
+              {/* Skeleton Loaders */}
+              <div className="w-full max-w-md border border-slate-100 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+                <div className="h-4 bg-slate-200/80 rounded-lg w-1/3 animate-pulse" />
+                <div className="h-3 bg-slate-200/80 rounded-lg w-full animate-pulse" />
+                <div className="h-3 bg-slate-200/80 rounded-lg w-3/4 animate-pulse" />
+              </div>
+
             </motion.div>
           )}
 
@@ -359,67 +367,73 @@ export default function AmazonPage() {
           {processState === "completed" && (
             <motion.div
               key="completed"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              className="py-6 text-center space-y-8"
+              exit={{ opacity: 0, y: 15 }}
+              className="py-10 flex flex-col items-center justify-center text-center space-y-8"
             >
-              <div className="flex flex-col items-center gap-3">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shadow-inner">
-                  <CheckCircle2 size={36} />
-                </div>
-                <h2 className="text-2xl font-extrabold text-slate-800 tracking-tight">
+              <div className="w-20 h-20 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/10 border border-blue-500/20">
+                <CheckCircle2 size={42} />
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="text-2xl font-extrabold text-slate-900">
                   Extraction Completed!
-                </h2>
-                <p className="text-sm font-semibold text-slate-500 max-w-sm">
+                </h3>
+                <p className="text-slate-500 font-medium">
                   Successfully split and extracted {totalLabels} shipping label pages from the documents.
                 </p>
               </div>
 
-              <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 max-w-md mx-auto grid grid-cols-2 gap-4">
-                <div className="text-left space-y-1">
-                  <span className="text-xs font-bold text-slate-400 uppercase">Input Files</span>
-                  <p className="font-extrabold text-slate-800 text-base truncate">{files.length} PDFs</p>
+              {/* Success Stats Card */}
+              <div className="grid grid-cols-2 gap-4 w-full max-w-sm bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                <div className="text-center p-2">
+                  <p className="text-xs text-slate-400 font-semibold uppercase">Input Files</p>
+                  <p className="text-2xl font-extrabold text-slate-800">{files.length}</p>
                 </div>
-                <div className="text-left space-y-1">
-                  <span className="text-xs font-bold text-slate-400 uppercase">Total Labels</span>
-                  <p className="font-extrabold text-slate-800 text-base">{totalLabels} Pages</p>
+                <div className="text-center p-2 border-l border-slate-200">
+                  <p className="text-xs text-slate-400 font-semibold uppercase">Total Labels</p>
+                  <p className="text-2xl font-extrabold text-slate-800">{totalLabels}</p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-4 justify-center pt-2">
-
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md pt-2">
                 <button
                   onClick={handleDownload}
-                  className="px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/35 transition-all flex items-center gap-2 hover:scale-[1.01]"
+                  className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
                 >
-                  <Download size={16} />
+                  <FileDown size={20} />
                   Download Processed PDF
                 </button>
                 <button
                   onClick={handleReset}
-                  className="px-6 py-3.5 border border-slate-200 text-slate-600 font-bold rounded-xl text-sm hover:bg-slate-50 transition-colors flex items-center gap-2"
+                  className="px-6 py-4 bg-white border border-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 text-slate-600 font-bold rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-colors text-sm"
                 >
-                  <RefreshCw size={14} />
+                  <RefreshCw size={16} />
                   Process New Files
                 </button>
               </div>
+
             </motion.div>
           )}
 
         </AnimatePresence>
+
       </section>
 
-      {/* 4. OTHER DYNAMIC SERVICES GRID */}
-      <section className="space-y-6">
-        <div className="flex items-center gap-2.5">
-          <Sparkles size={20} className="text-amber-500 shrink-0" />
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">
-            Our Features: We Build Great Solutions.
+      {/* 4. FEATURES GRID */}
+      <section className="space-y-10 pt-8 border-t border-slate-100">
+        <div className="text-center space-y-3">
+          <span className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wider">
+            Features
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            our new features we build great.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {([] as {title: string, desc: string, feature: FeatureKey}[]).concat([
             {
               title: "Extract Labels Only",
@@ -441,7 +455,9 @@ export default function AmazonPage() {
               desc: "Discards the unnecessary A4 invoice page so you can print directly onto 4x6 thermal tags.",
               feature: FEATURES.CROP
             }
-          ]).map((item, idx) => (
+          ]).map((item, idx) => {
+            const isAmber = idx % 2 === 1;
+            return (
             <div
               key={idx}
               onClick={() => {
@@ -449,75 +465,20 @@ export default function AmazonPage() {
                   toast.success(`${item.title} logic will be executed here!`);
                 }
               }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md hover:border-amber-500/30 transition-all group"
+              className={`bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md transition-all group ${isAmber ? 'hover:border-amber-500/30' : 'hover:border-blue-500/30'}`}
             >
               <div>
-                <h3 className="font-bold text-slate-800 mb-1 flex items-center gap-2 group-hover:text-amber-600 transition-colors">
-                  <div className="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform" />
-                  {item.title}
-                </h3>
-                <p className="text-xs font-semibold text-slate-500 leading-relaxed">
-                  {item.desc}
-                </p>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold mb-4 group-hover:scale-110 transition-transform ${isAmber ? 'bg-amber-500/10 text-amber-600' : 'bg-blue-500/10 text-blue-600'}`}>
+                  {idx + 1}
+                </div>
+                <h3 className={`font-bold text-slate-900 mb-2 text-base leading-tight transition-colors ${isAmber ? 'group-hover:text-amber-600' : 'group-hover:text-blue-600'}`}>{item.title}</h3>
+                <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.desc}</p>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
-
-      {/* 5. OFFLINE APP CTA SECTION */}
-      {/*    <section className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
-        <div className="absolute -right-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="space-y-4 max-w-xl text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-400 text-xs font-bold uppercase tracking-wide">
-            <Layers size={12} />
-            Offline Desktop Client
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Need Offline Processing?
-          </h2>
-          <p className="text-sm text-slate-400 font-medium leading-relaxed">
-            Download our lightweight desktop application to crop and process Amazon shipping labels offline in bulk without an active internet connection.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              onClick={() => {
-                toast.success("✅ Download Started: techkeyseller_amazon_cropper.exe");
-                toast.info("ℹ Starting client package installer download...");
-              }}
-              className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2"
-            >
-              <FileDown size={16} />
-              Download Desktop App
-            </button>
-            <a
-              href="/contact"
-              className="border border-white/20 hover:bg-white/10 text-white font-bold px-5 py-3 rounded-xl text-sm transition-colors flex items-center gap-1.5"
-            >
-              <HelpCircle size={16} />
-              Support Help
-            </a>
-          </div>
-        </div>
-
-        <div className="relative w-44 h-44 shrink-0 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between p-4 shadow-2xl backdrop-blur-sm self-center">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black text-amber-500 tracking-widest uppercase">Amazon Client</span>
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
-
-          <div className="font-mono text-[9px] text-slate-400 space-y-1">
-            <p className="text-slate-500">&gt; npm run start</p>
-            <p className="text-amber-400">Loading labels...</p>
-            <p className="text-emerald-400">Merged & Split [OK]</p>
-            <p className="text-slate-300">Ready to print.</p>
-          </div>
-
-          <div className="text-[10px] font-bold text-slate-500">
-            v1.2.0-stable
-          </div>
-        </div>
-      </section> */}
 
     </div>
   );

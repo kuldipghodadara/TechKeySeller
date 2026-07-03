@@ -295,7 +295,7 @@ export default function FlipkartPage() {
                   </p>
                 </div>
 
-                <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200/60 px-3 py-1 rounded-full">
                   Supports multiple PDF documents
                 </span>
               </div>
@@ -401,7 +401,7 @@ export default function FlipkartPage() {
               exit={{ opacity: 0, y: 15 }}
               className="py-10 flex flex-col items-center justify-center text-center space-y-8"
             >
-              <div className="w-20 h-20 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/10 border border-emerald-500/20">
+              <div className="w-20 h-20 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/10 border border-blue-500/20">
                 <CheckCircle2 size={42} />
               </div>
 
@@ -432,14 +432,14 @@ export default function FlipkartPage() {
               <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md pt-2">
                 <button
                   onClick={handleDownload}
-                  className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:shadow-lg hover:shadow-emerald-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
+                  className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
                 >
                   <FileDown size={20} />
                   Download Crop PDF
                 </button>
                 <button
                   onClick={handleReset}
-                  className="px-6 py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-colors text-sm"
+                  className="px-6 py-4 bg-white border border-slate-200 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 text-slate-600 font-bold rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-colors text-sm"
                 >
                   <RefreshCw size={16} />
                   Crop More Files
@@ -486,7 +486,9 @@ export default function FlipkartPage() {
               desc: "Sort labels dynamically by SKU categories, separate multi-orders and packing parameters.",
               feature: "sort_sku"
             }
-          ]).map((item, idx) => (
+          ]).map((item, idx) => {
+            const isAmber = idx % 2 === 1;
+            return (
             <div
               key={idx}
               onClick={() => {
@@ -494,17 +496,18 @@ export default function FlipkartPage() {
                   toast.success(`${item.title} logic will be executed here!`);
                 }
               }}
-              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md hover:border-blue-500/30 transition-all group"
+              className={`bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md transition-all group ${isAmber ? 'hover:border-amber-500/30' : 'hover:border-blue-500/30'}`}
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold mb-4 group-hover:scale-110 transition-transform">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold mb-4 group-hover:scale-110 transition-transform ${isAmber ? 'bg-amber-500/10 text-amber-600' : 'bg-blue-500/10 text-blue-600'}`}>
                   {idx + 1}
                 </div>
-                <h3 className="font-bold text-slate-900 mb-2 text-base leading-tight group-hover:text-blue-600 transition-colors">{item.title}</h3>
+                <h3 className={`font-bold text-slate-900 mb-2 text-base leading-tight transition-colors ${isAmber ? 'group-hover:text-amber-600' : 'group-hover:text-blue-600'}`}>{item.title}</h3>
                 <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.desc}</p>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -544,7 +547,7 @@ export default function FlipkartPage() {
             </div>
             <div className="flex justify-between items-center text-[10px] text-slate-500 font-mono pt-2">
               <span>Client ID: 198</span>
-              <span className="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">Update Plan</span>
+              <span className="bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded border border-blue-500/20">Update Plan</span>
             </div>
           </div>
         </div>

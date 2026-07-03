@@ -3,7 +3,7 @@
 import React, { useState, useRef } from 'react';
 import {
   Upload, FileText, Trash2, CheckCircle2,
-  RefreshCw, Crop, Download, Settings, Layers, HelpCircle,
+  RefreshCw, Crop, Download, Settings, HelpCircle,
   Sparkles, Check, Unlock, ChevronDown, ChevronUp, X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -220,15 +220,17 @@ export default function MeeshoClient() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-24 pb-20">
+    <div className="min-h-screen bg-slate-50 pb-20">
       <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="mb-10">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 flex items-center gap-3">
-            <Layers className="text-primary" size={36} />
+        <div className="mb-10 text-center space-y-4">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-xs font-bold text-pink-600 uppercase tracking-wider">
+            Meesho Label Tool
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             Meesho Label Processing
           </h1>
-          <p className="text-slate-500 mt-2 text-lg">Upload your Meesho shipping labels for instant sorting and customized reports.</p>
+          <p className="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto">Upload your Meesho shipping labels for instant sorting and customized reports.</p>
         </div>
 
         {!user && (
@@ -252,24 +254,24 @@ export default function MeeshoClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
           {/* Main Processing Area */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8">
 
             {/* Checkboxes UI Section */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }} 
-              animate={{ opacity: 1, y: 0 }} 
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
             >
               <div className="flex items-center gap-2 mb-6">
-                <Settings size={20} className="text-emerald-500" />
+                <Settings size={20} className="text-slate-500" />
                 <h3 className="text-lg font-bold text-slate-800">Label Processing Options</h3>
               </div>
 
               <div className="space-y-6">
 
                 {/* PRIMARY SORTING */}
-                <div className="border border-emerald-100 bg-emerald-50/30 rounded-2xl p-5 relative mt-4">
-                  <span className="absolute -top-3 left-4 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
+                <div className="border border-slate-200 bg-slate-50/50 rounded-2xl p-5 relative mt-4">
+                  <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
                     {[
@@ -281,7 +283,7 @@ export default function MeeshoClient() {
                       return (
                         <label
                           key={opt.id}
-                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-emerald-50 border-emerald-200 shadow-sm' : 'bg-white border-slate-200 hover:border-emerald-200 hover:bg-slate-50')}`}
+                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-slate-100 border-slate-300 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50')}`}
                           onClick={(e) => {
                             if (!allowed) {
                               e.preventDefault();
@@ -297,10 +299,10 @@ export default function MeeshoClient() {
                             disabled={!allowed}
                             onChange={() => { if (allowed) handleOptionToggle(opt.id); }}
                           />
-                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                             {isChecked && <Check size={14} className="text-white" />}
                           </div>
-                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-emerald-900' : 'text-slate-600'}`}>
+                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-slate-800' : 'text-slate-600'}`}>
                             {opt.label}
                           </span>
                           {!allowed ? (
@@ -313,8 +315,8 @@ export default function MeeshoClient() {
 
                   {/* Priority SKU Excel Upload */}
                   {sortOptions[FEATURES.SORT_SKU] && hasAccess(FEATURES.SORT_SKU) && (
-                    <div className="mt-4 pt-4 border-t border-emerald-100">
-                      <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer bg-white border-slate-200 hover:border-emerald-200'}`}
+                    <div className="mt-4 pt-4 border-t border-slate-200">
+                      <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer bg-white border-slate-200 hover:border-slate-300'}`}
                         onClick={(e) => {
                           if (!hasAccess(FEATURES.PRIORITY_SKU_EXCEL)) {
                             e.preventDefault();
@@ -332,7 +334,7 @@ export default function MeeshoClient() {
                             if (hasAccess(FEATURES.PRIORITY_SKU_EXCEL)) handleOptionToggle(FEATURES.PRIORITY_SKU_EXCEL);
                           }}
                         />
-                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-200 border-slate-300' : sortOptions[FEATURES.PRIORITY_SKU_EXCEL] ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-200 border-slate-300' : sortOptions[FEATURES.PRIORITY_SKU_EXCEL] ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                           {sortOptions[FEATURES.PRIORITY_SKU_EXCEL] && hasAccess(FEATURES.PRIORITY_SKU_EXCEL) && <Check size={14} className="text-white" />}
                         </div>
                         <span className="text-sm font-medium text-slate-700">Priority SKU Excel</span>
@@ -363,8 +365,8 @@ export default function MeeshoClient() {
                 </div>
 
                 {/* ADVANCED SORTING MATRIX */}
-                <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200 bg-white'}`}>
-                  <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
+                <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50/50' : 'border-slate-200 bg-white'}`}>
+                  <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
                     <input
                       type="checkbox"
                       className="hidden"
@@ -383,12 +385,12 @@ export default function MeeshoClient() {
                         }
                       }}
                     />
-                    <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-emerald-500 text-white' : 'bg-white border border-slate-300'}`}>
+                    <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-800 text-white' : 'bg-white border border-slate-300'}`}>
                       {sortOptions[FEATURES.SORT_ADVANCED] && <Check size={10} />}
                     </div>
                     Advanced Sort Matrix
                   </label>
-                  
+
                   {sortOptions[FEATURES.SORT_ADVANCED] && (
                     <div className="space-y-3 mt-3">
                       {SORT_FACTORS.map((factor) => {
@@ -411,7 +413,7 @@ export default function MeeshoClient() {
                                 return (
                                   <label
                                     key={order}
-                                    className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${!allowed ? 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-emerald-200 hover:bg-slate-50 ' + (isChecked ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-100')}`}
+                                    className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${!allowed ? 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-slate-300 hover:bg-slate-50 ' + (isChecked ? 'border-slate-300 bg-slate-100/60' : 'border-slate-100')}`}
                                     onClick={(e) => {
                                       if (!allowed) {
                                         e.preventDefault();
@@ -427,7 +429,7 @@ export default function MeeshoClient() {
                                       disabled={!allowed}
                                       onChange={() => { if (allowed) handleMatrixSortSelect(factor, order); }}
                                     />
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                                       {isChecked && <Check size={12} className="text-white" />}
                                     </div>
                                     <span className="text-xs font-semibold text-slate-600 truncate">{order}</span>
@@ -444,8 +446,8 @@ export default function MeeshoClient() {
                 </div>
 
                 {/* REPORTS & INVOICE SECTION */}
-                <div className="border border-emerald-100 bg-emerald-50/30 rounded-2xl p-5 relative mt-4">
-                  <span className="absolute -top-3 left-4 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
+                <div className="border border-slate-200 bg-slate-50/50 rounded-2xl p-5 relative mt-4">
+                  <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4">
                     {[
@@ -457,7 +459,7 @@ export default function MeeshoClient() {
                       return (
                         <label
                           key={opt.id}
-                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-emerald-50 border-emerald-200 shadow-sm' : 'bg-white border-slate-200 hover:border-emerald-200 hover:bg-slate-50')}`}
+                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-slate-100 border-slate-300 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50')}`}
                           onClick={(e) => {
                             if (!allowed) {
                               e.preventDefault();
@@ -473,10 +475,10 @@ export default function MeeshoClient() {
                             disabled={!allowed}
                             onChange={() => { if (allowed) handleOptionToggle(opt.id); }}
                           />
-                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                             {isChecked && <Check size={14} className="text-white" />}
                           </div>
-                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-emerald-900' : 'text-slate-600'}`}>
+                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-slate-800' : 'text-slate-600'}`}>
                             {opt.label}
                           </span>
                         </label>
@@ -485,18 +487,18 @@ export default function MeeshoClient() {
                   </div>
 
                   {/* Invoice Checkbox */}
-                  <div className="pt-4 border-t border-emerald-100">
-                    <label className="flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer bg-white border-slate-200 hover:border-emerald-200 w-full sm:w-auto mb-2">
+                  <div className="pt-4 border-t border-slate-200">
+                    <label className="flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer bg-white border-slate-200 hover:border-slate-300 w-full sm:w-auto mb-2">
                       <input
                         type="checkbox"
                         className="hidden"
                         checked={isInvoiceChecked}
                         onChange={() => setIsInvoiceChecked(!isInvoiceChecked)}
                       />
-                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isInvoiceChecked ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isInvoiceChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                         {isInvoiceChecked && <Check size={14} className="text-white" />}
                       </div>
-                      <span className={`text-sm font-medium ${isInvoiceChecked ? 'text-emerald-900' : 'text-slate-600'}`}>
+                      <span className={`text-sm font-medium ${isInvoiceChecked ? 'text-slate-800' : 'text-slate-600'}`}>
                         Invoice
                       </span>
                     </label>
@@ -513,7 +515,7 @@ export default function MeeshoClient() {
                               type="checkbox"
                               checked={withoutTextInvoice}
                               onChange={() => setWithoutTextInvoice(!withoutTextInvoice)}
-                              className="w-4 h-4 cursor-pointer accent-emerald-600"
+                              className="w-4 h-4 cursor-pointer accent-slate-700"
                             />
                             Without Text Invoice (Shipping Label Only)
                           </label>
@@ -522,7 +524,7 @@ export default function MeeshoClient() {
                               type="checkbox"
                               checked={onlyTextInvoice}
                               onChange={() => setOnlyTextInvoice(!onlyTextInvoice)}
-                              className="w-4 h-4 cursor-pointer accent-emerald-600"
+                              className="w-4 h-4 cursor-pointer accent-slate-700"
                             />
                             Only Text Invoice (Tax Invoice Only)
                           </label>
@@ -537,6 +539,11 @@ export default function MeeshoClient() {
 
               </div>
             </motion.div>
+
+          </div>
+
+          {/* Upload & Process Area */}
+          <div className="lg:col-span-4 space-y-6">
 
             {/* File Upload Zone */}
             <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40">
@@ -563,15 +570,15 @@ export default function MeeshoClient() {
               {!isProcessing && !completedStats && (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed border-slate-200 hover:border-primary/50 hover:bg-primary/5 bg-slate-50 rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-12 min-h-[300px]'}`}
+                  className={`border-2 border-dashed border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50 rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'}`}
                 >
-                  <div className={`bg-white rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-20 h-20 mb-6'}`}>
-                    <Upload size={files.length > 0 ? 24 : 32} className="text-primary" />
+                  <div className={`bg-white rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'}`}>
+                    <Upload size={files.length > 0 ? 24 : 28} className="text-slate-500" />
                   </div>
-                  <h3 className={`${files.length > 0 ? 'text-md' : 'text-xl'} font-bold text-slate-700 mb-1`}>
+                  <h3 className={`${files.length > 0 ? 'text-md' : 'text-lg'} font-bold text-slate-700 mb-1`}>
                     {files.length > 0 ? 'Add More Labels' : 'Upload Meesho Labels'}
                   </h3>
-                  {!files.length && <p className="text-slate-500 max-w-sm">Drag and drop your PDF shipping labels here or click to browse files from your device.</p>}
+                  {!files.length && <p className="text-slate-500 text-sm max-w-xs">Drag and drop your PDF shipping labels here or click to browse files from your device.</p>}
                 </div>
               )}
 
@@ -590,7 +597,7 @@ export default function MeeshoClient() {
                     {files.map((f, i) => (
                       <div key={i} className="flex items-center justify-between bg-slate-50 border border-slate-100 p-3 rounded-xl">
                         <div className="flex items-center gap-3 overflow-hidden">
-                          <FileText size={20} className="text-primary shrink-0" />
+                          <FileText size={20} className="text-slate-500 shrink-0" />
                           <span className="text-sm font-medium text-slate-700 truncate">{f.name}</span>
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
@@ -612,25 +619,25 @@ export default function MeeshoClient() {
 
             {/* Processing and Actions */}
             {!completedStats && (
-              <div className={`flex flex-col gap-4 ${isProcessing ? 'pointer-events-none' : ''}`}>
-                <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer bg-white self-start ${isProcessing ? 'opacity-60 border-slate-200' : 'border-slate-200 hover:border-emerald-200'}`}>
+              <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
+                <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100/50'}`}>
                   <input
                     type="checkbox"
                     className="hidden"
                     checked={crop4x4}
                     onChange={() => setCrop4x4(prev => !prev)}
                   />
-                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${crop4x4 ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${crop4x4 ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
                     {crop4x4 && <Check size={14} className="text-white" />}
                   </div>
-                  <span className={`text-sm font-medium ${crop4x4 ? 'text-emerald-900' : 'text-slate-600'}`}>
+                  <span className={`text-sm font-medium ${crop4x4 ? 'text-slate-800' : 'text-slate-600'}`}>
                     Crop 4x4 (default)
                   </span>
                 </label>
                 <button
                   onClick={handleProcess}
                   disabled={isProcessing}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white py-4 rounded-2xl text-lg font-bold shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-2xl text-lg font-bold shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
                 >
                   {isProcessing ? (
                     <>
@@ -646,7 +653,7 @@ export default function MeeshoClient() {
                 </button>
                 {isProcessing && (
                   <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div className="bg-emerald-500 h-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
+                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
                   </div>
                 )}
               </div>
@@ -654,38 +661,38 @@ export default function MeeshoClient() {
 
             {/* Success Area */}
             {completedStats && (
-              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-gradient-to-br from-emerald-500 to-teal-600 p-8 rounded-3xl text-white shadow-xl shadow-emerald-500/20 text-center relative overflow-hidden">
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-3xl text-white shadow-xl shadow-slate-800/20 text-center relative overflow-hidden">
                 <div className="absolute -top-12 -right-12 text-white/10">
-                  <CheckCircle2 size={180} />
+                  <CheckCircle2 size={140} />
                 </div>
                 <div className="relative z-10">
-                  <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <CheckCircle2 size={40} className="text-emerald-500" />
+                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <CheckCircle2 size={32} className="text-blue-600" />
                   </div>
-                  <h2 className="text-3xl font-bold mb-2">Processing Complete!</h2>
-                  <p className="text-emerald-50 text-lg mb-8">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
+                  <h2 className="text-xl font-bold mb-2">Processing Complete!</h2>
+                  <p className="text-slate-300 text-sm mb-6">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
 
-                  <div className="grid grid-cols-3 gap-4 mb-8 max-w-md mx-auto">
-                    <div className="bg-black/10 rounded-2xl p-4 backdrop-blur-sm border border-white/10">
-                      <p className="text-emerald-100 text-xs font-bold uppercase mb-1">Total Labels</p>
-                      <p className="text-2xl font-bold">{completedStats.totalLabels}</p>
+                  <div className="grid grid-cols-3 gap-2 mb-6">
+                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Labels</p>
+                      <p className="text-xl font-bold">{completedStats.totalLabels}</p>
                     </div>
-                    <div className="bg-black/10 rounded-2xl p-4 backdrop-blur-sm border border-white/10">
-                      <p className="text-emerald-100 text-xs font-bold uppercase mb-1">High Qty</p>
-                      <p className="text-2xl font-bold">{completedStats.higherQtyTotal}</p>
+                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">High Qty</p>
+                      <p className="text-xl font-bold">{completedStats.higherQtyTotal}</p>
                     </div>
-                    <div className="bg-black/10 rounded-2xl p-4 backdrop-blur-sm border border-white/10">
-                      <p className="text-emerald-100 text-xs font-bold uppercase mb-1">Duplicates</p>
-                      <p className="text-2xl font-bold">{completedStats.duplicateCount}</p>
+                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Dupes</p>
+                      <p className="text-xl font-bold">{completedStats.duplicateCount}</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <div className="flex flex-col items-center justify-center gap-3">
                     <button
                       onClick={handleDownload}
-                      className="w-full sm:w-auto px-8 py-4 bg-white text-emerald-600 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2"
+                      className="w-full px-6 py-3 bg-white text-blue-600 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2"
                     >
-                      <Download size={24} />
+                      <Download size={20} />
                       Download Files
                     </button>
                     <button
@@ -694,7 +701,7 @@ export default function MeeshoClient() {
                         setCompletedStats(null);
                         setProgress(0);
                       }}
-                      className="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white border border-emerald-400 rounded-xl font-bold text-lg transition-all"
+                      className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-400 rounded-xl font-bold transition-all"
                     >
                       Process Another
                     </button>
@@ -705,47 +712,48 @@ export default function MeeshoClient() {
 
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40">
-              <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-                <HelpCircle size={18} className="text-blue-500" />
-                How it works
-              </h3>
-              <ul className="space-y-4">
-                <li className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">1</div>
-                  <p className="text-sm text-slate-600">Upload multiple Meesho shipping label PDFs at once.</p>
-                </li>
-                <li className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">2</div>
-                  <p className="text-sm text-slate-600">Select your advanced sorting options (Courier, SKU, 24-level, and more).</p>
-                </li>
-                <li className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">3</div>
-                  <p className="text-sm text-slate-600">Download the cleanly cropped PDFs, images and Excel reports directly to your device.</p>
-                </li>
-              </ul>
-            </div>
+        </div>
 
-            <div className="bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl shadow-orange-500/20">
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles size={20} />
-                <h3 className="font-bold text-lg">Pro Features</h3>
-              </div>
-              <p className="text-amber-50 text-sm mb-4">
-                Unlock Excel reports, advanced sorting, image rename, and duplicate checking with a Premium Plan.
-              </p>
-              <button 
-                onClick={() => router.push("/plans")}
-                className="w-full py-2.5 bg-white text-orange-600 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all"
-              >
-                View Pricing
-              </button>
-            </div>
+        {/* Info Section (moved to bottom) */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mt-8">
+          <div className="md:col-span-3 bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40">
+            <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <HelpCircle size={18} className="text-blue-500" />
+              How it works
+            </h3>
+            <ul className="space-y-4">
+              <li className="flex gap-3">
+                <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">1</div>
+                <p className="text-sm text-slate-600">Upload multiple Meesho shipping label PDFs at once.</p>
+              </li>
+              <li className="flex gap-3">
+                <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">2</div>
+                <p className="text-sm text-slate-600">Select your advanced sorting options (Courier, SKU, 24-level, and more).</p>
+              </li>
+              <li className="flex gap-3">
+                <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0">3</div>
+                <p className="text-sm text-slate-600">Download the cleanly cropped PDFs, images and Excel reports directly to your device.</p>
+              </li>
+            </ul>
           </div>
 
+          <div className="md:col-span-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl shadow-orange-500/20">
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkles size={20} />
+              <h3 className="font-bold text-lg">Pro Features</h3>
+            </div>
+            <p className="text-amber-50 text-sm mb-4">
+              Unlock Excel reports, advanced sorting, image rename, and duplicate checking with a Premium Plan.
+            </p>
+            <button
+              onClick={() => router.push("/plans")}
+              className="w-full py-2.5 bg-white text-orange-600 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all"
+            >
+              View Pricing
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
   );
