@@ -18,13 +18,9 @@ import { useRouter } from 'next/navigation';
 import { FEATURES } from '@/constants/features';
 import { UpgradeModal } from '@/components/UpgradeModal';
 import { toast } from 'sonner';
-
-interface CheckboxOption {
-  id: string;
-  label: string;
-  hideWhenLoggedOut?: boolean;
-  hideWhenLoggedIn?: boolean;
-}
+import { triggerStaggeredDownloads } from '@/utils/downloadFile';
+import HeroSection from '@/components/marketplace/HeroSection';
+import OptionCheckbox from '@/components/meesho/OptionCheckbox';
 
 const DEFAULT_SORT_OPTIONS: Record<string, boolean> = {
   [FEATURES.CROP]: false,
@@ -85,27 +81,7 @@ export default function MeeshoClient() {
   const [priorityExcelFile, setPriorityExcelFile] = useState<File | null>(null);
   const priorityExcelInputRef = useRef<HTMLInputElement>(null);
 
-  const [sortOptions, setSortOptions] = useState<Record<string, boolean>>({
-    [FEATURES.CROP]: false,
-    [FEATURES.CROP_WITHOUT_LOGIN]: false,
-    [FEATURES.AUTO_CROP]: false,
-    [FEATURES.SORT_COURIER]: false,
-    [FEATURES.SORT_SKU]: false,
-    [FEATURES.PRIORITY_SKU_EXCEL]: false,
-    [FEATURES.SORT_ADVANCED]: false,
-    [FEATURES.INVOICE_LABEL_ONLY]: false,
-    [FEATURES.INVOICE_TEXT_ONLY]: false,
-    [FEATURES.EXCEL]: false,
-    [FEATURES.SELLER_EXCEL]: false,
-    [FEATURES.ORDER_SUMMARY]: false,
-    [FEATURES.PDF]: false,
-    [FEATURES.HIGH_QTY]: false,
-    [FEATURES.BARCODE]: false,
-    [FEATURES.DUPLICATE_CHECK]: false,
-    [FEATURES.REMOVE_DUPLICATE]: false,
-    [FEATURES.MERGE]: false,
-    [FEATURES.IMAGE_RENAME]: false,
-  });
+  const [sortOptions, setSortOptions] = useState<Record<string, boolean>>(DEFAULT_SORT_OPTIONS);
 
   const [highQtyDefaultApplied, setHighQtyDefaultApplied] = useState(false);
 
@@ -129,19 +105,7 @@ export default function MeeshoClient() {
 
   const triggerDownload = (generatedFiles: GeneratedFile[]) => {
     if (generatedFiles.length === 0) return;
-    generatedFiles.forEach((file, index) => {
-      // Add a slight delay to prevent browser from blocking multiple downloads
-      setTimeout(() => {
-        const url = URL.createObjectURL(file.blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = file.filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }, index * 300);
-    });
+    triggerStaggeredDownloads(generatedFiles);
     toast.success(`Started downloading ${generatedFiles.length} file(s)!`);
   };
 
@@ -276,14 +240,13 @@ export default function MeeshoClient() {
     <div className="min-h-screen bg-slate-50 pb-20">
       <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <div className="mb-10 text-center space-y-4">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-xs font-bold text-pink-600 uppercase tracking-wider">
-            Meesho Label Tool
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Meesho Label Processing
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto">Upload your Meesho shipping labels for instant sorting and customized reports.</p>
+        <div className="mb-10">
+          <HeroSection
+            kicker="Meesho Label Tool"
+            title="Meesho Label Processing"
+            description="Upload your Meesho shipping labels for instant sorting and customized reports."
+            kickerClassName="bg-pink-500/10 border border-pink-500/20 text-pink-600"
+          />
         </div>
 
         {!user && (
@@ -330,68 +293,35 @@ export default function MeeshoClient() {
                     {[
                       { id: FEATURES.SORT_COURIER, label: "Pickup Sorting (Courier Sort)" },
                       { id: FEATURES.SORT_SKU, label: "SKU Sorting" }
-                    ].map(opt => {
-                      const allowed = hasAccess(opt.id);
-                      const isChecked = sortOptions[opt.id] && allowed;
-                      return (
-                        <label
-                          key={opt.id}
-                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-slate-100 border-slate-300 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50')}`}
-                          onClick={(e) => {
-                            if (!allowed) {
-                              e.preventDefault();
-                              toast.error("Premium Feature Locked! Trial expired or plan doesn't support this.");
-                              setShowUpgradeModal(true);
-                            }
-                          }}
-                        >
-                          <input
-                            type="checkbox"
-                            className="hidden"
-                            checked={isChecked}
-                            disabled={!allowed}
-                            onChange={() => { if (allowed) handleOptionToggle(opt.id); }}
-                          />
-                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                            {isChecked && <Check size={14} className="text-white" />}
-                          </div>
-                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-slate-800' : 'text-slate-600'}`}>
-                            {opt.label}
-                          </span>
-                          {!allowed ? (
-                            <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-600 shrink-0">LOCKED</span>
-                          ) : null}
-                        </label>
-                      );
-                    })}
+                    ].map(opt => (
+                      <OptionCheckbox
+                        key={opt.id}
+                        label={opt.label}
+                        checked={sortOptions[opt.id]}
+                        allowed={hasAccess(opt.id)}
+                        showLockedBadge
+                        onToggle={() => handleOptionToggle(opt.id)}
+                        onLockedClick={() => {
+                          toast.error("Premium Feature Locked! Trial expired or plan doesn't support this.");
+                          setShowUpgradeModal(true);
+                        }}
+                      />
+                    ))}
                   </div>
 
                   {/* Priority SKU Excel Upload */}
                   {sortOptions[FEATURES.SORT_SKU] && hasAccess(FEATURES.SORT_SKU) && (
                     <div className="mt-4 pt-4 border-t border-slate-200">
-                      <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer bg-white border-slate-200 hover:border-slate-300'}`}
-                        onClick={(e) => {
-                          if (!hasAccess(FEATURES.PRIORITY_SKU_EXCEL)) {
-                            e.preventDefault();
-                            toast.error("Premium Feature Locked!");
-                            setShowUpgradeModal(true);
-                          }
+                      <OptionCheckbox
+                        label="Priority SKU Excel"
+                        checked={sortOptions[FEATURES.PRIORITY_SKU_EXCEL]}
+                        allowed={hasAccess(FEATURES.PRIORITY_SKU_EXCEL)}
+                        onToggle={() => handleOptionToggle(FEATURES.PRIORITY_SKU_EXCEL)}
+                        onLockedClick={() => {
+                          toast.error("Premium Feature Locked!");
+                          setShowUpgradeModal(true);
                         }}
-                      >
-                        <input
-                          type="checkbox"
-                          className="hidden"
-                          checked={sortOptions[FEATURES.PRIORITY_SKU_EXCEL] && hasAccess(FEATURES.PRIORITY_SKU_EXCEL)}
-                          disabled={!hasAccess(FEATURES.PRIORITY_SKU_EXCEL)}
-                          onChange={() => {
-                            if (hasAccess(FEATURES.PRIORITY_SKU_EXCEL)) handleOptionToggle(FEATURES.PRIORITY_SKU_EXCEL);
-                          }}
-                        />
-                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!hasAccess(FEATURES.PRIORITY_SKU_EXCEL) ? 'bg-slate-200 border-slate-300' : sortOptions[FEATURES.PRIORITY_SKU_EXCEL] ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                          {sortOptions[FEATURES.PRIORITY_SKU_EXCEL] && hasAccess(FEATURES.PRIORITY_SKU_EXCEL) && <Check size={14} className="text-white" />}
-                        </div>
-                        <span className="text-sm font-medium text-slate-700">Priority SKU Excel</span>
-                      </label>
+                      />
 
                       {sortOptions[FEATURES.PRIORITY_SKU_EXCEL] && hasAccess(FEATURES.PRIORITY_SKU_EXCEL) && (
                         <div className="mt-3 flex items-center gap-3">
@@ -506,55 +436,29 @@ export default function MeeshoClient() {
                     {[
                       { id: FEATURES.EXCEL, label: "Excel Report (SKU & Order Summary)" },
                       { id: FEATURES.HIGH_QTY, label: "High Qty Separate" },
-                    ].map(opt => {
-                      const allowed = hasAccess(opt.id);
-                      const isChecked = sortOptions[opt.id] && allowed;
-                      return (
-                        <label
-                          key={opt.id}
-                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed ? 'bg-slate-50 border-slate-200 opacity-[0.4] cursor-not-allowed' : 'cursor-pointer ' + (isChecked ? 'bg-slate-100 border-slate-300 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50')}`}
-                          onClick={(e) => {
-                            if (!allowed) {
-                              e.preventDefault();
-                              toast.error("Premium Feature Locked!");
-                              setShowUpgradeModal(true);
-                            }
-                          }}
-                        >
-                          <input
-                            type="checkbox"
-                            className="hidden"
-                            checked={isChecked}
-                            disabled={!allowed}
-                            onChange={() => { if (allowed) handleOptionToggle(opt.id); }}
-                          />
-                          <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${!allowed ? 'bg-slate-200 border-slate-300' : isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                            {isChecked && <Check size={14} className="text-white" />}
-                          </div>
-                          <span className={`text-sm font-medium truncate ${!allowed ? 'text-slate-500' : isChecked ? 'text-slate-800' : 'text-slate-600'}`}>
-                            {opt.label}
-                          </span>
-                        </label>
-                      );
-                    })}
+                    ].map(opt => (
+                      <OptionCheckbox
+                        key={opt.id}
+                        label={opt.label}
+                        checked={sortOptions[opt.id]}
+                        allowed={hasAccess(opt.id)}
+                        onToggle={() => handleOptionToggle(opt.id)}
+                        onLockedClick={() => {
+                          toast.error("Premium Feature Locked!");
+                          setShowUpgradeModal(true);
+                        }}
+                      />
+                    ))}
                   </div>
 
                   {/* Invoice Checkbox */}
                   <div className="pt-4 border-t border-slate-200">
-                    <label className="flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer bg-white border-slate-200 hover:border-slate-300 w-full sm:w-auto mb-2">
-                      <input
-                        type="checkbox"
-                        className="hidden"
-                        checked={isInvoiceChecked}
-                        onChange={() => setIsInvoiceChecked(!isInvoiceChecked)}
-                      />
-                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isInvoiceChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                        {isInvoiceChecked && <Check size={14} className="text-white" />}
-                      </div>
-                      <span className={`text-sm font-medium ${isInvoiceChecked ? 'text-slate-800' : 'text-slate-600'}`}>
-                        Invoice
-                      </span>
-                    </label>
+                    <OptionCheckbox
+                      label="Invoice"
+                      checked={isInvoiceChecked}
+                      onToggle={() => setIsInvoiceChecked(!isInvoiceChecked)}
+                      className="w-full sm:w-auto mb-2"
+                    />
 
                     {/* Invoice Split Settings (Free Features as per user) */}
                     {isInvoiceChecked && (

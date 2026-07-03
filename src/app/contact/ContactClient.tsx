@@ -167,29 +167,41 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                   {/* Name Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Your Name *</label>
+                  <div className="relative">
                     <input
                       type="text"
+                      id="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder="e.g. John Doe"
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-primary focus:outline-none text-slate-700 font-medium text-sm transition-colors"
+                      placeholder=" "
+                      className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
                     />
+                    <label 
+                      htmlFor="name"
+                      className="absolute text-sm text-slate-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-3 cursor-text"
+                    >
+                      Your Name *
+                    </label>
                   </div>
 
                   {/* Email Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Email Address *</label>
+                  <div className="relative">
                     <input
                       type="email"
+                      id="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                      placeholder="e.g. john@domain.com"
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-primary focus:outline-none text-slate-700 font-medium text-sm transition-colors"
+                      placeholder=" "
+                      className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
                     />
+                    <label 
+                      htmlFor="email"
+                      className="absolute text-sm text-slate-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-3 cursor-text"
+                    >
+                      Email Address *
+                    </label>
                   </div>
 
                 </div>
@@ -197,45 +209,63 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                   {/* Phone Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Phone Number</label>
+                  <div className="relative">
                     <input
                       type="tel"
+                      id="phone"
                       value={formData.phone}
                       onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                      placeholder="e.g. +91 99999 99999"
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-primary focus:outline-none text-slate-700 font-medium text-sm transition-colors"
+                      placeholder=" "
+                      className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
                     />
+                    <label 
+                      htmlFor="phone"
+                      className="absolute text-sm text-slate-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-3 cursor-text"
+                    >
+                      Phone Number
+                    </label>
                   </div>
 
                   {/* Subject Input */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Subject Topic</label>
+                  <div className="relative">
                     <select
+                      id="subject"
                       value={formData.subject}
                       onChange={(e) => setFormData(prev => ({ ...prev, subject: e.target.value }))}
-                      className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-primary focus:outline-none text-slate-700 font-medium text-sm cursor-pointer"
+                      className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all cursor-pointer"
                     >
                       <option value="support">Technical Support</option>
                       <option value="billing">Plans & Billing</option>
                       <option value="api">Enterprise Customization</option>
                       <option value="other">Other Inquiry</option>
                     </select>
+                    <label 
+                      htmlFor="subject"
+                      className="absolute text-sm text-slate-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-3 cursor-text"
+                    >
+                      Subject Topic
+                    </label>
                   </div>
 
                 </div>
 
                 {/* Message Input */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-500 uppercase">Inquiry Message *</label>
+                <div className="relative">
                   <textarea
+                    id="message"
                     required
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                    placeholder="Describe your issue or custom request in details..."
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:border-primary focus:outline-none text-slate-700 font-medium text-sm transition-colors resize-none"
+                    placeholder=" "
+                    className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all resize-none"
                   />
+                  <label 
+                    htmlFor="message"
+                    className="absolute text-sm text-slate-500 duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-white px-2 peer-focus:px-2 peer-focus:text-primary peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-6 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 left-3 cursor-text"
+                  >
+                    Inquiry Message *
+                  </label>
                 </div>
 
                 {/* Submit Button */}
