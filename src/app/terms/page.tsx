@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Terms of Service | TechKeySeller",
     description: "Read the terms of service and conditions for using TechKeySeller's marketplace automation tools.",
-    images: ["/api/og?title=Terms%20of%20Service%20%7C%20TechKeySeller"],
+    images: [{ url: "/api/og?title=Terms%20of%20Service%20%7C%20TechKeySeller", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

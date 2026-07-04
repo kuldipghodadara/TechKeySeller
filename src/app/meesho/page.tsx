@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Meesho PDF Label Cropper & Sort Tool | TechKeySeller",
     description: "Extract SKUs, sort by courier companies, and crop Meesho shipping labels instantly into print-ready A6 sizes with zero watermark.",
-    images: ["/api/og?title=Meesho%20PDF%20Label%20Cropper%20%26%20Sort%20Tool%20%7C%20TechKeySeller"],
+    images: [{ url: "/api/og?title=Meesho%20PDF%20Label%20Cropper%20%26%20Sort%20Tool%20%7C%20TechKeySeller", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

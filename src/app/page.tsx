@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TechKeySeller - Automate Your Marketplace Operations",
     description: "Process, Crop, Download & Manage thousands of Meesho, Flipkart, and Amazon shipping labels in seconds. Free 7 day trial.",
-    images: ["/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations"],
+    images: [{ url: "/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

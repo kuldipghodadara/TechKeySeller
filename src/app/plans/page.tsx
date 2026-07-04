@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pricing Plans | TechKeySeller",
     description: "Select the perfect pricing plan tailored to your order volume. Affordable rates for Flipkart, Meesho, and Amazon sellers.",
-    images: ["/api/og?title=Pricing%20Plans%20%7C%20TechKeySeller"],
+    images: [{ url: "/api/og?title=Pricing%20Plans%20%7C%20TechKeySeller", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Support | 24*7 TechKeySeller Help Desk",
     description: "Reach out to TechKeySeller support for any queries regarding Flipkart, Meesho, or Amazon label cropping tools.",
-    images: ["/api/og?title=Contact%20Support%20%7C%2024*7%20TechKeySeller%20Help%20Desk"],
+    images: [{ url: "/api/og?title=Contact%20Support%20%7C%2024*7%20TechKeySeller%20Help%20Desk", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

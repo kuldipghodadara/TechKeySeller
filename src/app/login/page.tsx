@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Secure Login | TechKeySeller E-commerce Automation",
     description: "Login to TechKeySeller to automate your Meesho and Flipkart operations.",
-    images: ["/api/og?title=Secure%20Login%20%7C%20TechKeySeller%20E-commerce%20Automation"],
+    images: [{ url: "/api/og?title=Secure%20Login%20%7C%20TechKeySeller%20E-commerce%20Automation", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

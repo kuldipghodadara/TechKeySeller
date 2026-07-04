@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Flipkart PDF Label Cropper & Sort Tool | TechKeySeller",
     description: "Crop Flipkart shipping labels and split invoices dynamically. Extract barcodes, SKU counts, and courier groups into print-ready sheets.",
-    images: ["/api/og?title=Flipkart%20PDF%20Label%20Cropper%20%26%20Sort%20Tool%20%7C%20TechKeySeller"],
+    images: [{ url: "/api/og?title=Flipkart%20PDF%20Label%20Cropper%20%26%20Sort%20Tool%20%7C%20TechKeySeller", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 

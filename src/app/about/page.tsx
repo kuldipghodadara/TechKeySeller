@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | TechKeySeller E-commerce Automation",
     description: "Learn how TechKeySeller is empowering e-commerce sellers in India with automated tools.",
-    images: ["/api/og?title=About%20Us%20%7C%20TechKeySeller%20E-commerce%20Automation"],
+    images: [{ url: "/api/og?title=About%20Us%20%7C%20TechKeySeller%20E-commerce%20Automation", width: 1200, height: 630, alt: "TechKeySeller" }],
   },
 };
 
