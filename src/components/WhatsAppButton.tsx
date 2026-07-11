@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const WHATSAPP_NUMBER = "917623922532";
-const WHATSAPP_MESSAGE = "hello techkeyseller";
+const WHATSAPP_MESSAGE = "hello labelprime";
 
 export default function WhatsAppButton() {
   return (

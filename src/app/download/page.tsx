@@ -3,7 +3,7 @@ import DownloadClient from "./DownloadClient";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Download | TechKeySeller",
+  title: "Download | labelprime",
   description: "Download desktop clients for Meesho, Flipkart, Amazon, and Myntra. Process your shipping labels offline with ease.",
 };
 

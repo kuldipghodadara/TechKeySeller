@@ -40,7 +40,7 @@ export default function Navbar() {
               <div className="relative w-9 h-9 group-hover:scale-105 transition-transform duration-200 shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="TechKeySeller Logo"
+                  alt="labelprime Logo"
                   fill
                   sizes="36px"
                   className="object-contain rounded-xl"
@@ -48,7 +48,7 @@ export default function Navbar() {
                 />
               </div>
               <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                TechKeySeller
+                labelprime
               </span>
             </Link>
           </div>

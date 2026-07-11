@@ -183,7 +183,7 @@ export default function FlipkartPage() {
     const url = URL.createObjectURL(croppedPdfBlob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `TechKeySeller_Flipkart_Cropped_${Date.now()}.pdf`;
+    link.download = `labelprime_Flipkart_Cropped_${Date.now()}.pdf`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -520,7 +520,7 @@ export default function FlipkartPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               onClick={() => {
-                toast.success("✅ Download Started: techkeyseller_flipkart_cropper.exe");
+                toast.success("✅ Download Started: labelprime_flipkart_cropper.exe");
                 toast.info("ℹ Starting client package installer download...");
               }}
               className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"

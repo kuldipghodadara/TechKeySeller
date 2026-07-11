@@ -132,7 +132,7 @@ export default function AmazonPage() {
 
   const handleDownload = () => {
     if (!croppedPdfBlob) return;
-    triggerBlobDownload(croppedPdfBlob, `TechKeySeller_Amazon_Labels_${Date.now()}.pdf`);
+    triggerBlobDownload(croppedPdfBlob, `labelprime_Amazon_Labels_${Date.now()}.pdf`);
   };
 
   const handleReset = () => {

@@ -58,7 +58,7 @@ export default function LoginClient() {
       >
         <div className="text-center mb-8">
           <h2 className="text-3xl font-extrabold text-slate-900">Welcome Back</h2>
-          <p className="text-slate-500 mt-2">Sign in to your TechKeySeller account</p>
+          <p className="text-slate-500 mt-2">Sign in to your labelprime account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">

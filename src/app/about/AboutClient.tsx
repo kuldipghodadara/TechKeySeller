@@ -17,7 +17,7 @@ export default function AboutPage() {
           Our Story
         </motion.div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          About TechKeySeller
+          About labelprime
         </h1>
         <p className="text-base sm:text-lg text-slate-600 font-medium">
           Empowering Indian marketplace sellers with lightning-fast automation. Spend less time on printing invoices and more time growing sales.
@@ -31,7 +31,7 @@ export default function AboutPage() {
             We Build Software for Modern E-commerce Logistics
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            TechKeySeller was founded with a single mission: to eliminate the daily manual hassle of order processing. E-commerce platforms like Meesho and Flipkart export shipping labels in layouts that require manual cutting, scaling, or printing adjustment. This burns hours and increases package errors.
+            labelprime was founded with a single mission: to eliminate the daily manual hassle of order processing. E-commerce platforms like Meesho and Flipkart export shipping labels in layouts that require manual cutting, scaling, or printing adjustment. This burns hours and increases package errors.
           </p>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
             Our sandbox-optimized web tools perform heavy calculations directly in the user's browser. With zero external server delays and absolute data safety, we enable instant cropping of thousands of labels to a standard 4x4 thermal format.

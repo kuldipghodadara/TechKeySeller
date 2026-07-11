@@ -24,25 +24,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | TechKeySeller - Automate Your Marketplace Operations",
-    default: "TechKeySeller - Automate Your Marketplace Operations",
+    template: "%s | labelprime - Automate Your Marketplace Operations",
+    default: "labelprime - Automate Your Marketplace Operations",
   },
   description:
     "Process, Crop, Download & Manage thousands of Meesho and Flipkart marketplace orders in seconds. The ultimate automated tool for Indian e-commerce sellers with secure data, excel report seller wise, sorting, and 24*7 support.",
   keywords: "meesho page crop, text invoice free, sorting, high qty, excel report seller wise, 7 day free, login, register, secure data, 24*7 support, meesho, flipkart, pdf cropper, label crop, label download, courier sort, sku sort, seller tool, e-commerce automation",
-  authors: [{ name: "TechKeySeller" }],
+  authors: [{ name: "labelprime" }],
   category: "E-commerce Automation Tool",
   openGraph: {
-    title: "TechKeySeller - Automate Your Marketplace Operations",
+    title: "labelprime - Automate Your Marketplace Operations",
     description: "Process, Crop, Download & Manage thousands of Meesho and Flipkart marketplace orders in seconds. 7 day free trial, 24*7 support, secure data.",
-    url: "https://techkeyseller.in",
-    siteName: "TechKeySeller",
+    url: "https://labelprime.in",
+    siteName: "labelprime",
     images: [
       {
-        url: "/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations",
+        url: "/api/og?title=labelprime%20-%20Automate%20Your%20Marketplace%20Operations",
         width: 1200,
         height: 630,
-        alt: "TechKeySeller E-commerce Automation",
+        alt: "labelprime E-commerce Automation",
       }
     ],
     locale: "en_IN",
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TechKeySeller - Automate Your Marketplace Operations",
+    title: "labelprime - Automate Your Marketplace Operations",
     description: "Automate your Meesho and Flipkart operations. Crop pages, sort by courier, excel report seller wise, and secure data.",
-    images: ["/api/og?title=TechKeySeller%20-%20Automate%20Your%20Marketplace%20Operations"],
+    images: ["/api/og?title=labelprime%20-%20Automate%20Your%20Marketplace%20Operations"],
   },
   robots: {
     index: true,

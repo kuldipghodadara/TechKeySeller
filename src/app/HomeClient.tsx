@@ -216,7 +216,7 @@ export default function HomePage() {
               <div className="w-3 h-3 rounded-full bg-rose-500" />
               <div className="w-3 h-3 rounded-full bg-amber-500" />
               <div className="w-3 h-3 rounded-full bg-emerald-500" />
-              <span className="text-xs text-slate-500 font-mono ml-4 select-none">techkeyseller.com/meesho</span>
+              <span className="text-xs text-slate-500 font-mono ml-4 select-none">labelprime.com/meesho</span>
             </div>
 
             <div className="p-4 bg-slate-950 rounded-2xl min-h-[300px] flex flex-col justify-between">
@@ -373,7 +373,7 @@ export default function HomePage() {
                 Designed to Handle Massive Festive Demands
               </h2>
               <p className="text-slate-400 text-base leading-relaxed">
-                Whether you process 10 orders a day or 10,000 during Big Billion Days or Meesho Maha-Discount Sales, TechKeySeller guarantees uninterrupted workflow directly in your web browser.
+                Whether you process 10 orders a day or 10,000 during Big Billion Days or Meesho Maha-Discount Sales, labelprime guarantees uninterrupted workflow directly in your web browser.
               </p>
               
               {/* Feature bullet list */}

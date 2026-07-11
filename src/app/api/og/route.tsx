@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const hasTitle = searchParams.has("title");
     const title = hasTitle
       ? searchParams.get("title")?.slice(0, 100)
-      : "TechKeySeller - Automate Your Marketplace Operations";
+      : "labelprime - Automate Your Marketplace Operations";
 
     return new ImageResponse(
       (
@@ -43,7 +43,7 @@ export async function GET(request: Request) {
                 letterSpacing: "-0.02em",
               }}
             >
-              TechKeySeller
+              labelprime
             </div>
           </div>
           <div

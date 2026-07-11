@@ -1,0 +1,10 @@
+# Windows 7 era browsers can no longer auto-update past a certain point,
+# so we widen the compatibility target beyond Tailwind/Next's modern defaults.
+# This does NOT change any component code — it only tells the CSS/JS build
+# tools (Lightning CSS, SWC) to emit safer fallbacks / broader syntax support.
+Chrome >= 60
+Firefox >= 60
+Edge >= 18
+Safari >= 12
+not IE 11
+not dead

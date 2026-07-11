@@ -16,14 +16,14 @@ export default function Footer() {
               <div className="relative w-8 h-8 rounded-lg overflow-hidden shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="TechKeySeller Logo"
+                  alt="labelprime Logo"
                   fill
                   sizes="32px"
                   className="object-contain"
                 />
               </div>
               <span className="font-extrabold text-lg tracking-tight text-white">
-                TechKeySeller
+                labelprime
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
@@ -77,7 +77,7 @@ export default function Footer() {
         {/* Divider */}
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-slate-500">
-            &copy; {currentYear} TechKeySeller. All rights reserved. Built for modern marketplace sellers.
+            &copy; {currentYear} labelprime. All rights reserved. Built for modern marketplace sellers.
           </p>
           <div className="flex gap-6 text-xs text-slate-500">
             <Link href="/privacy" className="hover:text-slate-400 transition-colors">Privacy Policy</Link>
