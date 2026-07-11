@@ -11,7 +11,8 @@ import { motion } from "framer-motion";
 
 export default function RegisterClient() {
   const router = useRouter();
-  
+  const { login } = useAuth();
+
   const [mobile, setMobile] = useState("");
   const [sellerName, setSellerName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,21 +52,52 @@ export default function RegisterClient() {
 
     setLoading(true);
     try {
+      const machineId = ApiClient.getMachineId();
+      const hardwareFingerprint = ApiClient.getHardwareFingerprint();
+
       const res = await ApiClient.post("/api/register", {
         mobile,
         seller_name: sellerName,
         email: email || undefined,
         gst_number: gstNumber || undefined,
         password,
-        machineId: ApiClient.getMachineId(),
-        hardwareFingerprint: ApiClient.getHardwareFingerprint(),
+        machineId,
+        hardwareFingerprint,
         platform: "userweb",
         source: "web"
       });
 
       if (res.status === 200 && res.data.success) {
-        toast.success(res.data.message || "Account created successfully! Please login.");
-        router.push("/login");
+        if (res.data.token) {
+          // Register endpoint already issued a session token.
+          toast.success(res.data.message || "Account created successfully!");
+          login({ token: res.data.token });
+          router.push("/");
+          return;
+        }
+
+        // The register endpoint doesn't return a token today. Immediately
+        // sign the user in with the credentials they just submitted, using
+        // the existing login endpoint, so they never see the login screen.
+        const loginRes = await ApiClient.post("/api/login", {
+          mobile,
+          password,
+          machineId,
+          hardwareFingerprint,
+          user: "web",
+          source: "web"
+        });
+
+        if (loginRes.status === 200 && loginRes.data.success && loginRes.data.token) {
+          toast.success(res.data.message || "Account created successfully!");
+          login({ token: loginRes.data.token });
+          router.push("/");
+        } else {
+          // Fallback: account exists but auto-login failed for some reason
+          // (e.g. requires verification). Don't strand the user silently.
+          toast.success(res.data.message || "Account created successfully! Please login.");
+          router.push("/login");
+        }
       } else {
         toast.error(res.data.message || "Registration failed");
       }
