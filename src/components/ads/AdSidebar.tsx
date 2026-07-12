@@ -4,13 +4,12 @@ import { useEffect, useRef } from 'react';
 import { useAds } from '@/hooks/useAds';
 
 interface AdProps {
-  adSlot: string;
-  adFormat?: string;
+  position: "left" | "right";
   className?: string;
   responsive?: boolean;
 }
 
-export default function AdSidebar({ adSlot, adFormat = "auto", className = "", responsive = true }: AdProps) {
+export default function AdSidebar({ position, className = "", responsive = true }: AdProps) {
   const { shouldShowAds } = useAds();
   const adLoaded = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -57,13 +56,17 @@ export default function AdSidebar({ adSlot, adFormat = "auto", className = "", r
     );
   }
 
+  const slot = position === "left" ? "4417742796" : "5374198873";
+
   return (
     <div ref={containerRef} className={`ad-container flex justify-center items-center overflow-hidden my-4 ${className}`} style={{ minHeight: "600px" }}>
       <ins
         className="adsbygoogle"
-        style={{ display: "inline-block", width: "300px", height: "600px" }}
-        data-ad-client={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT}
-        data-ad-slot={adSlot}
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-6905643454506078"
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
       />
     </div>
   );

@@ -23,7 +23,7 @@ export default function PageWithAdsLayout({ children }: { children: React.ReactN
       */}
       <div className="hidden min-[1632px]:block absolute top-0 bottom-0 right-[100%] mr-4 min-[1928px]:mr-6 w-[160px] min-[1928px]:w-[300px] pointer-events-none z-0">
         <div className="sticky top-[90px] w-full pointer-events-auto">
-          <AdSidebar adSlot="left-sidebar" className="w-full" />
+          <AdSidebar position="left" className="w-full" />
         </div>
       </div>
 
@@ -35,7 +35,7 @@ export default function PageWithAdsLayout({ children }: { children: React.ReactN
       */}
       <div className="hidden min-[1632px]:block absolute top-0 bottom-0 left-[100%] ml-4 min-[1928px]:ml-6 w-[160px] min-[1928px]:w-[300px] pointer-events-none z-0">
         <div className="sticky top-[90px] w-full pointer-events-auto">
-          <AdSidebar adSlot="right-sidebar" className="w-full" />
+          <AdSidebar position="right" className="w-full" />
         </div>
       </div>
 
