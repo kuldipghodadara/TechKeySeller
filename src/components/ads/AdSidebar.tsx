@@ -12,20 +12,18 @@ interface AdProps {
 export default function AdSidebar({ position, className = "", responsive = true }: AdProps) {
   const { shouldShowAds } = useAds();
   const adLoaded = useRef(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const insRef = useRef<HTMLModElement>(null);
 
   const isDev = process.env.NODE_ENV === 'development';
 
   useEffect(() => {
-    if (isDev || !shouldShowAds || adLoaded.current || !containerRef.current) return;
+    if (isDev || !shouldShowAds || adLoaded.current || !insRef.current) return;
 
-    const currentContainer = containerRef.current;
+    const currentIns = insRef.current;
 
-    const observer = new ResizeObserver((entries) => {
-      const { width, height } = entries[0].contentRect;
-      
-      // Wait until the container has a valid measurable size
-      if (width > 0 && height > 0 && !adLoaded.current) {
+    const observer = new ResizeObserver(() => {
+      // Wait until the ins element has a valid measurable size and is connected to the DOM
+      if (currentIns && currentIns.isConnected && currentIns.offsetWidth > 0 && !adLoaded.current) {
         adLoaded.current = true;
         observer.disconnect();
         
@@ -39,10 +37,10 @@ export default function AdSidebar({ position, className = "", responsive = true 
       }
     });
 
-    observer.observe(currentContainer);
+    observer.observe(currentIns);
 
     return () => observer.disconnect();
-  }, [shouldShowAds]);
+  }, [shouldShowAds, isDev]);
 
   if (!shouldShowAds) return null;
 
@@ -59,10 +57,11 @@ export default function AdSidebar({ position, className = "", responsive = true 
   const slot = position === "left" ? "4417742796" : "5374198873";
 
   return (
-    <div ref={containerRef} className={`ad-container flex justify-center items-center overflow-hidden my-4 ${className}`} style={{ minHeight: "600px" }}>
+    <div className={`ad-container w-full min-w-[160px] min-h-[600px] overflow-hidden my-4 ${className}`}>
       <ins
+        ref={insRef}
         className="adsbygoogle"
-        style={{ display: "block" }}
+        style={{ display: "block", minWidth: "160px", minHeight: "600px" }}
         data-ad-client="ca-pub-6905643454506078"
         data-ad-slot={slot}
         data-ad-format="auto"
