@@ -2,10 +2,12 @@
 
 import { motion } from "framer-motion";
 import { CheckCircle2, ShieldCheck, Zap, Globe, Sparkles } from "lucide-react";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function AboutPage() {
   return (
-    <div className="space-y-16 max-w-5xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-16 max-w-5xl mx-auto">
       
       {/* HERO SECTION */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
@@ -130,6 +132,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Download, Monitor, ChevronRight } from "lucide-react";
 import { platforms } from "@/config/platforms";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function DownloadClient() {
 
@@ -29,7 +30,8 @@ export default function DownloadClient() {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 py-12 sm:py-20 relative overflow-hidden">
+    <PageWithAdsLayout>
+      <div className="w-full max-w-7xl mx-auto px-6 py-12 sm:py-20 relative overflow-hidden">
 
       {/* Decorative Background Blobs */}
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
@@ -135,6 +137,8 @@ export default function DownloadClient() {
           </motion.div>
         ))}
       </motion.div>
-    </div>
+
+      </div>
+    </PageWithAdsLayout>
   );
 }

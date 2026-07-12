@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { platforms } from "@/config/platforms";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 import { 
   Zap, Crop, Download, ArrowUpDown, Truck, 
   FileSpreadsheet, Layers, Activity, Users, 
@@ -101,7 +102,8 @@ const itemVariants = {
 
 export default function HomePage() {
   return (
-    <div className="space-y-24 sm:space-y-32">
+    <PageWithAdsLayout>
+      <div className="space-y-24 sm:space-y-32">
       
       {/* 1. HERO SECTION */}
       <section className="relative pt-4 sm:pt-12 pb-8 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden">
@@ -436,9 +438,8 @@ export default function HomePage() {
         </div>
       </section>
 
-
-
       {/* Floating help / Scroll to top features are handled globally by layout wrappers or dedicated float buttons */}
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

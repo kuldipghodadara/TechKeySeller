@@ -2,10 +2,12 @@
 
 import { motion } from "framer-motion";
 import { ShieldAlert, Info, Check } from "lucide-react";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <PageWithAdsLayout>
+      <div className="max-w-4xl mx-auto space-y-8">
       <section className="text-center space-y-2">
         <h1 className="text-3xl font-extrabold text-slate-900">Privacy Policy</h1>
         <p className="text-slate-500 font-medium">Last updated: June 2026</p>
@@ -39,6 +41,7 @@ export default function PrivacyPage() {
           Our web application has billing integrations or API references. We do not control the data collections of external sites (such as Vercel API networks or payment gateways). Please check their respective privacy notices.
         </p>
       </section>
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

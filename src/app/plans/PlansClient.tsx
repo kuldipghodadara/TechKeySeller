@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Check, Download, Sparkles } from "lucide-react";
 
 import { platforms } from "@/config/platforms";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function PlansPage() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -33,7 +34,8 @@ export default function PlansPage() {
   };
 
   return (
-    <div className="space-y-16 max-w-6xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-16 max-w-6xl mx-auto">
 
       {/* HEADER SECTION */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
@@ -121,6 +123,7 @@ export default function PlansPage() {
         ))}
       </section>
 
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

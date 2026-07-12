@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import AdScriptManager from "@/components/ads/AdScriptManager";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -87,6 +88,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <WhatsAppButton />
+          <AdScriptManager />
         </Providers>
       </body>
     </html>

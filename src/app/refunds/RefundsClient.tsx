@@ -1,8 +1,11 @@
 "use client";
 
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
+
 export default function RefundsPage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <PageWithAdsLayout>
+      <div className="max-w-4xl mx-auto space-y-8">
       <section className="text-center space-y-2">
         <h1 className="text-3xl font-extrabold text-slate-900">Refund Policy</h1>
         <p className="text-slate-500 font-medium">Last updated: June 2026</p>
@@ -24,6 +27,7 @@ export default function RefundsPage() {
           To submit a request, please contact our support team at <a href="mailto:techkeyseller@gmail.com" className="text-primary hover:underline">techkeyseller@gmail.com</a> with your transaction receipt, registered email, and a description of the technical error.
         </p>
       </section>
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

@@ -1,8 +1,11 @@
 "use client";
 
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
+
 export default function TermsPage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <PageWithAdsLayout>
+      <div className="max-w-4xl mx-auto space-y-8">
       <section className="text-center space-y-2">
         <h1 className="text-3xl font-extrabold text-slate-900">Terms of Service</h1>
         <p className="text-slate-500 font-medium">Last updated: June 2026</p>
@@ -29,6 +32,7 @@ export default function TermsPage() {
           We reserve the right to modify pricing structures, subscription plans, and features at any time. Active subscriptions will remain valid under the agreements made during purchase.
         </p>
       </section>
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

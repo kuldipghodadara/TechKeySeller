@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { triggerStaggeredDownloads } from '@/utils/downloadFile';
 import HeroSection from '@/components/marketplace/HeroSection';
 import OptionCheckbox from '@/components/meesho/OptionCheckbox';
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 const DEFAULT_SORT_OPTIONS: Record<string, boolean> = {
   [FEATURES.CROP]: false,
@@ -237,9 +238,10 @@ export default function MeeshoClient() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
-      <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
+    <PageWithAdsLayout>
+      <div className="min-h-screen bg-slate-50 pb-20 rounded-[2rem] overflow-hidden shadow-sm">
+        <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
+        <div className="max-w-6xl mx-auto px-4 md:px-6 pt-10">
         <div className="mb-10">
           <HeroSection
             kicker="Meesho Label Tool"
@@ -709,5 +711,6 @@ export default function MeeshoClient() {
 
       </div>
     </div>
+    </PageWithAdsLayout>
   );
 }

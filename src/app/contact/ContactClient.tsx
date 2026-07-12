@@ -7,6 +7,7 @@ import {
   Mail, Phone, MapPin, Send, MessageSquare,
   HelpCircle, CheckCircle2, Clock
 } from "lucide-react";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -53,7 +54,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="space-y-16 max-w-5xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-16 max-w-5xl mx-auto">
 
       {/* TITLE HERO */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
@@ -295,6 +297,7 @@ export default function ContactPage() {
 
       </section>
 
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

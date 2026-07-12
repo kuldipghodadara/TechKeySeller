@@ -16,6 +16,7 @@ import ProcessTriggerButton from "@/components/marketplace/ProcessTriggerButton"
 import ProcessingLoader from "@/components/marketplace/ProcessingLoader";
 import CompletedPanel from "@/components/marketplace/CompletedPanel";
 import FeatureGrid from "@/components/marketplace/FeatureGrid";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 const FEATURE_ITEMS: { title: string; desc: string; feature: FeatureKey }[] = [
   {
@@ -145,7 +146,8 @@ export default function AmazonPage() {
   };
 
   return (
-    <div className="space-y-12 max-w-4xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-12 max-w-4xl mx-auto">
 
       <HeroSection
         kicker="Amazon Label Tool"
@@ -240,6 +242,7 @@ export default function AmazonPage() {
         }}
       />
 
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

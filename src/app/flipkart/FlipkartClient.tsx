@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { FeatureKey } from "@/constants/features";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function FlipkartPage() {
   const { checkAccess } = useFeatureAccess();
@@ -201,7 +202,8 @@ export default function FlipkartPage() {
   };
 
   return (
-    <div className="space-y-12 max-w-4xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-12 max-w-4xl mx-auto">
 
       {/* 1. HERO SECTION */}
       <section className="text-center space-y-4">
@@ -549,6 +551,7 @@ export default function FlipkartPage() {
           </div>
         </div>
       </section>   */}
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }
