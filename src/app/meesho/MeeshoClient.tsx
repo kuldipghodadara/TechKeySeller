@@ -692,7 +692,7 @@ export default function MeeshoClient() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl shadow-orange-500/20">
+      {/*     <div className="md:col-span-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl shadow-orange-500/20">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles size={20} />
               <h3 className="font-bold text-lg">Pro Features</h3>
@@ -706,7 +706,7 @@ export default function MeeshoClient() {
             >
               View Pricing
             </button>
-          </div>
+          </div> */}
         </div>
 
       </div>

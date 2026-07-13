@@ -145,7 +145,7 @@ export default function HomePage() {
             Process, Crop, Download & Manage thousands of marketplace shipping labels and orders in seconds. Increase packaging speed by 400%.
           </motion.p>
 
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -170,7 +170,7 @@ export default function HomePage() {
                 View Plans
               </motion.button>
             </Link>
-          </motion.div>
+          </motion.div> */}
         </div>
 
         {/* Hero Right Visual: Animated Mockup */}

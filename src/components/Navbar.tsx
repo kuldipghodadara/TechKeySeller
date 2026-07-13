@@ -13,7 +13,7 @@ const navItems = [
   { name: "Meesho", href: "/meesho" },
   { name: "Flipkart", href: "/flipkart" },
   { name: "Amazon", href: "/amazon" },
-  { name: "Plans", href: "/plans" },
+  // { name: "Plans", href: "/plans" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
   { name: "Download", href: "/download" },
