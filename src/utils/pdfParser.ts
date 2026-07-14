@@ -1,3 +1,18 @@
+// Polyfill Promise.withResolvers — required by pdfjs-dist 6.x internally.
+// Native support only landed in Chrome 119 / Firefox 121 / Safari 17.4.
+// This site targets Chrome ≥ 60, so we must shim it before pdfjs loads.
+if (typeof Promise.withResolvers === 'undefined') {
+  (Promise as any).withResolvers = function <T>() {
+    let resolve!: (value: T | PromiseLike<T>) => void;
+    let reject!: (reason?: unknown) => void;
+    const promise = new Promise<T>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  };
+}
+
 // Import types only, so they don't break SSR
 import type * as pdfjsLibType from 'pdfjs-dist';
 
