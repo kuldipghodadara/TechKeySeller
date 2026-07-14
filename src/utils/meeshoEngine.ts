@@ -236,7 +236,7 @@ async function getPdfjs() {
   if (!pdfjsLibCache) {
     pdfjsLibCache = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      pdfjsLibCache.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLibCache.version}/build/pdf.worker.min.mjs`;
+      pdfjsLibCache.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLibCache.version}/build/pdf.worker.min.js`;
     }
   }
   return pdfjsLibCache;

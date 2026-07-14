@@ -200,7 +200,7 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
   if (!pdfjsLib) {
     pdfjsLib = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
     }
   }
 

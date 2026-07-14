@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { platforms } from "@/config/platforms";
 import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 import { 
@@ -319,11 +320,9 @@ export default function HomePage() {
               <div className="mt-8 border-t border-slate-100 pt-4 flex items-center justify-center gap-3 text-xs font-bold">
                 <button
                   onClick={() => {
-                    import("sonner").then(({ toast }) => {
-                      toast.success(`✅ Client download started for ${card.name}!`);
-                      toast.info("ℹ Starting client package installer download...");
-                      window.open(card.downloadUrl || "YOUR_SERVER_URL_HERE", "_blank");
-                    });
+                    toast.success(`✅ Client download started for ${card.name}!`);
+                    toast.info("ℹ Starting client package installer download...");
+                    window.open(card.downloadUrl || "YOUR_SERVER_URL_HERE", "_blank");
                   }}
                   disabled={card.name !== "Meesho"}
                   className={`transition-colors ${
@@ -345,10 +344,8 @@ export default function HomePage() {
                 ) : (
                   <button
                     onClick={() => {
-                      import("sonner").then(({ toast }) => {
                         toast.warning(`🚧 ${card.name} integration tool is coming soon!`);
-                      });
-                    }}
+                      }}
                     className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
                   >
                     Read More

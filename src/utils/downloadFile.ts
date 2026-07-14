@@ -6,7 +6,9 @@ export function triggerBlobDownload(blob: Blob, filename: string) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  // Delay revocation so older Chrome versions (Windows 7) have time to
+  // start the download before the object URL is freed.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 interface DownloadableFile {
