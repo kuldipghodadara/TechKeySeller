@@ -1,38 +1,27 @@
 /**
  * pdf.worker.polyfill.mjs
  *
- * Wrapper around the real pdfjs worker that injects browser-compatibility
- * polyfills BEFORE the worker code runs.
+ * Polyfill wrapper for the pdfjs-dist Web Worker (Chrome < 130 / Windows 7).
  *
- * WHY THIS FILE EXISTS:
- *   pdfjs-dist uses modern JS APIs (Promise.try, Promise.withResolvers)
- *   inside the Web Worker thread. Workers run in an isolated context —
- *   main-thread polyfills do NOT reach them. Windows 7 caps at Chrome 109
- *   which is missing:
- *     • Promise.try          — Chrome 130+ only
- *     • Promise.withResolvers — Chrome 119+ only
+ * ─── WHY DYNAMIC IMPORT ────────────────────────────────────────────────────
+ * ES module `import` statements are HOISTED — they are evaluated BEFORE any
+ * other code in the module, regardless of where they appear in the file.
+ * The previous version of this file used:
  *
- * HOW IT WORKS:
- *   pdfParser.ts / meeshoEngine.ts point GlobalWorkerOptions.workerSrc here
- *   instead of directly to pdf.worker.min.mjs. This file polyfills first,
- *   then re-exports the real worker via ES module import.
+ *     import './pdf.worker.min.mjs';   ← WRONG: runs before polyfills
+ *
+ * which meant the pdfjs worker code ran before the polyfills were defined,
+ * causing `Promise.try is not a function` inside the worker thread.
+ *
+ * `await import(...)` is NOT hoisted — it runs exactly where it appears,
+ * so polyfills are fully applied before the pdfjs worker module loads.
+ * Top-level await in module workers is supported in Chrome 89+.
+ * ───────────────────────────────────────────────────────────────────────────
  */
 
-// ── Promise.try ─────────────────────────────────────────────────────────────
-// Chrome 130+, Firefox 132+, Safari 18.2+
-// Spec: https://tc39.es/proposal-promise-try/
-if (typeof Promise['try'] === 'undefined') {
-  Promise['try'] = function promiseTry(fn) {
-    return new Promise(function (resolve) {
-      resolve(fn());
-    });
-  };
-}
-
-// ── Promise.withResolvers ────────────────────────────────────────────────────
-// Chrome 119+, Firefox 121+, Safari 17.4+
+// ── Promise.withResolvers — Chrome 119+ ──────────────────────────────────────
 if (typeof Promise.withResolvers === 'undefined') {
-  Promise.withResolvers = function withResolvers() {
+  Promise.withResolvers = function () {
     var resolve, reject;
     var promise = new Promise(function (res, rej) {
       resolve = res;
@@ -42,6 +31,17 @@ if (typeof Promise.withResolvers === 'undefined') {
   };
 }
 
-// ── Load the actual pdfjs worker ─────────────────────────────────────────────
-// Both files live in /public so this relative import resolves correctly.
-import './pdf.worker.min.mjs';
+// ── Promise.try — Chrome 130+ ─────────────────────────────────────────────────
+if (typeof Promise['try'] === 'undefined') {
+  Promise['try'] = function (fn) {
+    return new Promise(function (resolve) {
+      resolve(fn());
+    });
+  };
+}
+
+// ── Load the actual pdfjs worker AFTER polyfills are in place ─────────────────
+// Dynamic import preserves execution order (polyfills first, worker second).
+// The worker file registers itself via globalThis side-effects and
+// responds with "ready" once message handlers are set up.
+await import('./pdf.worker.min.mjs');
