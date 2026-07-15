@@ -33,22 +33,38 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.labelprime.in"),
   title: {
-    template: "%s | labelprime",
+    template: "labelprime | %s",
     default:
-      "Meesho & Flipkart Label Crop Tool – Free Trial | labelprime",
+      "labelprime – Meesho & Flipkart Label Crop Tool | Free Trial",
   },
   description:
-    "Free Meesho label crop tool — sort by courier, SKU, bulk upload & export CSV. Also supports Flipkart, Amazon & Myntra. 7-day free trial. 100% data privacy.",
+    "labelprime (label prime) — Free Meesho label crop tool. Sort by courier, SKU, bulk upload & export CSV. Supports Flipkart, Amazon & Myntra. 7-day free trial. 100% data privacy.",
   applicationName: "labelprime",
   authors: [{ name: "labelprime", url: "https://www.labelprime.in" }],
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   category: "E-commerce Software",
+  // Brand + product keywords for Google brand search association
+  keywords: [
+    "labelprime",
+    "label prime",
+    "labelprime.in",
+    "label prime india",
+    "labelprime tool",
+    "label prime app",
+    "label prime software",
+    "labelprime meesho",
+    "label prime meesho tool",
+    "meesho label crop tool",
+    "flipkart label crop tool",
+    "shipping label automation india",
+    "ecommerce label software india",
+  ],
   openGraph: {
     title:
-      "Meesho & Flipkart Label Crop Tool – Free Trial | labelprime",
+      "labelprime – Meesho & Flipkart Label Crop Tool | Free Trial",
     description:
-      "Crop, sort by courier, filter by SKU & export CSV for Meesho, Flipkart, Amazon, Myntra. 7-day free trial. 100% client-side data privacy.",
+      "labelprime: Crop, sort by courier, filter by SKU & export CSV for Meesho, Flipkart, Amazon, Myntra. 7-day free trial. 100% client-side data privacy.",
     url: "https://www.labelprime.in",
     siteName: "labelprime",
     images: [
@@ -64,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meesho & Flipkart Label Crop Tool | labelprime",
+    title: "labelprime – Meesho & Flipkart Label Crop Tool",
     description:
-      "Free Meesho label crop tool with courier sort, SKU filter, multi-file upload, and CSV export. 7-day free trial.",
+      "labelprime: Free Meesho label crop tool with courier sort, SKU filter, multi-file upload, and CSV export. 7-day free trial.",
     images: ["https://www.labelprime.in/og-image.png"],
   },
   robots: {

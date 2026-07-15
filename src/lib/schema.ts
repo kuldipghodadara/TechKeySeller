@@ -8,9 +8,10 @@ export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "labelprime",
+  alternateName: ["label prime", "label prime india", "labelprime.in"],
   url: "https://www.labelprime.in",
   description:
-    "Free Meesho & Flipkart label crop tool with courier sorting, SKU filtering, bulk upload, and CSV export. Supports Amazon, Myntra. 7-day free trial.",
+    "labelprime (label prime) — Free Meesho & Flipkart label crop tool with courier sorting, SKU filtering, bulk upload, and CSV export. Supports Amazon, Myntra. 7-day free trial.",
   potentialAction: {
     "@type": "SearchAction",
     target: {
@@ -27,6 +28,7 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "labelprime",
+  alternateName: ["label prime", "label prime india", "TechKeySeller"],
   legalName: "TechKeySeller",
   url: "https://www.labelprime.in",
   logo: {
@@ -36,7 +38,7 @@ export const organizationSchema = {
     height: 600,
   },
   description:
-    "labelprime is an eCommerce shipping label automation software for Indian marketplace sellers on Meesho, Flipkart, Amazon, Myntra.",
+    "labelprime (label prime) is an eCommerce shipping label automation software for Indian marketplace sellers on Meesho, Flipkart, Amazon, Myntra.",
   address: {
     "@type": "PostalAddress",
     addressRegion: "Gujarat",
@@ -62,12 +64,13 @@ export const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "labelprime — Meesho & Flipkart Label Crop Tool",
+  alternateName: ["label prime", "label prime tool", "labelprime app"],
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "E-commerce Label Automation",
   operatingSystem: "Web, Windows",
   url: "https://www.labelprime.in",
   description:
-    "Meesho & Flipkart label crop tool with courier sort, SKU filter, multi-file upload, CSV export. Supports Amazon and Myntra. 100% client-side data privacy.",
+    "labelprime (label prime) — Meesho & Flipkart label crop tool with courier sort, SKU filter, multi-file upload, CSV export. Supports Amazon and Myntra. 100% client-side data privacy.",
   screenshot: "https://www.labelprime.in/og-image.png",
   featureList: [
     "Meesho Label Crop Tool",
@@ -95,6 +98,7 @@ export const softwareSchema = {
   publisher: {
     "@type": "Organization",
     name: "labelprime",
+    alternateName: "label prime",
     url: "https://www.labelprime.in",
   },
 };
