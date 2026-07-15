@@ -236,9 +236,9 @@ async function getPdfjs() {
   if (!pdfjsLibCache) {
     pdfjsLibCache = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      // Use the local bundled worker — same as pdfParser.ts — to avoid CDN
-      // failures on Windows 7 browsers or slow/offline connections.
-      pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      // Use the polyfill wrapper so worker-thread code (pdfjs) gets
+      // Promise.try / Promise.withResolvers on Chrome < 130 (Windows 7).
+      pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.polyfill.mjs';
     }
   }
   return pdfjsLibCache;

@@ -1,6 +1,8 @@
-// Polyfill Promise.withResolvers — required by pdfjs-dist 6.x internally.
-// Native support only landed in Chrome 119 / Firefox 121 / Safari 17.4.
-// This site targets Chrome ≥ 60, so we must shim it before pdfjs loads.
+// ── Main-thread polyfills for pdfjs-dist ────────────────────────────────────
+// These run on the main thread. The WORKER-thread equivalents live in
+// /public/pdf.worker.polyfill.mjs (loaded via GlobalWorkerOptions.workerSrc).
+
+// Promise.withResolvers — Chrome 119+, Firefox 121+, Safari 17.4+
 if (typeof Promise.withResolvers === 'undefined') {
   (Promise as any).withResolvers = function <T>() {
     let resolve!: (value: T | PromiseLike<T>) => void;
@@ -10,6 +12,13 @@ if (typeof Promise.withResolvers === 'undefined') {
       reject = rej;
     });
     return { promise, resolve, reject };
+  };
+}
+
+// Promise.try — Chrome 130+, Firefox 132+, Safari 18.2+
+if (typeof (Promise as any)['try'] === 'undefined') {
+  (Promise as any)['try'] = function <T>(fn: () => T | PromiseLike<T>): Promise<T> {
+    return new Promise<T>((resolve) => resolve(fn()));
   };
 }
 
@@ -215,7 +224,9 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
   if (!pdfjsLib) {
     pdfjsLib = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      // Use the polyfill wrapper so worker-thread code (pdfjs) gets
+      // Promise.try / Promise.withResolvers on Chrome < 130 (Windows 7).
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.polyfill.mjs';
     }
   }
 
