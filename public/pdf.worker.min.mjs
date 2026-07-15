@@ -1,3 +1,5 @@
+﻿if(typeof Promise.withResolvers==='undefined'){Promise.withResolvers=function(){var r,e,p=new Promise(function(a,b){r=a;e=b});return{promise:p,resolve:r,reject:e};};}
+if(typeof Promise['try']==='undefined'){Promise['try']=function(fn){return new Promise(function(r){r(fn())});};}
 /**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page

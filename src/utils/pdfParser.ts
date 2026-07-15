@@ -224,9 +224,9 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
   if (!pdfjsLib) {
     pdfjsLib = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      // Use the polyfill wrapper so worker-thread code (pdfjs) gets
-      // Promise.try / Promise.withResolvers on Chrome < 130 (Windows 7).
-      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.polyfill.mjs';
+      // Polyfills for Chrome < 130 (Promise.try, Promise.withResolvers) are
+      // prepended directly inside the worker file — no wrapper needed.
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
     }
   }
 
