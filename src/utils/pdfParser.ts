@@ -224,9 +224,35 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
   if (!pdfjsLib) {
     pdfjsLib = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      // Polyfills for Chrome < 130 (Promise.try, Promise.withResolvers) are
-      // prepended directly inside the worker file — no wrapper needed.
-      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      // Bundle the worker handler into the main thread instead of spawning
+      // a separate Worker. pdfjs supports a "FakeWorker" mode where it runs
+      // the PDF engine on the main thread — we activate it by pre-wiring
+      // WorkerMessageHandler via Object.defineProperty before pdfjs's own
+      // getter runs. This works on Chrome 63+ (dynamic import support) and
+      // avoids `new Worker(url, {type:'module'})` which requires Chrome 80+.
+      try {
+        const workerModule = await import('pdfjs-dist/build/pdf.worker.mjs');
+        // pdfjs._setupFakeWorkerGlobal is a static class getter (strict mode).
+        // Direct assignment (=) silently fails; Object.defineProperty replaces
+        // the getter with a data property, which is what we need.
+        Object.defineProperty(
+          (pdfjsLib as any).PDFWorker,
+          '_setupFakeWorkerGlobal',
+          {
+            value: Promise.resolve(workerModule.WorkerMessageHandler),
+            writable: true,
+            configurable: true,
+            enumerable: true,
+          }
+        );
+        // Empty workerSrc ensures pdfjs skips the real-worker spawn attempt
+        // and immediately falls through to #setupFakeWorker().
+        (pdfjsLib as any).GlobalWorkerOptions.workerSrc = '';
+      } catch {
+        // Chrome < 63 (no dynamic import) or any unexpected error:
+        // fall back to the file-based module worker (Chrome 80+ only).
+        pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      }
     }
   }
 
