@@ -113,6 +113,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
         {/* Global Structured Data — injected on every page */}
