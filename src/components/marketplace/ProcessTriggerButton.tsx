@@ -11,7 +11,8 @@ export default function ProcessTriggerButton({ onClick, disabled, label }: Proce
     <button
       onClick={onClick}
       disabled={disabled}
-      className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/25 disabled:from-slate-200 disabled:to-slate-300 disabled:shadow-none text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer"
+      className="w-full text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+      style={{ background: disabled ? '' : 'linear-gradient(to right, #2563eb, #4f46e5)', boxShadow: disabled ? 'none' : '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
     >
       <Crop size={22} />
       {label}

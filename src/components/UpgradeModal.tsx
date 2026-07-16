@@ -20,7 +20,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ isOpen, onClose }) =
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm" style={{ backgroundColor: 'rgba(15, 23, 42, 0.5)' }}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -28,7 +28,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ isOpen, onClose }) =
             className="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-sm w-full overflow-hidden"
           >
             <div className="p-6 text-center">
-              <div className="mx-auto w-16 h-16 bg-gradient-to-tr from-amber-400 to-orange-500 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-orange-500/30">
+              <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-lg" style={{ background: 'linear-gradient(to top right, #fbbf24, #f97316)', boxShadow: '0 10px 15px -3px rgba(249, 115, 22, 0.3)' }}>
                 <Crown size={32} className="text-white" />
               </div>
               
@@ -47,7 +47,8 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ isOpen, onClose }) =
                     onClose();
                     router.push("/plans");
                   }}
-                  className="w-full py-3.5 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full py-3.5 px-4 text-white font-bold rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  style={{ background: 'linear-gradient(to right, #f59e0b, #f97316)', boxShadow: '0 10px 15px -3px rgba(249, 115, 22, 0.2)' }}
                 >
                   Upgrade Now
                 </button>

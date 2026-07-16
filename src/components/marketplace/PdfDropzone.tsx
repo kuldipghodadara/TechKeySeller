@@ -42,7 +42,7 @@ export default function PdfDropzone({
         className="hidden"
       />
 
-      <div className="w-16 h-16 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center shadow-inner">
+      <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shadow-inner">
         <Upload size={28} />
       </div>
 

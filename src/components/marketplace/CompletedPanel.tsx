@@ -26,7 +26,7 @@ export default function CompletedPanel({
 }: CompletedPanelProps) {
   return (
     <div className="py-10 flex flex-col items-center justify-center text-center space-y-8">
-      <div className="w-20 h-20 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/10 border border-blue-500/20">
+      <div className="w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm border border-blue-200">
         <CheckCircle2 size={42} />
       </div>
 
@@ -49,7 +49,8 @@ export default function CompletedPanel({
       <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md pt-2">
         <button
           onClick={onDownload}
-          className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
+          className="flex-1 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
+          style={{ background: 'linear-gradient(to right, #2563eb, #4f46e5)', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
         >
           <FileDown size={20} />
           {downloadLabel}

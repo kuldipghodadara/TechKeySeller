@@ -14,7 +14,7 @@ export default function HeroSection({
   kicker,
   title,
   description,
-  kickerClassName = "bg-blue-500/10 border border-blue-500/20 text-blue-600",
+  kickerClassName = "bg-blue-100 border border-blue-200 text-blue-600",
 }: HeroSectionProps) {
   return (
     <section className="text-center space-y-4">

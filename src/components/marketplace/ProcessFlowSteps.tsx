@@ -18,7 +18,7 @@ export default function ProcessFlowSteps({ steps }: ProcessFlowStepsProps) {
           className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start"
         >
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${step.badgeClassName ?? "bg-blue-600/10 text-blue-600"}`}
+            className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${step.badgeClassName ?? "bg-blue-100 text-blue-600"}`}
           >
             {idx + 1}
           </div>

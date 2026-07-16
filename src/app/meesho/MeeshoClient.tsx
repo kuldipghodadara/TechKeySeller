@@ -247,7 +247,7 @@ export default function MeeshoClient() {
             kicker="Meesho Label Tool"
             title="Meesho Label Processing"
             description="Upload your Meesho shipping labels for instant sorting and customized reports."
-            kickerClassName="bg-pink-500/10 border border-pink-500/20 text-pink-600"
+            kickerClassName="bg-pink-100 border border-pink-200 text-pink-600"
           />
         </div>
 
@@ -261,7 +261,7 @@ export default function MeeshoClient() {
         )}
 
         {user && user.expiry_date && new Date(user.expiry_date).getTime() < Date.now() && (
-          <div className="mb-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl px-5 py-4 shadow-sm shadow-red-100/50">
+          <div className="mb-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl px-5 py-4 shadow-sm">
             <Unlock size={20} className="shrink-0" />
             <p className="text-sm font-medium">
               <b>Your plan has expired!</b> Premium features are disabled. Please renew your subscription to unlock them.
@@ -278,7 +278,7 @@ export default function MeeshoClient() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
+              className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
             >
               <div className="flex items-center gap-2 mb-6">
                 <Settings size={20} className="text-slate-500" />
@@ -288,7 +288,7 @@ export default function MeeshoClient() {
               <div className="space-y-6">
 
                 {/* PRIMARY SORTING */}
-                <div className="border border-slate-200 bg-slate-50/50 rounded-2xl p-5 relative mt-4">
+                <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
                   <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
@@ -350,7 +350,7 @@ export default function MeeshoClient() {
                 </div>
 
                 {/* ADVANCED SORTING MATRIX */}
-                <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50/50' : 'border-slate-200 bg-white'}`}>
+                <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}>
                   <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
                     <input
                       type="checkbox"
@@ -431,7 +431,7 @@ export default function MeeshoClient() {
                 </div>
 
                 {/* REPORTS & INVOICE SECTION */}
-                <div className="border border-slate-200 bg-slate-50/50 rounded-2xl p-5 relative mt-4">
+                <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
                   <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4">
@@ -505,7 +505,7 @@ export default function MeeshoClient() {
           <div className="lg:col-span-4 space-y-6">
 
             {/* File Upload Zone */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40">
+            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200">
               <input
                 type="file"
                 ref={fileInputRef}
@@ -578,8 +578,8 @@ export default function MeeshoClient() {
 
             {/* Processing and Actions */}
             {!completedStats && (
-              <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
-                <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100/50'}`}>
+              <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
+                <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100'}`}>
                   <input
                     type="checkbox"
                     className="hidden"
@@ -625,8 +625,8 @@ export default function MeeshoClient() {
 
             {/* Success Area */}
             {completedStats && (
-              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-3xl text-white shadow-xl shadow-slate-800/20 text-center relative overflow-hidden">
-                <div className="absolute -top-12 -right-12 text-white/10">
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-6 rounded-3xl text-white shadow-xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #1e293b, #0f172a)' }}>
+                <div className="absolute -top-12 -right-12 text-white opacity-10">
                   <CheckCircle2 size={140} />
                 </div>
                 <div className="relative z-10">
@@ -637,15 +637,15 @@ export default function MeeshoClient() {
                   <p className="text-slate-300 text-sm mb-6">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
 
                   <div className="grid grid-cols-3 gap-2 mb-6">
-                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
                       <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Labels</p>
                       <p className="text-xl font-bold">{completedStats.totalLabels}</p>
                     </div>
-                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
                       <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">High Qty</p>
                       <p className="text-xl font-bold">{completedStats.higherQtyTotal}</p>
                     </div>
-                    <div className="bg-black/10 rounded-2xl p-3 backdrop-blur-sm border border-white/10">
+                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
                       <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Dupes</p>
                       <p className="text-xl font-bold">{completedStats.duplicateCount}</p>
                     </div>
@@ -676,7 +676,7 @@ export default function MeeshoClient() {
 
         {/* Info Section (moved to bottom) */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mt-8">
-          <div className="md:col-span-3 bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200/40">
+          <div className="md:col-span-3 bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200">
             <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
               <HelpCircle size={18} className="text-blue-500" />
               How it works
@@ -697,7 +697,7 @@ export default function MeeshoClient() {
             </ul>
           </div>
 
-      {/*     <div className="md:col-span-2 bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl p-6 text-white shadow-xl shadow-orange-500/20">
+      {/*     <div className="md:col-span-2 rounded-3xl p-6 text-white shadow-xl" style={{ background: 'linear-gradient(to bottom right, #fbbf24, #f97316)' }}>
             <div className="flex items-center gap-2 mb-2">
               <Sparkles size={20} />
               <h3 className="font-bold text-lg">Pro Features</h3>
