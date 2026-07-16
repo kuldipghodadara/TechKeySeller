@@ -236,22 +236,7 @@ async function getPdfjs() {
   if (!pdfjsLibCache) {
     pdfjsLibCache = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      try {
-        const workerModule = await import('pdfjs-dist/build/pdf.worker.mjs');
-        Object.defineProperty(
-          (pdfjsLibCache as any).PDFWorker,
-          '_setupFakeWorkerGlobal',
-          {
-            value: Promise.resolve(workerModule.WorkerMessageHandler),
-            writable: true,
-            configurable: true,
-            enumerable: true,
-          }
-        );
-        (pdfjsLibCache as any).GlobalWorkerOptions.workerSrc = '';
-      } catch {
-        pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-      }
+      pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
     }
   }
   return pdfjsLibCache;

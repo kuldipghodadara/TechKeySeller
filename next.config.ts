@@ -3,15 +3,18 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Transpile ESM-only packages so they work in older Chrome builds
   // (Windows 7 ships with Chrome versions that predate native ESM support).
-  // pdfjs-dist 6.x uses modern JS syntax (private class fields, logical
-  // assignment operators, etc.) that Chrome ≤ 109 (the last build for Win 7)
-  // cannot parse — adding it here makes SWC down-compile it to match
-  // the .browserslistrc targets (Chrome ≥ 60), fixing the ChunkLoadError.
+  //
+  // ⚠ pdfjs-dist is intentionally NOT listed here. SWC would transform its
+  //   private class fields (#isWorkerDisabled, #mainThreadWorkerMessageHandler,
+  //   etc.) into WeakMap-based polyfills targeting Chrome 60, which silently
+  //   breaks pdfjs's internal state management and causes the worker-init
+  //   'Cannot destructure docId' crash. Chrome 109 (Windows 7 max) supports
+  //   all pdfjs syntax natively — we only need the runtime polyfills in
+  //   pdfParser.ts (Promise.withResolvers, Promise.try, structuredClone).
   transpilePackages: [
     "framer-motion",
     "sonner",
     "lucide-react",
-    "pdfjs-dist",
   ],
 
   // Next.js 16 defaults to Turbopack. The canvas alias tells Turbopack
