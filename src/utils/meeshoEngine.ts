@@ -264,7 +264,7 @@ async function renderRecordToPng(srcDocs: PDFDocument[], rec: MergedRecord, crop
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas context unavailable');
 
-  await pdfPage.render({ canvas, canvasContext: ctx, viewport }).promise;
+  await pdfPage.render({ canvasContext: ctx, viewport }).promise;
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(blob => {
