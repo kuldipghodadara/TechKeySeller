@@ -22,6 +22,35 @@ if (typeof (Promise as any)['try'] === 'undefined') {
   };
 }
 
+// structuredClone — Chrome 98+, Firefox 94+, Safari 15.4+
+// pdfjs-dist v6 uses this in LoopbackPort.postMessage() (fake-worker mode),
+// called for every message exchanged between the main thread and the
+// simulated worker. Without it the entire PDF load throws ReferenceError.
+if (typeof globalThis.structuredClone === 'undefined') {
+  (globalThis as any).structuredClone = function cloneValue(val: unknown): unknown {
+    if (val === null || typeof val !== 'object') return val;
+    // ArrayBuffer — slice produces a true copy
+    if (val instanceof ArrayBuffer) return val.slice(0);
+    // All TypedArray / DataView views (Uint8Array, Int32Array, etc.)
+    if (ArrayBuffer.isView(val)) {
+      const src = val as ArrayBufferView;
+      return new (src.constructor as { new(buf: ArrayBuffer): ArrayBufferView })(
+        (src.buffer as ArrayBuffer).slice(0)
+      );
+    }
+    // Date
+    if (val instanceof Date) return new Date(val.getTime());
+    // Array — recurse each element
+    if (Array.isArray(val)) return val.map(cloneValue);
+    // Plain object — recurse own enumerable keys
+    const result: Record<string, unknown> = {};
+    for (const key of Object.keys(val as object)) {
+      result[key] = cloneValue((val as Record<string, unknown>)[key]);
+    }
+    return result;
+  };
+}
+
 // Import types only, so they don't break SSR
 import type * as pdfjsLibType from 'pdfjs-dist';
 
