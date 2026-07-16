@@ -42,7 +42,7 @@ export default function DownloadClient() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-bold text-indigo-600 uppercase tracking-wider shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-600 uppercase tracking-wider shadow-sm"
         >
           <Monitor size={16} />
           Desktop Applications
@@ -53,7 +53,7 @@ export default function DownloadClient() {
           animate={{ opacity: 1, y: 0 }}
           className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight"
         >
-          Download <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Client Apps</span>
+          Download <span style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundImage: 'linear-gradient(to right, #4f46e5, #9333ea)' }}>Client Apps</span>
         </motion.h1>
 
         <motion.p
@@ -119,11 +119,12 @@ export default function DownloadClient() {
                 className={`w-full relative overflow-hidden text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 group/btn ${
                   !item.isDownloadActive
                     ? "bg-slate-300 cursor-not-allowed opacity-70 hover:shadow-none shadow-none"
-                    : "bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-xl hover:scale-[1.02] cursor-pointer"
+                    : "bg-blue-600 hover:shadow-xl hover:scale-[1.02] cursor-pointer"
                 }`}
+                style={{ background: item.isDownloadActive ? 'linear-gradient(to right, #2563eb, #8b5cf6)' : '' }}
               >
                 {item.isDownloadActive && (
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-out" />
+                  <div className="absolute inset-0 bg-white opacity-20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-out" />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5 text-xs sm:text-sm">
                   <Download size={16} />

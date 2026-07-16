@@ -14,7 +14,7 @@ export default function AboutPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-bold text-primary uppercase tracking-wider"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-xs font-bold text-blue-600 uppercase tracking-wider"
         >
           Our Story
         </motion.div>
@@ -40,7 +40,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="relative">
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/15 rounded-[2rem] blur-2xl -z-10" />
+          <div className="absolute inset-0 rounded-[2rem] blur-2xl -z-10" style={{ background: 'linear-gradient(to top right, rgba(37, 99, 235, 0.1), rgba(139, 92, 246, 0.15))' }} />
           <div className="bg-white border border-slate-200/80 p-8 rounded-[2rem] shadow-xl space-y-6">
             <h3 className="font-extrabold text-slate-900 text-lg flex items-center gap-2">
               <Sparkles className="text-secondary" size={20} />
@@ -48,7 +48,7 @@ export default function AboutPage() {
             </h3>
             <ul className="space-y-4">
               <li className="flex gap-3 items-start">
-                <div className="w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
                   <CheckCircle2 size={12} />
                 </div>
                 <div>
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 </div>
               </li>
               <li className="flex gap-3 items-start">
-                <div className="w-5 h-5 rounded-full bg-secondary/10 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
                   <Zap size={12} />
                 </div>
                 <div>
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 </div>
               </li>
               <li className="flex gap-3 items-start">
-                <div className="w-5 h-5 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                   <ShieldCheck size={12} />
                 </div>
                 <div>
@@ -81,7 +81,7 @@ export default function AboutPage() {
 
       {/* STATS BANNER */}
       <section className="bg-slate-900 rounded-[2.5rem] p-8 sm:p-12 text-center text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl" style={{ backgroundColor: 'rgba(37, 99, 235, 0.1)' }} />
         <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
           <div className="space-y-1">
             <h3 className="text-3xl sm:text-4xl font-extrabold text-primary">500+</h3>
@@ -103,7 +103,7 @@ export default function AboutPage() {
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">Our Design Philosophy</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-sm text-center space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
               <Zap size={22} />
             </div>
             <h3 className="font-bold text-slate-900 text-base">Speed Above All</h3>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-sm text-center space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mx-auto">
               <ShieldCheck size={22} />
             </div>
             <h3 className="font-bold text-slate-900 text-base">Data Confidentiality</h3>
@@ -121,7 +121,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-sm text-center space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
               <Globe size={22} />
             </div>
             <h3 className="font-bold text-slate-900 text-base">Continuous Support</h3>
