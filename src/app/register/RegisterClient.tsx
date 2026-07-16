@@ -127,7 +127,7 @@ export default function RegisterClient() {
               id="sellerName"
               value={sellerName}
               onChange={(e) => setSellerName(e.target.value)}
-              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
+              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all"
               placeholder=" "
               required
             />
@@ -145,7 +145,7 @@ export default function RegisterClient() {
               id="mobile"
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
+              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all"
               placeholder=" "
               required
               maxLength={10}
@@ -164,7 +164,7 @@ export default function RegisterClient() {
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
+              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all"
               placeholder=" "
             />
             <label 
@@ -181,7 +181,7 @@ export default function RegisterClient() {
               id="gstNumber"
               value={gstNumber}
               onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
-              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all uppercase"
+              className="block w-full px-4 pb-2.5 pt-4 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all uppercase"
               placeholder=" "
               maxLength={15}
             />
@@ -199,7 +199,7 @@ export default function RegisterClient() {
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="block w-full px-4 pb-2.5 pt-4 pr-12 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
+              className="block w-full px-4 pb-2.5 pt-4 pr-12 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all"
               placeholder=" "
               required
               minLength={6}
@@ -227,7 +227,7 @@ export default function RegisterClient() {
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="block w-full px-4 pb-2.5 pt-4 pr-12 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary peer transition-all"
+              className="block w-full px-4 pb-2.5 pt-4 pr-12 text-sm text-slate-900 bg-white rounded-xl border border-slate-200 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-primary peer transition-all"
               placeholder=" "
               required
               minLength={6}
@@ -252,7 +252,8 @@ export default function RegisterClient() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 text-white py-4 rounded-xl font-bold shadow-lg transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+            style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
           >
             {loading ? <Loader2 className="animate-spin" size={20} /> : "Create Account"}
             {!loading && <ArrowRight size={20} />}

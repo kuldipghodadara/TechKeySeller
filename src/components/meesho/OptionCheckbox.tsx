@@ -27,9 +27,10 @@ export default function OptionCheckbox({
   return (
     <label
       className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${!allowed
-        ? "bg-slate-50 border-slate-200 opacity-40 cursor-not-allowed"
+        ? "bg-slate-50 border-slate-200 cursor-not-allowed"
         : "cursor-pointer " + (isChecked ? "bg-slate-100 border-slate-300 shadow-sm" : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50")
         } ${className}`}
+      style={{ opacity: !allowed ? 0.4 : 1 }}
       onClick={(e) => {
         if (!allowed) {
           e.preventDefault();
