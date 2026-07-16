@@ -153,13 +153,13 @@ export default function AmazonPage() {
         kicker="Amazon Label Tool"
         title="Amazon PDF Label Splitter & Cropper"
         description="Discard invoices and extract shipping labels instantly. Our tool automatically keeps label pages (odd pages) and removes tax invoices (even pages)."
-        kickerClassName="bg-amber-500/10 border border-amber-500/20 text-amber-600"
+        kickerClassName="bg-amber-100 border border-amber-200 text-amber-600"
       />
 
       <ProcessFlowSteps
         steps={[
           { title: "Remove Invoices", description: "Upload multi-order PDFs. We automatically keep only the shipping labels and discard the invoice pages." },
-          { title: "Download Labels", description: "Get clean, print-ready shipping labels merged into one document. Ready to stick on thermal tags.", badgeClassName: "bg-amber-500/10 text-amber-600" },
+          { title: "Download Labels", description: "Get clean, print-ready shipping labels merged into one document. Ready to stick on thermal tags.", badgeClassName: "bg-amber-100 text-amber-600" },
         ]}
       />
 

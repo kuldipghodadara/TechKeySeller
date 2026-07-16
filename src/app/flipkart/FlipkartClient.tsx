@@ -340,7 +340,8 @@ export default function FlipkartPage() {
               <button
                 onClick={handleCrop}
                 disabled={files.length === 0}
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:shadow-blue-500/25 disabled:from-slate-200 disabled:to-slate-300 disabled:shadow-none text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer"
+                className="w-full text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
+                style={{ background: files.length === 0 ? '' : 'linear-gradient(to right, #2563eb, #4f46e5)', boxShadow: files.length === 0 ? 'none' : '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
               >
                 <Crop size={22} />
                 Crop Flipkart Labels
@@ -376,7 +377,8 @@ export default function FlipkartPage() {
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${loaderProgress}%` }}
-                    className="h-full bg-gradient-to-r from-blue-600 to-indigo-600"
+                    className="h-full"
+                    style={{ background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}
                   />
                 </div>
                 <p className="text-xs text-slate-400 font-mono">
@@ -434,7 +436,8 @@ export default function FlipkartPage() {
               <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md pt-2">
                 <button
                   onClick={handleDownload}
-                  className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:shadow-lg hover:shadow-emerald-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
+                  className="flex-1 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
+                  style={{ background: 'linear-gradient(to right, #10b981, #0d9488)', boxShadow: '0 10px 15px -3px rgba(16, 185, 129, 0.2)' }}
                 >
                   <FileDown size={20} />
                   Download Crop PDF
@@ -525,7 +528,8 @@ export default function FlipkartPage() {
                 toast.success("✅ Download Started: labelprime_flipkart_cropper.exe");
                 toast.info("ℹ Starting client package installer download...");
               }}
-              className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
+              className="px-6 py-3 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
+              style={{ background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}
             >
               Download Desktop Client (Windows)
             </button>

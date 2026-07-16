@@ -110,8 +110,8 @@ export default function HomePage() {
       <section className="relative pt-4 sm:pt-12 pb-8 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden">
         
         {/* Abstract Background Blurs */}
-        <div className="absolute top-1/4 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl -z-10" />
-        <div className="absolute top-1/3 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl -z-10" />
+        <div className="absolute top-1/4 left-10 w-72 h-72 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(37, 99, 235, 0.1)' }} />
+        <div className="absolute top-1/3 right-10 w-96 h-96 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }} />
 
         {/* Hero Left Content */}
         <div className="flex-1 text-left space-y-6 max-w-2xl">
@@ -132,7 +132,7 @@ export default function HomePage() {
             className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]"
           >
             Automate Your <br />
-            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundImage: 'linear-gradient(to right, #2563eb, #8b5cf6, #d946ef)' }}>
               Marketplace Operations
             </span>
           </motion.h1>
@@ -182,7 +182,7 @@ export default function HomePage() {
           className="flex-1 w-full max-w-lg lg:max-w-xl relative"
         >
           {/* Outer glow */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-3xl blur-2xl -z-10" />
+          <div className="absolute inset-0 rounded-3xl blur-2xl -z-10" style={{ background: 'linear-gradient(to top right, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.2))' }} />
 
           {/* Decorative floating badges */}
           <motion.div
@@ -248,7 +248,8 @@ export default function HomePage() {
                     initial={{ width: 0 }}
                     animate={{ width: "100%" }}
                     transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 3 }}
-                    className="h-full bg-gradient-to-r from-primary to-secondary"
+                    className="h-full"
+                    style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)' }}
                   />
                 </div>
               </div>
@@ -361,8 +362,8 @@ export default function HomePage() {
       {/* 3. STATS / WHY CHOOSE US */}
       <section className="bg-slate-900 rounded-[2.5rem] py-16 px-6 sm:px-12 relative overflow-hidden">
         {/* Background glow decoration */}
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-secondary/15 rounded-full blur-3xl -z-10" />
-        <div className="absolute top-0 left-0 w-80 h-80 bg-primary/15 rounded-full blur-3xl -z-10" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(139, 92, 246, 0.15)' }} />
+        <div className="absolute top-0 left-0 w-80 h-80 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(37, 99, 235, 0.15)' }} />
 
         <div className="max-w-6xl mx-auto space-y-12">
           
@@ -423,7 +424,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-4">
             {stats.map((stat, index) => (
               <div key={index} className="text-center space-y-1.5">
-                <h3 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                <h3 className="text-3xl sm:text-5xl font-extrabold" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundImage: 'linear-gradient(to right, #2563eb, #d946ef)' }}>
                   {stat.val}
                 </h3>
                 <p className="text-sm font-bold text-slate-100">{stat.label}</p>

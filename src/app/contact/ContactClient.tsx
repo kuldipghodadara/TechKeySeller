@@ -274,7 +274,8 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/25 disabled:from-slate-200 disabled:to-slate-300 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all text-sm"
+                  className="w-full text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all text-sm disabled:bg-slate-200 disabled:text-slate-400"
+                  style={{ background: isSubmitting ? '' : 'linear-gradient(to right, #2563eb, #8b5cf6)', boxShadow: isSubmitting ? 'none' : '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
                 >
                   {isSubmitting ? (
                     <>

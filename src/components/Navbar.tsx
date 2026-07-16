@@ -47,7 +47,7 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              <span className="font-extrabold text-xl tracking-tight" style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6, #d946ef)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 labelprime
               </span>
             </Link>
@@ -84,7 +84,8 @@ export default function Navbar() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 cursor-pointer whitespace-nowrap"
+                    className="flex items-center gap-2 text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap"
+                    style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
                   >
                     Login
                     <ArrowRight size={14} />

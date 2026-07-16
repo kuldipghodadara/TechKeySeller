@@ -596,7 +596,12 @@ export default function MeeshoClient() {
                 <button
                   onClick={handleProcess}
                   disabled={isProcessing}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-2xl text-lg font-bold shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl text-lg font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                  style={{ 
+                    background: 'linear-gradient(to right, #2563eb, #4f46e5)', 
+                    color: '#ffffff',
+                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.25), 0 4px 6px -4px rgba(59, 130, 246, 0.1)' 
+                  }}
                 >
                   {isProcessing ? (
                     <>
@@ -612,7 +617,7 @@ export default function MeeshoClient() {
                 </button>
                 {isProcessing && (
                   <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
+                    <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}></div>
                   </div>
                 )}
               </div>
