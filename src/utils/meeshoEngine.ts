@@ -236,7 +236,7 @@ async function getPdfjs() {
   if (!pdfjsLibCache) {
     pdfjsLibCache = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
-      pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      pdfjsLibCache.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
     }
   }
   return pdfjsLibCache;
@@ -284,8 +284,13 @@ export async function processMeeshoPDFs(
   onProgress("Initializing Processing Engine...", 8);
 
   const srcDocs: PDFDocument[] = [];
-  for (const file of extractedData) {
-    srcDocs.push(await PDFDocument.load(file.srcBlob));
+  try {
+    for (const file of extractedData) {
+      srcDocs.push(await PDFDocument.load(file.srcBlob));
+    }
+  } catch (err: any) {
+    console.error("Error loading PDF documents:", err);
+    throw new Error(`Failed to load PDF documents: ${err.message || 'Unknown error'}`);
   }
 
   let allRecords: MergedRecord[] = [];

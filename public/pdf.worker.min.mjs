@@ -1,3 +1,13 @@
+if(typeof (Uint8Array.prototype).toHex === 'undefined') {
+  (Uint8Array.prototype).toHex = function () {
+    return Array.from(this).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+}
+if(typeof (Uint8Array.prototype).hex === 'undefined') {
+  (Uint8Array.prototype).hex = function () {
+    return Array.from(this).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+}
 ﻿if(typeof Promise.withResolvers==='undefined'){Promise.withResolvers=function(){var r,e,p=new Promise(function(a,b){r=a;e=b});return{promise:p,resolve:r,reject:e};};}
 if(typeof Promise['try']==='undefined'){Promise['try']=function(fn){return new Promise(function(r){r(fn())});};}
 /**

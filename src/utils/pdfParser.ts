@@ -22,6 +22,20 @@ if (typeof (Promise as any)['try'] === 'undefined') {
   };
 }
 
+// Uint8Array.prototype.toHex (Chrome 124+)
+if (typeof (Uint8Array.prototype as any).toHex === 'undefined') {
+  (Uint8Array.prototype as any).toHex = function () {
+    return Array.from(this as Uint8Array).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+}
+
+// Fallback for .hex() just in case the error was literal or mangled
+if (typeof (Uint8Array.prototype as any).hex === 'undefined') {
+  (Uint8Array.prototype as any).hex = function () {
+    return Array.from(this as Uint8Array).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+}
+
 // structuredClone — Chrome 98+, Firefox 94+, Safari 15.4+
 // pdfjs-dist v6 uses this in LoopbackPort.postMessage() (fake-worker mode),
 // called for every message exchanged between the main thread and the
@@ -254,7 +268,7 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
     pdfjsLib = await import('pdfjs-dist');
     if (typeof window !== 'undefined') {
       // Point pdfjs at the local static worker file.
-      // The worker file (/public/pdf.worker.min.mjs) already includes its own
+      // The worker file (/public/pdf.worker.min.js) already includes its own
       // Promise.withResolvers and Promise.try polyfills, so it runs correctly
       // on Chrome 94–109 (the realistic Windows 7 range). The main-thread
       // polyfills above (structuredClone, Promise.withResolvers, Promise.try)
@@ -263,7 +277,7 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
       // NOTE: pdfjs-dist must NOT be in next.config transpilePackages — SWC
       // transforms private class fields (#) into WeakMaps which breaks pdfjs's
       // internal state management and causes the 'docId undefined' crash.
-      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
     }
   }
 
