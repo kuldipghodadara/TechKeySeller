@@ -7,6 +7,7 @@ import Providers from "@/components/Providers";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AdScriptManager from "@/components/ads/AdScriptManager";
 import JsonLd from "@/components/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
 import {
   websiteSchema,
   organizationSchema,
@@ -132,6 +133,7 @@ export default function RootLayout({
           <WhatsAppButton />
           <AdScriptManager />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
