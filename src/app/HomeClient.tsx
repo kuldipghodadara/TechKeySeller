@@ -181,79 +181,59 @@ export default function HomePage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex-1 w-full max-w-lg lg:max-w-xl relative"
           >
-            {/* Outer glow */}
-            <div className="absolute inset-0 rounded-3xl blur-2xl -z-10" style={{ background: 'linear-gradient(to top right, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.2))' }} />
+            {/* Glow removed */}
 
-            {/* Decorative floating badges */}
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute -top-4 -left-4 glass p-4 rounded-2xl shadow-lg border border-slate-200/50 flex items-center gap-3 z-10"
-            >
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 text-green-500 flex items-center justify-center font-bold">
-                <Check size={20} />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Meesho Processing</p>
-                <p className="text-sm font-bold text-slate-800">✅ 4x4 Cropped</p>
-              </div>
-            </motion.div>
+            {/* Marketplace Cards Grid */}
+            <div className="flex flex-wrap gap-4 justify-center w-full mt-8 lg:mt-0">
+              {/* Flipkart */}
+              <Link href="/flipkart" className="w-full sm:w-auto">
+                <motion.div
+                  animate={{ y: [0, -6, 0], rotate: [0, 1, -1, 0] }}
+                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                  whileHover={{ scale: 1.05, y: -4, rotate: 0 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-100 p-4 flex items-center justify-center gap-4 cursor-pointer"
+                >
+                  <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}>
+                    <Image src="/flipkart.png" alt="Flipkart" width={48} height={48} className="object-contain" />
+                  </motion.div>
+                  <span className="font-bold text-slate-800 text-base">Flipkart Label Crop</span>
+                </motion.div>
+              </Link>
 
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 4, delay: 1.5, ease: "easeInOut" }}
-              className="absolute -bottom-6 -right-4 glass p-4 rounded-2xl shadow-lg border border-slate-200/50 flex items-center gap-3 z-10"
-            >
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center font-bold">
-                <Zap size={20} />
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 font-medium">Flipkart Dispatch</p>
-                <p className="text-sm font-bold text-slate-800">⚡ Instant Sort</p>
-              </div>
-            </motion.div>
-
-            {/* Core Mockup Frame */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-3 overflow-hidden">
-              <div className="flex items-center gap-1.5 px-3 py-2 border-b border-slate-800/80">
-                <div className="w-3 h-3 rounded-full bg-rose-500" />
-                <div className="w-3 h-3 rounded-full bg-amber-500" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500" />
-                <span className="text-xs text-slate-500 font-mono ml-4 select-none">labelprime.com/meesho</span>
-              </div>
-
-              <div className="p-4 bg-slate-950 rounded-2xl min-h-[300px] flex flex-col justify-between">
-                <div className="flex items-center justify-between border-b border-slate-900 pb-3">
-                  <span className="text-sm font-bold text-slate-200">Processing Console</span>
-                  <span className="text-xs text-green-400 font-mono px-2 py-0.5 rounded-full bg-green-500/10">Active</span>
-                </div>
-
-                {/* Console log outputs */}
-                <div className="font-mono text-xs text-slate-400 space-y-2.5 my-4 flex-1">
-                  <p className="text-slate-600">&gt; Initializing local WebAssembly PDF cropper...</p>
-                  <p className="text-slate-200">&gt; File drop detected: <span className="text-indigo-400">meesho_labels_batch_12.pdf</span></p>
-                  <p className="text-green-400">&gt; Cropping box coordinates updated to 600.36 x 600.36</p>
-                  <p className="text-slate-400">&gt; Processing page [5/5] ... Success</p>
-                  <p className="text-emerald-400 font-bold">&gt; Ready for download (100% Client-Side Safeguarded)</p>
-                </div>
-
-                {/* Progress Bar Mock */}
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-xs font-semibold text-slate-400">
-                    <span>Batch Cropping Completed</span>
-                    <span>100%</span>
+              {/* Meesho */}
+              <Link href="/meesho" className="w-full sm:w-auto">
+                <motion.div
+                  animate={{ y: [0, -8, 0], rotate: [0, -1.5, 1.5, 0] }}
+                  transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 0.5 }}
+                  whileHover={{ scale: 1.05, y: -4, rotate: 0 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-100 p-4 flex items-center justify-center gap-4 cursor-pointer"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center shrink-0">
+                    <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut", delay: 0.2 }}>
+                      <Image src="/Meesho_Logo_Full.png" alt="Meesho" width={36} height={36} className="object-contain" />
+                    </motion.div>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 3 }}
-                      className="h-full"
-                      style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)' }}
-                    />
-                  </div>
-                </div>
-              </div>
+                  <span className="font-bold text-slate-800 text-base">Meesho Label Crop</span>
+                </motion.div>
+              </Link>
+
+              {/* Amazon / Merge PDF */}
+              <Link href="/amazon" className="w-full sm:w-auto">
+                <motion.div
+                  animate={{ y: [0, -5, 0], rotate: [0, 1.5, -1, 0] }}
+                  transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut", delay: 1 }}
+                  whileHover={{ scale: 1.05, y: -4, rotate: 0 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-slate-100 p-4 flex items-center justify-center gap-4 cursor-pointer"
+                >
+                  <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut", delay: 0.4 }}>
+                    <Image src="/amazon.png" alt="Amazon" width={48} height={48} className="object-contain" />
+                  </motion.div>
+                  <span className="font-bold text-slate-800 text-base">Amazon Label Crop</span>
+                </motion.div>
+              </Link>
             </div>
           </motion.div>
 
@@ -327,8 +307,8 @@ export default function HomePage() {
                     }}
                     disabled={card.name !== "Meesho"}
                     className={`transition-colors ${card.name !== "Meesho"
-                        ? "opacity-50 cursor-not-allowed text-primary/50"
-                        : "text-primary hover:text-secondary cursor-pointer"
+                      ? "opacity-50 cursor-not-allowed text-primary/50"
+                      : "text-primary hover:text-secondary cursor-pointer"
                       }`}
                   >
                     Download Now
