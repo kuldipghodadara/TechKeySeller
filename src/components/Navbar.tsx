@@ -23,9 +23,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { user, logout } = useAuth();
-  
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  
+
   useEffect(() => {
     setIsLoggedIn(!!user || !!localStorage.getItem("techkey_token"));
   }, [user]);
@@ -33,7 +33,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full glass border-b border-slate-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          
+
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2 group">
@@ -94,7 +94,7 @@ export default function Navbar() {
               </>
             ) : (
               <div className="hidden md:flex items-center gap-4">
-                <Link 
+                <Link
                   href="/profile"
                   className="flex items-center gap-3 bg-slate-50 border border-slate-200 pl-2 pr-4 py-1.5 rounded-full hover:bg-slate-100 hover:border-slate-300 transition-all group"
                 >
@@ -103,10 +103,10 @@ export default function Navbar() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-slate-800 leading-none">{user?.seller_name || user?.mobile || "My Profile"}</span>
-                    <span className="text-[10px] font-semibold text-primary/80 uppercase tracking-wide mt-0.5">{user?.plan || 'Free'} Plan</span>
+                    {/* <span className="text-[10px] font-semibold text-primary/80 uppercase tracking-wide mt-0.5">{user?.plan || 'Free'} Plan</span> */}
                   </div>
                 </Link>
-                <button 
+                <button
                   onClick={logout}
                   className="flex items-center gap-2 text-slate-500 hover:text-red-500 font-semibold text-sm transition-colors"
                 >
@@ -159,11 +159,10 @@ export default function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-semibold transition-all ${
-                        isActive
-                          ? "bg-slate-50 text-primary border-l-4 border-primary"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                      }`}
+                      className={`flex items-center justify-between px-4 py-3 rounded-2xl text-base font-semibold transition-all ${isActive
+                        ? "bg-slate-50 text-primary border-l-4 border-primary"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        }`}
                     >
                       {item.name}
                       {isActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
@@ -185,7 +184,7 @@ export default function Navbar() {
                   <div className="space-y-4">
                     <Link href="/profile" onClick={() => setIsOpen(false)} className="block bg-slate-50 p-4 rounded-xl border border-slate-100 text-center hover:bg-slate-100 transition-colors">
                       <p className="font-bold text-slate-800">{user?.seller_name || "My Profile"}</p>
-                      <p className="text-xs text-slate-500">Plan: {user?.plan || "Free"}</p>
+                      {/* <p className="text-xs text-slate-500">Plan: {user?.plan || "Free"}</p> */}
                     </Link>
                     <button
                       onClick={() => {
