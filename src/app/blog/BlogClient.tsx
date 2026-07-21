@@ -28,7 +28,7 @@ export default function BlogClient() {
         </div>
 
         {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center my-12">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-blog-1" className="w-full">
             
           </div>
@@ -84,7 +84,7 @@ export default function BlogClient() {
         </div>
 
         {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center mt-16">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-blog-2" className="w-full">
             
           </div>

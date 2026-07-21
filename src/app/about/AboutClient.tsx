@@ -133,7 +133,7 @@ export default function AboutPage() {
       </section>
 
       {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center my-8">
+      <div className="w-full flex justify-center">
         <div id="ad-in-content-about-1" className="w-full">
           
         </div>
@@ -209,7 +209,7 @@ export default function AboutPage() {
       </section>
 
       {/* AdSense In-Content Slot 2 */}
-      <div className="w-full flex justify-center my-8">
+      <div className="w-full flex justify-center">
         <div id="ad-in-content-about-2" className="w-full">
           
         </div>

@@ -301,7 +301,7 @@ export default function ContactPage() {
       </section>
 
       {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center my-8">
+      <div className="w-full flex justify-center">
         <div id="ad-in-content-contact-1" className="w-full">
           
         </div>

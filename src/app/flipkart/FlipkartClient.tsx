@@ -421,7 +421,7 @@ export default function FlipkartPage() {
         </AnimatePresence>
 
         {/* AdSense In-Content Slot (Below Process Area) */}
-        <div className="w-full flex justify-center mt-6">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-flipkart-process" className="w-full">
             
           </div>
@@ -552,7 +552,7 @@ export default function FlipkartPage() {
           </div>
         </div>
       {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center my-8">
+      <div className="w-full flex justify-center">
         <div id="ad-in-content-flipkart-1" className="w-full">
           
         </div>
@@ -630,7 +630,7 @@ export default function FlipkartPage() {
         </div>
 
         {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center my-12">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-flipkart-2" className="w-full">
             
           </div>

@@ -74,7 +74,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
         </header>
 
         {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center mb-12">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-article-1" className="w-full">
             
           </div>

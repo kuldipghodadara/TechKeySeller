@@ -681,7 +681,7 @@ export default function MeeshoClient() {
         </div>
 
         {/* AdSense In-Content Slot (Below Main Tool Area) */}
-        <div className="w-full flex justify-center mt-8">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-meesho-process" className="w-full">
             
           </div>
@@ -712,7 +712,7 @@ export default function MeeshoClient() {
         </div>
 
       {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center my-8">
+      <div className="w-full flex justify-center">
         <div id="ad-in-content-meesho-1" className="w-full">
           
         </div>
@@ -790,7 +790,7 @@ export default function MeeshoClient() {
         </div>
 
         {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center my-12">
+        <div className="w-full flex justify-center">
           <div id="ad-in-content-meesho-2" className="w-full">
             
           </div>

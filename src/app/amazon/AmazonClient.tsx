@@ -227,7 +227,7 @@ export default function AmazonPage() {
           </AnimatePresence>
 
           {/* AdSense In-Content Slot (Below Process Area) */}
-          <div className="w-full flex justify-center mt-6">
+          <div className="w-full flex justify-center">
             <div id="ad-in-content-amazon-process" className="w-full">
               
             </div>
@@ -326,7 +326,7 @@ export default function AmazonPage() {
           </div>
 
           {/* AdSense In-Content Slot 2 */}
-          <div className="w-full flex justify-center my-12">
+          <div className="w-full flex justify-center">
             <div id="ad-in-content-amazon-2" className="w-full">
               
             </div>
