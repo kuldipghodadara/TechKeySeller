@@ -18,7 +18,7 @@ import { useRouter } from 'next/navigation';
 import { FEATURES } from '@/constants/features';
 import Link from "next/link";
 import { UpgradeModal } from '@/components/UpgradeModal';
-import { DownloadModal } from "@/components/DownloadModal";
+
 import FAQItem from "@/components/FAQItem";
 import ProcessFlowSteps from "@/components/marketplace/ProcessFlowSteps";
 import { toast } from 'sonner';
