@@ -29,8 +29,8 @@ export default function BlogClient() {
 
         {/* AdSense In-Content Slot 1 */}
         <div className="w-full flex justify-center my-12">
-          <div id="ad-in-content-blog-1" className="bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-xs text-slate-400 min-h-[90px] w-full max-w-[728px] border border-slate-200">
-            <span className="opacity-50">Advertisement</span>
+          <div id="ad-in-content-blog-1" className="w-full">
+            
           </div>
         </div>
 
@@ -85,8 +85,8 @@ export default function BlogClient() {
 
         {/* AdSense In-Content Slot 2 */}
         <div className="w-full flex justify-center mt-16">
-          <div id="ad-in-content-blog-2" className="bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-xs text-slate-400 min-h-[90px] w-full max-w-[728px] border border-slate-200">
-            <span className="opacity-50">Advertisement</span>
+          <div id="ad-in-content-blog-2" className="w-full">
+            
           </div>
         </div>
 
