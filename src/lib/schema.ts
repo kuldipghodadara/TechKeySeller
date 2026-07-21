@@ -171,8 +171,218 @@ export const faqSchema = {
         text: "SKU sort groups your shipping labels by product SKU code. This lets you pack all units of the same product together before dispatching, dramatically reducing packing errors.",
       },
     },
+    {
+      "@type": "Question",
+      name: "Does labelprime store or share my PDF files?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Absolutely not. labelprime is built on privacy-first technology. All file processing happens entirely inside your browser (client-side). No PDF files, customer details, or shipping labels are ever sent to, stored, or shared with our servers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which browsers are supported by labelprime?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "labelprime is optimized for modern web browsers including Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari on desktop operating systems (Windows, macOS, Linux).",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I run labelprime on my mobile phone?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "While the website is mobile-responsive, the intensive PDF processing tools are designed primarily for desktop use where heavy file operations (like merging hundreds of labels) perform best.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is Zone Sorting?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Zone sorting organizes your shipping labels based on destination delivery zones (e.g., North, South, East, West, or specific state codes). This helps in optimizing warehouse dispatch and sorting bags for faster logistics.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why is my PDF file failing to upload?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ensure your PDF file is not password-protected or corrupted. Also, check that you are uploading the original label format generated directly from the marketplace portal.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How many pages can I process at once?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "labelprime can handle hundreds of pages simultaneously thanks to its optimized WebAssembly core. Processing speed depends entirely on your local computer's processing power and RAM.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I export my sorted labels to Excel CSV?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "After processing your labels, a 'Download Report' button will appear. Clicking this generates a comprehensive CSV file detailing tracking numbers, SKUs, and couriers, which can be opened in Microsoft Excel or Google Sheets.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need to install any software on my computer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No installation is required. labelprime is a 100% web-based SaaS tool. You simply log in through your browser and start processing labels instantly.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are the generated labels compatible with thermal printers?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, labelprime crops your standard A4 marketplace labels into perfectly sized A6 (4x6 inch) formats, which are the industry standard for thermal barcode printers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does labelprime remove blank pages from shipping PDFs?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, our smart algorithm automatically detects and eliminates blank pages or irrelevant instruction pages to save your thermal paper and time.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do you support Myntra label cropping?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, Myntra label cropping and sorting capabilities are supported within our comprehensive toolkit.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What happens when my 7-day free trial ends?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Once your trial ends, you will need to subscribe to one of our premium plans to continue processing labels. Your account and settings will remain intact.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How secure is the payment process?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "All payments are processed securely through industry-leading payment gateways (like Razorpay). We do not store your credit card or bank details on our servers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "I lost my downloaded labels, can you retrieve them?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Because of our strict zero-data-retention policy and client-side processing, we do not have access to your processed files. You will need to re-upload the original file to process it again.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do I reset my password?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "You can click on the 'Forgot Password' link on the login page. An email with a secure reset link will be sent to your registered email address.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How to fix blurry shipping labels?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Blurry labels are usually caused by downloading low-quality PDFs from the marketplace or printer settings. Ensure you download the original quality PDF and clean your thermal printer head.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is your refund policy?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We offer refunds if you experience technical issues where our PDF processor fails and our support team cannot resolve the problem within 5 business days. We do not offer refunds for buyer's remorse, as we offer a 7-day free trial to test the software fully.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does labelprime work offline?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "While all PDF processing happens locally on your device via WebAssembly, you still need an active internet connection to load the labelprime application and verify your active subscription plan.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the maximum file size I can upload?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Thanks to our local WASM processing engine, there are no strict file size limits imposed by a server. However, extremely large PDFs (over 100MB) may cause your web browser to run out of memory. We recommend processing batches of up to 500 pages at a time.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does labelprime work on Apple Mac computers?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes! Because labelprime runs directly in your web browser, it is fully compatible with macOS, Windows, and Linux. No dedicated Mac software download is required.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How are my billing details secured?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We use Razorpay and Stripe as our PCI-compliant payment gateways. Your credit card or UPI details are processed directly by these secure gateways and are never stored on labelprime's servers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does labelprime track my processing analytics?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We only track anonymous performance metrics (like how fast a file processed) to improve our software. We never track the contents of your labels, tracking numbers, or customer names.",
+      },
+    }
   ],
 };
+
+export const articleSchema = (article: {
+  title: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+  image: string;
+  authorName: string;
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.description,
+  image: article.image,
+  author: {
+    "@type": "Organization",
+    name: article.authorName,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "labelprime",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://www.labelprime.in/logo.png",
+    },
+  },
+  datePublished: article.datePublished,
+  dateModified: article.dateModified,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": article.url,
+  },
+});
 
 /** Per-page schemas */
 

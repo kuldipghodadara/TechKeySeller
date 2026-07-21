@@ -132,6 +132,89 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* AdSense In-Content Slot 1 */}
+      <div className="w-full flex justify-center my-8">
+        <div id="ad-in-content-about-1" className="bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-xs text-slate-400 min-h-[90px] w-full max-w-[728px] border border-slate-100">
+          <span className="opacity-50">Advertisement</span>
+        </div>
+      </div>
+
+      {/* THE PROBLEM WE SOLVE DEEP DIVE */}
+      <section className="space-y-8">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">The E-commerce Logistics Bottleneck</h2>
+          <p className="text-slate-600 font-medium">Why we built LabelPrime and why sellers desperately need it.</p>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-8 sm:p-12 text-slate-700 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-sm font-bold">!</span>
+                The Traditional Nightmare
+              </h3>
+              <p className="text-sm leading-relaxed">
+                When a seller on Meesho or Flipkart receives 1,000 orders, the platform generates a massive PDF file containing standard A4 pages. Half the page is an invoice, and the other half is a shipping label. Sending this directly to a modern 4x6 thermal printer results in shrunken, unreadable barcodes. Sellers are forced to manually crop pages using generic PDF software, wasting hours of manpower every single day and delaying dispatch schedules.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold">✓</span>
+                The LabelPrime Automation
+              </h3>
+              <p className="text-sm leading-relaxed">
+                We engineered a completely automated solution. You drag the unformatted A4 PDF into our browser tool. Within seconds, our specialized algorithms identify the courier, extract the SKUs, sort the orders logically to optimize warehouse walking paths, crop away all invoices, and generate a continuous stream of perfectly sized 4x6 labels. A 3-hour manual process is reduced to 3 seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECURITY & COMPLIANCE SECTION */}
+      <section className="bg-slate-50 rounded-3xl border border-slate-200/70 p-8 sm:p-12">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="text-center space-y-4">
+            <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto">
+              <ShieldCheck size={32} />
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Uncompromising Data Security</h2>
+            <p className="text-slate-600">Your customer data is your most valuable asset. We protect it with Zero-Upload architecture.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+              <h4 className="font-bold text-slate-900 mb-2">WebAssembly (WASM) Engine</h4>
+              <p className="text-sm text-slate-600">Unlike traditional PDF splitters that force you to upload documents to a remote server, LabelPrime executes all C++ processing logic directly inside your local web browser. The files never leave your computer.</p>
+            </div>
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+              <h4 className="font-bold text-slate-900 mb-2">GDPR & DPDP Compliant</h4>
+              <p className="text-sm text-slate-600">Because no PII (Personally Identifiable Information) is ever transmitted over the network or stored in databases, our tool inherently complies with the strictest global data protection regulations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DETAILED MISSION & VISION (SEO Enhancement) */}
+      <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-8 sm:p-12 space-y-6 text-slate-700">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 border-b border-slate-100 pb-4">Our Vision for Indian E-commerce</h2>
+        <div className="space-y-4 leading-relaxed">
+          <p>
+            At labelprime, we recognize that the backbone of the modern Indian economy is the individual e-commerce seller and the small-to-medium enterprise (SME). Platforms like Amazon India, Flipkart, and Meesho have democratized retail, allowing anyone with a product to reach millions of consumers. However, the operational logistics required to fulfill hundreds or thousands of orders daily can quickly overwhelm a growing business.
+          </p>
+          <p>
+            Our vision is to build a comprehensive suite of digital tools that automate the most tedious aspects of e-commerce fulfillment. We believe that technology should work for the seller, not the other way around. By focusing on critical pain points—like PDF label cropping, SKU sorting, courier segregation, and invoice generation—we empower sellers to scale their operations without needing to exponentially increase their warehouse headcount.
+          </p>
+          <p>
+            We are particularly proud of our commitment to data privacy. In an era where data breaches are common, labelprime’s architecture ensures that your sensitive buyer data (names, addresses, phone numbers) is never transmitted to a central server for processing. Our tools leverage WebAssembly to process complex PDF manipulations locally on your machine, providing enterprise-grade security for sellers of all sizes.
+          </p>
+        </div>
+      </section>
+
+      {/* AdSense In-Content Slot 2 */}
+      <div className="w-full flex justify-center my-8">
+        <div id="ad-in-content-about-2" className="bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-xs text-slate-400 min-h-[90px] w-full max-w-[728px] border border-slate-100">
+          <span className="opacity-50">Advertisement</span>
+        </div>
+      </div>
+
       </div>
     </PageWithAdsLayout>
   );

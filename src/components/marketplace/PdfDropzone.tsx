@@ -28,7 +28,7 @@ export default function PdfDropzone({
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       onClick={onClick}
-      className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
+      className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 min-h-[160px] text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
         ? "border-blue-500 bg-blue-500/5 scale-[0.99]"
         : "border-slate-300 hover:border-blue-500 hover:bg-slate-50"
         }`}

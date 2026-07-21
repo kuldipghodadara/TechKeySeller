@@ -296,6 +296,69 @@ export default function ContactPage() {
           </div>
         </div>
 
+
+
+      </section>
+
+      {/* AdSense In-Content Slot 1 */}
+      <div className="w-full flex justify-center my-8">
+        <div id="ad-in-content-contact-1" className="bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center text-xs text-slate-400 min-h-[90px] w-full max-w-[728px] border border-slate-100">
+          <span className="opacity-50">Advertisement</span>
+        </div>
+      </div>
+
+      {/* FREQUENTLY ASKED SUPPORT QUESTIONS */}
+      <section className="space-y-8">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Quick Answers</h2>
+          <p className="text-slate-600 font-medium">Check these common support questions before reaching out.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <HelpCircle size={18} className="text-blue-500" />
+              Do I need to download software?
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed">No. LabelPrime operates entirely within your web browser (Chrome, Edge, Firefox, Safari). There is no heavy desktop application to install or maintain, and updates happen automatically.</p>
+          </div>
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <HelpCircle size={18} className="text-blue-500" />
+              Does this work on both Mac and Windows?
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed">Yes! Because LabelPrime runs entirely inside your web browser using WebAssembly, it works flawlessly on Windows, macOS, and Linux without requiring any OS-specific installations.</p>
+          </div>
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <HelpCircle size={18} className="text-blue-500" />
+              Can I use LabelPrime on my mobile phone?
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed">Yes! Our WASM engine works on modern mobile browsers. However, downloading and printing thousands of labels is typically best managed from a desktop workstation connected to a thermal printer.</p>
+          </div>
+          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <HelpCircle size={18} className="text-blue-500" />
+              What if my marketplace changes its label format?
+            </h4>
+            <p className="text-sm text-slate-600 leading-relaxed">We proactively monitor Amazon, Flipkart, and Meesho for format changes. When a layout changes, our engineering team updates the crop coordinates centrally within hours. You won't experience extended downtime.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ADDITIONAL CONTACT INFO (SEO) */}
+      <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-8 sm:p-12 space-y-6 text-slate-700">
+        <h2 className="text-2xl font-extrabold text-slate-900 border-b border-slate-100 pb-4">Our Commitment to Support</h2>
+        <div className="space-y-4 leading-relaxed">
+          <p>
+            Providing exceptional support is a core pillar of the labelprime experience. We understand that e-commerce logistics run on tight schedules. If your courier is waiting for a dispatch manifest or your thermal printer isn't aligning correctly, every minute counts. That's why we prioritize rapid, effective communication.
+          </p>
+          <p>
+            Whether you need assistance configuring the advanced sorting matrix for Meesho, setting up priority SKUs via Excel, or troubleshooting PDF generation errors from Flipkart, our technical support engineers are ready to assist. Please utilize the contact form above for non-urgent technical queries, billing issues, or feature requests. For immediate assistance during business hours, we recommend reaching out via our dedicated WhatsApp support line.
+          </p>
+          <p>
+            Enterprise clients requiring custom API integrations or specialized ERP webhook configurations can contact us directly via email to schedule a technical consultation.
+          </p>
+        </div>
       </section>
 
       </div>

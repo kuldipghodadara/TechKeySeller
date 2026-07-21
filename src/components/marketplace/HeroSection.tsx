@@ -17,7 +17,7 @@ export default function HeroSection({
   kickerClassName = "bg-blue-100 border border-blue-200 text-blue-600",
 }: HeroSectionProps) {
   return (
-    <section className="text-center space-y-4">
+    <section className="text-center space-y-2">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -25,10 +25,10 @@ export default function HeroSection({
       >
         {kicker}
       </motion.div>
-      <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+      <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
         {title}
       </h1>
-      <p className="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto">
+      <p className="text-sm sm:text-base text-slate-600 font-medium max-w-2xl mx-auto">
         {description}
       </p>
     </section>

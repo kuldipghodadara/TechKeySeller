@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 
 interface OptionCheckboxProps {
-  label: string;
+  label: string | React.ReactNode;
   checked: boolean;
   /** Whether the user is allowed to use this option. Defaults to always allowed. */
   allowed?: boolean;
@@ -53,12 +53,12 @@ export default function OptionCheckbox({
       >
         {isChecked && <Check size={14} className="text-white" />}
       </div>
-      <span
+      <div
         className={`text-sm font-medium truncate ${!allowed ? "text-slate-500" : isChecked ? "text-slate-800" : "text-slate-600"
           }`}
       >
         {label}
-      </span>
+      </div>
       {showLockedBadge && !allowed ? (
         <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-600 shrink-0">
           LOCKED
