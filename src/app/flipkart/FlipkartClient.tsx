@@ -11,18 +11,26 @@ import {
   Sparkles
 } from "lucide-react";
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
+import { useAuth } from "@/contexts/AuthContext";
 import { FeatureKey } from "@/constants/features";
 import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
+import { parsePdfFile } from "@/utils/pdfParser";
+import { processFlipkartPDFs, FlipkartSortingMode, GeneratedFile } from "@/utils/flipkartEngine";
+import { triggerStaggeredDownloads } from "@/utils/downloadFile";
 
 export default function FlipkartPage() {
   const { checkAccess } = useFeatureAccess();
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
   const [files, setFiles] = useState<File[]>([]);
   const [isDragActive, setIsDragActive] = useState(false);
   const [processState, setProcessState] = useState<"idle" | "processing" | "completed">("idle");
   const [loaderMessage, setLoaderMessage] = useState("");
   const [loaderProgress, setLoaderProgress] = useState(0);
-  const [croppedPdfBlob, setCroppedPdfBlob] = useState<Blob | null>(null);
   const [totalLabels, setTotalLabels] = useState(0);
+  const [higherQtyTotal, setHigherQtyTotal] = useState(0);
+  const [generatedFiles, setGeneratedFiles] = useState<GeneratedFile[]>([]);
+  const [sortingMode, setSortingMode] = useState<FlipkartSortingMode>("none");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Drag-and-drop handlers
@@ -89,75 +97,24 @@ export default function FlipkartPage() {
     toast.info("ℹ Processing Started");
 
     try {
-      const messages = [
-        { msg: "Uploading PDF...", progress: 20 },
-        { msg: "Processing PDF...", progress: 40 },
-        { msg: "Cropping Labels...", progress: 70 },
-        { msg: "Preparing Download...", progress: 90 },
-      ];
-
-      for (const item of messages) {
-        setLoaderMessage(item.msg);
-        setLoaderProgress(item.progress);
-        await new Promise((r) => setTimeout(r, 600));
+      let extractedDataArray = [];
+      for (let i = 0; i < files.length; i++) {
+        const { data, srcBlob } = await parsePdfFile(files[i]);
+        extractedDataArray.push({ data, srcBlob, fileName: files[i].name });
       }
 
-      const finalDoc = await PDFDocument.create();
-      let labelCount = 0;
-
-      for (const file of files) {
-        const arrayBuffer = await file.arrayBuffer();
-        const srcDoc = await PDFDocument.load(arrayBuffer);
-
-        for (const page of srcDoc.getPages()) {
-          const { width, height } = page.getSize();
-
-          /**
-           * Flipkart Label Area
-           * Matches uploaded sample PDF
-           */
-
-          const cropX = 178;
-          const cropWidth = 240;
-
-          const cropHeight = 385;
-          const cropY = height - cropHeight;
-
-          const embeddedPage = await finalDoc.embedPage(page, {
-            left: cropX,
-            right: cropX + cropWidth,
-            bottom: cropY,
-            top: height - 20,
-          });
-
-          const newPage = finalDoc.addPage([
-            cropWidth,
-            cropHeight,
-          ]);
-
-          newPage.drawPage(embeddedPage, {
-            x: 0,
-            y: 0,
-            width: cropWidth,
-            height: cropHeight,
-          });
-
-          labelCount++;
+      const stats = await processFlipkartPDFs(
+        extractedDataArray,
+        { sortingMode },
+        (msg, pct) => {
+          setLoaderMessage(msg);
+          setLoaderProgress(pct);
         }
-      }
+      );
 
-      if (labelCount === 0) {
-        throw new Error("No pages found to crop.");
-      }
-
-      const pdfBytes = await finalDoc.save();
-
-      const blob = new Blob([pdfBytes as any], {
-        type: "application/pdf",
-      });
-
-      setCroppedPdfBlob(blob);
-      setTotalLabels(labelCount);
+      setTotalLabels(stats.totalLabels);
+      setHigherQtyTotal(stats.higherQtyTotal);
+      setGeneratedFiles(stats.generatedFiles);
 
       setLoaderMessage("Download Ready");
       setLoaderProgress(100);
@@ -180,25 +137,21 @@ export default function FlipkartPage() {
 
   // Download Cropped PDF
   const handleDownload = () => {
-    if (!croppedPdfBlob) return;
-    const url = URL.createObjectURL(croppedPdfBlob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `labelprime_Flipkart_Cropped_${Date.now()}.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    if (generatedFiles.length === 0) return;
+    triggerStaggeredDownloads(generatedFiles);
+    toast.success(`Started downloading ${generatedFiles.length} file(s)!`);
   };
 
   // Reset Cropper
   const handleReset = () => {
     setFiles([]);
     setProcessState("idle");
-    setCroppedPdfBlob(null);
+    setGeneratedFiles([]);
     setTotalLabels(0);
+    setHigherQtyTotal(0);
     setLoaderProgress(0);
     setLoaderMessage("");
+    setSortingMode("none");
   };
 
   return (
@@ -251,19 +204,45 @@ export default function FlipkartPage() {
 
       {/* 3. CORE TOOL CONTAINER */}
       <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-6 sm:p-10 relative overflow-hidden">
-
         <AnimatePresence mode="wait">
-
           {/* STATE A: IDLE (Upload Form) */}
           {processState === "idle" && (
             <motion.div
               key="idle"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              className="space-y-8"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.1 }}
+              className="space-y-6"
             >
-              {/* Drag and Drop Zone */}
+              {/* Sorting Mode Selection */}
+              <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
+                  <Layers size={16} className="text-blue-600" />
+                  Sorting Mode
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <label className={`relative cursor-pointer p-4 rounded-xl border-2 transition-all ${sortingMode === 'none' ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200 bg-white hover:border-slate-300'} ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                    <input type="radio" name="sortingMode" value="none" checked={sortingMode === 'none'} onChange={() => setSortingMode('none')} className="hidden" disabled={!isLoggedIn} />
+                    <div className="font-bold text-slate-800 text-sm mb-1">No Sort</div>
+                    <p className="text-xs text-slate-500">Keep original order</p>
+                    {!isLoggedIn && <div className="absolute top-2 right-2 text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">Login Required</div>}
+                  </label>
+                  <label className={`relative cursor-pointer p-4 rounded-xl border-2 transition-all ${sortingMode === 'sku-zone' ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200 bg-white hover:border-slate-300'} ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                    <input type="radio" name="sortingMode" value="sku-zone" checked={sortingMode === 'sku-zone'} onChange={() => setSortingMode('sku-zone')} className="hidden" disabled={!isLoggedIn} />
+                    <div className="font-bold text-slate-800 text-sm mb-1">SKU → Zone</div>
+                    <p className="text-xs text-slate-500">Sorts by SKU first, then Zone</p>
+                    {!isLoggedIn && <div className="absolute top-2 right-2 text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">Login Required</div>}
+                  </label>
+                  <label className={`relative cursor-pointer p-4 rounded-xl border-2 transition-all ${sortingMode === 'zone-sku' ? 'border-blue-500 bg-blue-50/50' : 'border-slate-200 bg-white hover:border-slate-300'} ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                    <input type="radio" name="sortingMode" value="zone-sku" checked={sortingMode === 'zone-sku'} onChange={() => setSortingMode('zone-sku')} className="hidden" disabled={!isLoggedIn} />
+                    <div className="font-bold text-slate-800 text-sm mb-1">Zone → SKU</div>
+                    <p className="text-xs text-slate-500">Sorts by Zone first, then SKU</p>
+                    {!isLoggedIn && <div className="absolute top-2 right-2 text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">Login Required</div>}
+                  </label>
+                </div>
+              </div>
+
+              {/* Upload Zone */}
               <div
                 onDragEnter={handleDrag}
                 onDragOver={handleDrag}
@@ -344,7 +323,7 @@ export default function FlipkartPage() {
                 style={{ background: files.length === 0 ? '' : 'linear-gradient(to right, #2563eb, #4f46e5)', boxShadow: files.length === 0 ? 'none' : '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
               >
                 <Crop size={22} />
-                Crop Flipkart Labels
+                Process Flipkart Labels
               </button>
 
             </motion.div>
@@ -421,13 +400,13 @@ export default function FlipkartPage() {
               {/* Success Stats Card */}
               <div className="grid grid-cols-2 gap-4 w-full max-w-sm bg-slate-50 border border-slate-100 rounded-2xl p-4">
                 <div className="text-center p-2">
-                  <p className="text-xs text-slate-400 font-semibold uppercase">Total Pages</p>
+                  <p className="text-xs text-slate-400 font-semibold uppercase">Total Labels</p>
                   <p className="text-2xl font-extrabold text-slate-800">{totalLabels}</p>
                 </div>
                 <div className="text-center p-2 border-l border-slate-200">
-                  <p className="text-xs text-slate-400 font-semibold uppercase">File Size</p>
+                  <p className="text-xs text-slate-400 font-semibold uppercase">High Qty</p>
                   <p className="text-2xl font-extrabold text-slate-800">
-                    {croppedPdfBlob ? `${(croppedPdfBlob.size / 1024).toFixed(1)} KB` : "N/A"}
+                    {higherQtyTotal}
                   </p>
                 </div>
               </div>
@@ -440,7 +419,7 @@ export default function FlipkartPage() {
                   style={{ background: 'linear-gradient(to right, #10b981, #0d9488)', boxShadow: '0 10px 15px -3px rgba(16, 185, 129, 0.2)' }}
                 >
                   <FileDown size={20} />
-                  Download Crop PDF
+                  Download Files
                 </button>
                 <button
                   onClick={handleReset}
