@@ -6,9 +6,13 @@ import { toast } from "sonner";
 import { PDFDocument } from "pdf-lib";
 import { useFeatureAccess } from "@/hooks/useFeatureAccess";
 import { useDragAndDropFileUpload } from "@/hooks/useDragAndDropFileUpload";
+import { useAuth } from "@/contexts/AuthContext";
+import OptionCheckbox from "@/components/meesho/OptionCheckbox";
 import { triggerBlobDownload } from "@/utils/downloadFile";
+import { processAmazonPdf } from "@/utils/amazonEngine";
 import { FEATURES, FeatureKey } from "@/constants/features";
 import HeroSection from "@/components/marketplace/HeroSection";
+import { Layers, Settings } from "lucide-react";
 import ProcessFlowSteps from "@/components/marketplace/ProcessFlowSteps";
 import PdfDropzone from "@/components/marketplace/PdfDropzone";
 import SelectedFilesList from "@/components/marketplace/SelectedFilesList";
@@ -56,11 +60,18 @@ export default function AmazonPage() {
     openFileDialog,
   } = useDragAndDropFileUpload();
 
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
+
+  const [printSkuId, setPrintSkuId] = useState(true);
+  const [sortBySkuQty, setSortBySkuQty] = useState(false);
+
   const [processState, setProcessState] = useState<"idle" | "processing" | "completed">("idle");
   const [loaderMessage, setLoaderMessage] = useState("");
   const [loaderProgress, setLoaderProgress] = useState(0);
   const [croppedPdfBlob, setCroppedPdfBlob] = useState<Blob | null>(null);
   const [totalLabels, setTotalLabels] = useState(0);
+  const [higherQtyTotal, setHigherQtyTotal] = useState(0);
 
   // Perform PDF Crop / Page Splitting for Amazon
   const handleCrop = async () => {
@@ -87,37 +98,16 @@ export default function AmazonPage() {
         await new Promise(r => setTimeout(r, 600));
       }
 
-      // Amazon PDF splitting logic
-      const finalDoc = await PDFDocument.create();
-      let labelCount = 0;
-
-      for (const file of files) {
-        const arrayBuffer = await file.arrayBuffer();
-        const srcDoc = await PDFDocument.load(arrayBuffer);
-        const pageIndices = srcDoc.getPageIndices();
-
-        for (const pageIdx of pageIndices) {
-          // Keep only odd pages (Page 1, 3, 5...) which correspond to 0, 2, 4... indices
-          // Remove even pages (Page 2, 4, 6...) which contain the invoices (1, 3, 5... indices)
-          if (pageIdx % 2 !== 0) {
-            continue;
-          }
-
-          const [copiedPage] = await finalDoc.copyPages(srcDoc, [pageIdx]);
-          finalDoc.addPage(copiedPage);
-          labelCount++;
-        }
-      }
-
-      if (labelCount === 0) {
-        throw new Error("No labels found to extract.");
-      }
-
-      const pdfBytes = await finalDoc.save();
-      const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
+      // Amazon PDF splitting & dynamic cropping logic
+      const options = { printSkuId, sortBySkuQty };
+      const { blob, totalLabels: extractedCount, higherQtyTotal: hqTotal } = await processAmazonPdf(files, options, (msg, prog) => {
+        setLoaderMessage(msg);
+        setLoaderProgress(prog);
+      });
 
       setCroppedPdfBlob(blob);
-      setTotalLabels(labelCount);
+      setTotalLabels(extractedCount);
+      setHigherQtyTotal(hqTotal || 0);
       setLoaderMessage("Download Ready");
       setLoaderProgress(100);
 
@@ -153,7 +143,7 @@ export default function AmazonPage() {
         <HeroSection
           kicker="Amazon Label Tool"
           title="Amazon PDF Label Splitter & Cropper"
-          description="Discard invoices and extract shipping labels instantly. Our tool automatically keeps label pages (odd pages) and removes tax invoices (even pages)."
+          description="Discard invoices and extract shipping labels instantly. Our smart engine dynamically scans the PDF, identifies actual shipping labels, and accurately crops them for thermal printing while discarding tax invoices."
           kickerClassName="bg-amber-100 border border-amber-200 text-amber-600"
         />
 
@@ -170,6 +160,42 @@ export default function AmazonPage() {
                 exit={{ opacity: 0, y: -15 }}
                 className="space-y-8"
               >
+                {/* Advanced Options */}
+                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
+                    <Settings size={16} className="text-blue-600" />
+                    Advanced Processing Options
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <OptionCheckbox
+                      label={
+                        <div>
+                          <div className="font-bold mb-1">Print SKU ID</div>
+                          <p className="text-xs opacity-70">Extracts and prints the SKU & Qty dynamically</p>
+                        </div>
+                      }
+                      checked={printSkuId}
+                      allowed={true}
+                      showLockedBadge={false}
+                      onToggle={() => setPrintSkuId(!printSkuId)}
+                      onLockedClick={() => { }}
+                    />
+                    <OptionCheckbox
+                      label={
+                        <div>
+                          <div className="font-bold mb-1">Sort by SKU</div>
+                          <p className="text-xs opacity-70">Groups same SKUs</p>
+                        </div>
+                      }
+                      checked={sortBySkuQty}
+                      allowed={isLoggedIn}
+                      showLockedBadge={true}
+                      onToggle={() => setSortBySkuQty(!sortBySkuQty)}
+                      onLockedClick={() => toast.error("Premium Feature Locked! Login required.")}
+                    />
+                  </div>
+                </div>
+
                 <PdfDropzone
                   isDragActive={isDragActive}
                   onDragEnter={handleDrag}
@@ -215,6 +241,7 @@ export default function AmazonPage() {
                   stats={[
                     { label: "Input Files", value: String(files.length) },
                     { label: "Total Labels", value: String(totalLabels) },
+                    ...(higherQtyTotal > 0 ? [{ label: "High QTY Labels", value: String(higherQtyTotal) }] : []),
                   ]}
                   onDownload={handleDownload}
                   onReset={handleReset}
@@ -229,7 +256,7 @@ export default function AmazonPage() {
           {/* AdSense In-Content Slot (Below Process Area) */}
           <div className="w-full flex justify-center">
             <div id="ad-in-content-amazon-process" className="w-full">
-              
+
             </div>
           </div>
         </section>
@@ -299,7 +326,7 @@ export default function AmazonPage() {
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                 </div>
                 <h4 className="font-bold text-slate-900 text-lg mb-2">Automated Page Extraction</h4>
-                <p className="text-slate-600 leading-relaxed">Upload a combined PDF, and our algorithm immediately isolates the odd-numbered pages. The output file contains only the AWB barcode labels you need to stick on the outside of the box, perfectly sized for thermal printing.</p>
+                <p className="text-slate-600 leading-relaxed">Upload a combined PDF, and our algorithm dynamically analyzes every page to detect its content. It accurately distinguishes between shipping labels and multi-page invoices, ensuring only the labels you need to stick on the outside of the box are perfectly sized for thermal printing.</p>
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
@@ -328,7 +355,7 @@ export default function AmazonPage() {
           {/* AdSense In-Content Slot 2 */}
           <div className="w-full flex justify-center">
             <div id="ad-in-content-amazon-2" className="w-full">
-              
+
             </div>
           </div>
 
@@ -342,7 +369,7 @@ export default function AmazonPage() {
                 <strong>Upload to LabelPrime:</strong> Open the Amazon tool on LabelPrime. Drag and drop the PDF you just downloaded from Amazon into the upload dropzone. You can add multiple PDF files if you generated them in batches.
               </li>
               <li className="leading-relaxed">
-                <strong>Initiate Extraction:</strong> Click the 'Process Amazon Labels' button. Our local WebAssembly engine will instantly read the document and strip away all even pages (the tax invoices), leaving only the odd pages (the shipping labels).
+                <strong>Initiate Extraction:</strong> Click the 'Process Amazon Labels' button. Our local WebAssembly engine will instantly analyze the document, detect the tax invoices, and strip them away. The remaining shipping labels will be dynamically cropped perfectly around their contents.
               </li>
               <li className="leading-relaxed">
                 <strong>Download & Print:</strong> Once processing is complete (usually in less than 2 seconds), click the download button. Open the new file, set your printer to 4x6 dimensions, and click print. The result is a perfect stack of thermal shipping labels ready for your packages.
@@ -356,7 +383,7 @@ export default function AmazonPage() {
             <div className="space-y-4 max-w-4xl mx-auto">
               <FAQItem
                 question="What if my Amazon PDF has a different page layout?"
-                answer="Currently, this specific Amazon tool is optimized for the standard Amazon Seller Central format where Page 1 is the Label and Page 2 is the Invoice. If Amazon updates their core layout globally, our engineering team actively monitors these changes and deploys a coordinated update within 24 hours to ensure seamless operation."
+                answer="Our dynamic engine doesn't rely on strict page orders (like odd/even). It actually scans the text and components of each page to identify whether it is an invoice or a label. If Amazon updates their core layout globally, our engineering team actively monitors these changes and deploys a coordinated update within 24 hours to ensure seamless operation."
               />
               <FAQItem
                 question="Is this safe for Amazon Easy Ship and FBA?"
