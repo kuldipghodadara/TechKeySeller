@@ -1,5 +1,6 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
 import React, { useState, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import {
@@ -683,12 +684,7 @@ export default function MeeshoClient() {
 
         </div>
 
-        {/* AdSense In-Content Slot (Below Main Tool Area) */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-meesho-process" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-meesho-process" />
 
         {/* Info Section (moved to bottom) */}
         <MeeshoBelowTheFold />

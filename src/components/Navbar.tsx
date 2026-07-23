@@ -29,7 +29,7 @@ export default function Navbar() {
     setIsLoggedIn(!!user || !!localStorage.getItem("techkey_token"));
   }, [user]);
   return (
-    <header className="sticky top-0 z-50 w-full glass border-b border-slate-200/50">
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
 

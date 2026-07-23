@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ChevronUp, MessageCircleQuestion } from "lucide-react";
@@ -69,12 +71,7 @@ export default function FaqClient() {
           </p>
         </section>
 
-        {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-faq-1" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-faq-1" />
 
         <section className="space-y-8">
           {faqs.map((category, catIdx) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAds } from '@/hooks/useAds';
 
 interface AdProps {
@@ -12,6 +12,7 @@ interface AdProps {
 
 export default function AdResponsive({ adSlot, adFormat = "auto", className = "", responsive = true }: AdProps) {
   const { shouldShowAds } = useAds();
+  const [adFailed, setAdFailed] = useState(false);
   const adLoaded = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -42,10 +43,39 @@ export default function AdResponsive({ adSlot, adFormat = "auto", className = ""
 
     observer.observe(currentContainer);
 
-    return () => observer.disconnect();
-  }, [shouldShowAds]);
+    // Watch for AdSense unfilled status
+    const insElement = currentContainer.querySelector('ins');
+    let mutationObserver: MutationObserver | null = null;
+    let adTimeout: NodeJS.Timeout | null = null;
 
-  if (!shouldShowAds) return null;
+    if (insElement) {
+      mutationObserver = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'data-ad-status') {
+            if (insElement.getAttribute('data-ad-status') === 'unfilled') {
+              setAdFailed(true);
+            }
+          }
+        }
+      });
+      mutationObserver.observe(insElement, { attributes: true });
+
+      // Timeout for AdBlockers: if after 3 seconds the ins element is still empty, consider it failed
+      adTimeout = setTimeout(() => {
+        if (!insElement.innerHTML || insElement.innerHTML.trim() === '') {
+          setAdFailed(true);
+        }
+      }, 3000);
+    }
+
+    return () => {
+      observer.disconnect();
+      if (mutationObserver) mutationObserver.disconnect();
+      if (adTimeout) clearTimeout(adTimeout);
+    };
+  }, [shouldShowAds, isDev]);
+
+  if (!shouldShowAds || adFailed) return null;
 
   if (isDev) {
     return (

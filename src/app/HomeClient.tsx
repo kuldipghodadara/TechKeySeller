@@ -1,5 +1,6 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -32,7 +33,7 @@ export default function HomePage() {
         <div className="space-y-24 sm:space-y-32">
 
           {/* 1. HERO SECTION */}
-          <section className="relative pt-4 sm:pt-12 pb-8 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden">
+          <section className="relative pt-4 sm:pt-12 pb-8 flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="absolute top-1/4 left-10 w-72 h-72 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(37, 99, 235, 0.1)' }} />
             <div className="absolute top-1/3 right-10 w-96 h-96 rounded-full blur-3xl -z-10" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }} />
 
@@ -129,12 +130,7 @@ export default function HomePage() {
             </m.div>
           </section>
 
-          {/* AdSense In-Content Slot 1 */}
-          <div className="w-full flex justify-center">
-            <div id="ad-in-content-1" className="w-full">
-              
-            </div>
-          </div>
+          <AdResponsive adSlot="ad-in-content-1" />
 
           {/* 2. PLATFORM CARDS (SUPPORTED MARKETPLACES) */}
           <section className="space-y-12">

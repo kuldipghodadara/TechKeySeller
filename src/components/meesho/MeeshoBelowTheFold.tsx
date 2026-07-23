@@ -1,3 +1,4 @@
+import AdResponsive from '@/components/ads/AdResponsive';
 import FAQItem from "@/components/FAQItem";
 import { Settings, Upload, Crop, FileText, HelpCircle } from "lucide-react";
 
@@ -106,12 +107,7 @@ export default function MeeshoBelowTheFold() {
           </div>
         </div>
 
-        {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-meesho-2" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-meesho-2" />
 
         <div className="space-y-6 mt-12 bg-slate-50 p-8 rounded-3xl border border-slate-200">
           <h3 className="text-2xl font-bold text-slate-900 mb-6">Optimizing Your Workflow: A Step-by-Step Guide</h3>

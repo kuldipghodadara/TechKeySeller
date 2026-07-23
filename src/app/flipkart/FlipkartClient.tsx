@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import { useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
@@ -419,12 +421,7 @@ export default function FlipkartPage() {
 
         </AnimatePresence>
 
-          {/* AdSense In-Content Slot (Below Process Area) */}
-          <div className="w-full flex justify-center">
-            <div id="ad-in-content-flipkart-process" className="w-full">
-              
-            </div>
-          </div>
+          <AdResponsive adSlot="ad-in-content-flipkart-process" />
         </section>
 
         {/* ALL BELOW THE FOLD CONTENT DEFERRED */}

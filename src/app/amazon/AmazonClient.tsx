@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
@@ -230,12 +232,7 @@ export default function AmazonPage() {
 
           </AnimatePresence>
 
-          {/* AdSense In-Content Slot (Below Process Area) */}
-          <div className="w-full flex justify-center">
-            <div id="ad-in-content-amazon-process" className="w-full">
-
-            </div>
-          </div>
+          <AdResponsive adSlot="ad-in-content-amazon-process" />
         </section>
 
         <AmazonBelowTheFold />

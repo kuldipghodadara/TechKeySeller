@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
@@ -300,12 +302,7 @@ export default function ContactPage() {
 
         </section>
 
-        {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-contact-1" className="w-full">
-
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-contact-1" />
 
         {/* FREQUENTLY ASKED SUPPORT QUESTIONS */}
         <section className="space-y-8">

@@ -1,5 +1,6 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
 import FAQItem from "@/components/FAQItem";
 import { toast } from "sonner";
 import { Crop, Layers, FileText } from "lucide-react";
@@ -93,12 +94,7 @@ export default function FlipkartBelowTheFold() {
         </div>
       </section>
 
-      {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center">
-        <div id="ad-in-content-flipkart-1" className="w-full">
-          
-        </div>
-      </div>
+      <AdResponsive adSlot="ad-in-content-flipkart-1" />
 
       {/* SEO & CONTENT SECTION */}
       <section className="space-y-12 max-w-5xl mx-auto px-4 text-slate-700 py-12 border-t border-slate-200">
@@ -171,12 +167,7 @@ export default function FlipkartBelowTheFold() {
           </div>
         </div>
 
-        {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-flipkart-2" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-flipkart-2" />
 
         <div className="space-y-6 mt-12 bg-slate-50 p-8 rounded-3xl border border-slate-200">
           <h3 className="text-2xl font-bold text-slate-900 mb-6">How to Process Flipkart Shipping Labels: A Step-by-Step Guide</h3>

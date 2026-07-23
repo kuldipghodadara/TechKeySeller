@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import { motion } from "framer-motion";
 import { CheckCircle2, ShieldCheck, Zap, Globe, Sparkles } from "lucide-react";
 import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
@@ -132,12 +134,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* AdSense In-Content Slot 1 */}
-      <div className="w-full flex justify-center">
-        <div id="ad-in-content-about-1" className="w-full">
-          
-        </div>
-      </div>
+      <AdResponsive adSlot="ad-in-content-about-1" />
 
       {/* THE PROBLEM WE SOLVE DEEP DIVE */}
       <section className="space-y-8">
@@ -208,12 +205,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* AdSense In-Content Slot 2 */}
-      <div className="w-full flex justify-center">
-        <div id="ad-in-content-about-2" className="w-full">
-          
-        </div>
-      </div>
+      <AdResponsive adSlot="ad-in-content-about-2" />
 
       </div>
     </PageWithAdsLayout>

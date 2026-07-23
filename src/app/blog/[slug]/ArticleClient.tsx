@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BlogPost } from "@/lib/blogData";
@@ -73,12 +75,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
           </motion.div>
         </header>
 
-        {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-article-1" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-article-1" />
 
         {/* Article Content */}
         <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-500 prose-img:rounded-2xl prose-img:shadow-lg prose-p:leading-relaxed">

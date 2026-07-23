@@ -1,5 +1,6 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
 import { Check, Shield, Percent, Headphones, FileKey, Search, Download, Zap, Crop, ArrowUpDown, Truck, FileSpreadsheet, Layers, ShieldCheck } from "lucide-react";
 import FAQItem from "@/components/FAQItem";
 
@@ -91,12 +92,7 @@ export default function HomeBelowTheFold() {
         </div>
       </section>
 
-      {/* AdSense In-Content Slot 2 */}
-      <div className="w-full flex justify-center">
-        <div id="ad-in-content-2" className="w-full">
-          
-        </div>
-      </div>
+      <AdResponsive adSlot="ad-in-content-2" />
 
       {/* 4. HOW IT WORKS */}
       <section className="bg-slate-50 rounded-[3rem] py-20 px-6 sm:px-12 border border-slate-100">

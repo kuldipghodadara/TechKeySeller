@@ -1,5 +1,7 @@
 "use client";
 
+import AdResponsive from '@/components/ads/AdResponsive';
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { blogPosts } from "@/lib/blogData";
@@ -27,12 +29,7 @@ export default function BlogClient() {
           </p>
         </div>
 
-        {/* AdSense In-Content Slot 1 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-blog-1" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-blog-1" />
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -83,12 +80,7 @@ export default function BlogClient() {
           ))}
         </div>
 
-        {/* AdSense In-Content Slot 2 */}
-        <div className="w-full flex justify-center">
-          <div id="ad-in-content-blog-2" className="w-full">
-            
-          </div>
-        </div>
+        <AdResponsive adSlot="ad-in-content-blog-2" />
 
       </div>
     </PageWithAdsLayout>
