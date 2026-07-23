@@ -251,7 +251,7 @@ export default function MeeshoClient() {
             kicker="Meesho Label Tool"
             title="Meesho Label Processing"
             description="Upload your Meesho shipping labels for instant sorting and customized reports."
-            kickerClassName="bg-pink-100 border border-pink-200 text-pink-600"
+            kickerClassName="bg-pink-100 border border-pink-200 text-pink-700"
           />
         </div>
 
@@ -286,7 +286,7 @@ export default function MeeshoClient() {
             >
               <div className="flex items-center gap-2 mb-6">
                 <Settings size={20} className="text-slate-500" />
-                <h3 className="text-lg font-bold text-slate-800">Label Processing Options</h3>
+                <h2 className="text-lg font-bold text-slate-800">Label Processing Options</h2>
               </div>
 
               <div className="space-y-6">
@@ -355,7 +355,7 @@ export default function MeeshoClient() {
 
                 {/* ADVANCED SORTING MATRIX */}
                 <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}>
-                  <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
+                  <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
                     <input
                       type="checkbox"
                       className="hidden"

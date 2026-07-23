@@ -166,7 +166,7 @@ export default function FlipkartPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-600 uppercase tracking-wider"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold text-blue-700 uppercase tracking-wider"
         >
           Flipkart Label Tool
         </motion.div>
@@ -193,10 +193,10 @@ export default function FlipkartPage() {
             >
               {/* Sorting Mode Selection */}
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
+                <h2 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
                   <Layers size={16} className="text-blue-600" />
                   Sorting Mode
-                </h4>
+                </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <OptionCheckbox
                     label={
@@ -256,12 +256,12 @@ export default function FlipkartPage() {
                   <p className="text-base font-bold text-slate-800">
                     Drag & drop your PDF label files here
                   </p>
-                  <p className="text-sm text-slate-400 font-medium">
+                  <p className="text-sm text-slate-500 font-medium">
                     or click to browse your local device
                   </p>
                 </div>
 
-                <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
                   Supports multiple PDF documents
                 </span>
               </div>
@@ -269,10 +269,10 @@ export default function FlipkartPage() {
               {/* Uploaded Files List */}
               {files.length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                  <h2 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
                     <FileText size={16} className="text-blue-600" />
                     Selected Documents ({files.length})
-                  </h4>
+                  </h2>
                   <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl">
                     {files.map((file, idx) => (
                       <div key={idx} className="flex items-center justify-between p-3.5 bg-slate-50/50">

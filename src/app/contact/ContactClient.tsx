@@ -62,7 +62,7 @@ export default function ContactPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-xs font-bold text-blue-600 uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-xs font-bold text-blue-700 uppercase tracking-wider"
           >
             Customer Service
           </motion.div>
@@ -81,10 +81,10 @@ export default function ContactPage() {
           <div className="lg:col-span-2 space-y-6">
 
             <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-sm space-y-6">
-              <h3 className="font-extrabold text-slate-900 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+              <h2 className="font-extrabold text-slate-900 text-base flex items-center gap-2 border-b border-slate-100 pb-3">
                 <MessageSquare className="text-primary" size={18} />
                 Contact Details
-              </h3>
+              </h2>
 
               <div className="space-y-5">
 
@@ -93,7 +93,7 @@ export default function ContactPage() {
                     <Mail size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Email Address</h4>
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Address</p>
                     <a href="mailto:labelprime1@gmail.com" className="text-sm font-bold text-slate-700 hover:text-primary transition-colors mt-0.5 block">
                       labelprime1@gmail.com
                     </a>
@@ -105,7 +105,7 @@ export default function ContactPage() {
                     <Phone size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Call / WhatsApp</h4>
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Call / WhatsApp</p>
                     <a href="tel:+919265338711" className="text-sm font-bold text-slate-700 hover:text-secondary transition-colors mt-0.5 block">
                       +91 6356553524
                     </a>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Office Location</h4>
+                    <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Office Location</p>
                     <p className="text-sm font-bold text-slate-700 mt-0.5">
                       Gujarat, India
                     </p>
@@ -129,10 +129,10 @@ export default function ContactPage() {
 
             {/* Response Hours */}
             <div className="bg-slate-900 text-slate-300 p-6 rounded-2xl border border-slate-800 space-y-4">
-              <h4 className="text-white font-bold text-sm flex items-center gap-2">
+              <h2 className="text-white font-bold text-sm flex items-center gap-2">
                 <Clock size={16} className="text-primary" />
                 Support Availability
-              </h4>
+              </h2>
               <p className="text-xs text-slate-400 leading-relaxed font-medium">
                 We respond to WhatsApp requests within 1-2 hours during business schedules (9:00 AM - 7:00 PM IST). Technical email inquiries are usually resolved within 24 hours.
               </p>
@@ -315,31 +315,31 @@ export default function ContactPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-              <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
                 <HelpCircle size={18} className="text-blue-500" />
                 Do I need to download software?
-              </h4>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">No. LabelPrime operates entirely within your web browser (Chrome, Edge, Firefox, Safari). There is no heavy desktop application to install or maintain, and updates happen automatically.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-              <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
                 <HelpCircle size={18} className="text-blue-500" />
                 Does this work on both Mac and Windows?
-              </h4>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">Yes! Because LabelPrime runs entirely inside your web browser using WebAssembly, it works flawlessly on Windows, macOS, and Linux without requiring any OS-specific installations.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-              <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
                 <HelpCircle size={18} className="text-blue-500" />
                 Can I use LabelPrime on my mobile phone?
-              </h4>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">Yes! Our WASM engine works on modern mobile browsers. However, downloading and printing thousands of labels is typically best managed from a desktop workstation connected to a thermal printer.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-              <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 flex items-center gap-2">
                 <HelpCircle size={18} className="text-blue-500" />
                 What if my marketplace changes its label format?
-              </h4>
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">We proactively monitor Amazon, Flipkart, and Meesho for format changes. When a layout changes, our engineering team updates the crop coordinates centrally within hours. You won't experience extended downtime.</p>
             </div>
           </div>

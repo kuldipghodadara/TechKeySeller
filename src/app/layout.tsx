@@ -98,9 +98,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://www.labelprime.in",
-  },
   // TODO: Replace with your actual Google Search Console verification code
   // verification: { google: "YOUR_GOOGLE_VERIFICATION_CODE" },
 };

@@ -144,7 +144,7 @@ export default function AmazonPage() {
           kicker="Amazon Label Tool"
           title="Amazon PDF Label Splitter & Cropper"
           description="Discard invoices and extract shipping labels instantly. Our smart engine dynamically scans the PDF, identifies actual shipping labels, and accurately crops them for thermal printing while discarding tax invoices."
-          kickerClassName="bg-amber-100 border border-amber-200 text-amber-600"
+          kickerClassName="bg-amber-100 border border-amber-200 text-amber-800"
         />
 
         {/* CORE TOOL CONTAINER */}
@@ -162,10 +162,10 @@ export default function AmazonPage() {
               >
                 {/* Advanced Options */}
                 <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
+                  <h2 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2 mb-4">
                     <Settings size={16} className="text-blue-600" />
                     Advanced Processing Options
-                  </h4>
+                  </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <OptionCheckbox
                       label={

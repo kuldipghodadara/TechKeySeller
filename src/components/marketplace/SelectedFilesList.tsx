@@ -15,10 +15,10 @@ export default function SelectedFilesList({
 
   return (
     <div className="space-y-3">
-      <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+      <h2 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
         <FileText size={16} className="text-blue-600" />
         {heading} ({files.length})
-      </h4>
+      </h2>
       <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl">
         {files.map((file, idx) => (
           <div key={idx} className="flex items-center justify-between p-3.5 bg-slate-50/50">

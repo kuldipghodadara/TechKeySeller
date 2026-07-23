@@ -18,7 +18,7 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
         onClick={() => setIsOpen(!isOpen)}
         className="w-full text-left p-6 flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors"
       >
-        <h4 className="font-bold text-slate-900 text-lg">{question}</h4>
+        <h3 className="font-bold text-slate-900 text-lg">{question}</h3>
         <div
           className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 ${
             isOpen ? "bg-blue-100 text-blue-600 rotate-180" : "bg-slate-100 text-slate-500"

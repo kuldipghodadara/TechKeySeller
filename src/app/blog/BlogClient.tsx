@@ -15,7 +15,7 @@ export default function BlogClient() {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-sm font-bold text-blue-600 uppercase tracking-wider"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-sm font-bold text-blue-700 uppercase tracking-wider"
           >
             <BookOpen size={16} /> LabelPrime Insights
           </motion.div>

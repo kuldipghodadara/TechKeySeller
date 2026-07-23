@@ -76,7 +76,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-600"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-800"
             >
               <Zap size={14} className="animate-pulse" />
               <span>The #1 eCommerce Utility Tool in India</span>
@@ -407,22 +407,22 @@ export default function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800">
                   <Shield className="text-primary mb-3" size={32} />
-                  <h4 className="text-white font-bold mb-1">Unmatched Security</h4>
+                  <h3 className="text-white font-bold mb-1">Unmatched Security</h3>
                   <p className="text-slate-400 text-xs font-medium">Because processing happens in-browser, your data is never intercepted.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800">
                   <Percent className="text-accent mb-3" size={32} />
-                  <h4 className="text-white font-bold mb-1">99.9% Success Rate</h4>
+                  <h3 className="text-white font-bold mb-1">99.9% Success Rate</h3>
                   <p className="text-slate-400 text-xs font-medium">Pixel perfect crop coordinates matching standard thermal printers.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800">
                   <Headphones className="text-secondary mb-3" size={32} />
-                  <h4 className="text-white font-bold mb-1">24x7 Seller Support</h4>
+                  <h3 className="text-white font-bold mb-1">24x7 Seller Support</h3>
                   <p className="text-slate-400 text-xs font-medium">Get prompt help via WhatsApp or Email anytime you face an issue.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800">
                   <Zap className="text-amber-400 mb-3" size={32} />
-                  <h4 className="text-white font-bold mb-1">Lightning Speeds</h4>
+                  <h3 className="text-white font-bold mb-1">Lightning Speeds</h3>
                   <p className="text-slate-400 text-xs font-medium">Powered by Next.js and WASM modules to finish tasks in milliseconds.</p>
                 </div>
               </div>
@@ -437,7 +437,7 @@ export default function HomePage() {
                     {stat.val}
                   </h3>
                   <p className="text-sm font-bold text-slate-100">{stat.label}</p>
-                  <p className="text-xs text-slate-500 font-medium">{stat.desc}</p>
+                  <p className="text-xs text-slate-400 font-medium">{stat.desc}</p>
                 </div>
               ))}
             </div>

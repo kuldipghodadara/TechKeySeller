@@ -45,7 +45,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+            <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h2>
             <ul className="flex flex-col gap-3 text-sm">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
@@ -58,7 +58,7 @@ export default function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Products & Tools</h4>
+            <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Products & Tools</h2>
             <ul className="flex flex-col gap-3 text-sm">
               <li><Link href="/meesho" className="hover:text-white transition-colors">Meesho Crop Tool</Link></li>
               <li><Link href="/flipkart" className="hover:text-white transition-colors">Flipkart Crop Tool</Link></li>
@@ -68,7 +68,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Info</h4>
+            <h2 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Info</h2>
             <ul className="flex flex-col gap-3 text-sm text-slate-400">
               <li className="flex items-center gap-2">
                 <Mail size={16} className="text-primary" />
@@ -89,14 +89,14 @@ export default function Footer() {
 
         {/* Divider */}
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             &copy; {currentYear} labelprime. All rights reserved. Built for modern marketplace sellers.
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500 justify-center md:justify-end">
-            <Link href="/privacy" className="hover:text-slate-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-slate-400 transition-colors">Terms of Service</Link>
-            <Link href="/refunds" className="hover:text-slate-400 transition-colors">Refund Policy</Link>
-            <Link href="/sitemap.xml" className="hover:text-slate-400 transition-colors">Sitemap</Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400 justify-center md:justify-end">
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+            <Link href="/refunds" className="hover:text-slate-300 transition-colors">Refund Policy</Link>
+            <Link href="/sitemap.xml" className="hover:text-slate-300 transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>

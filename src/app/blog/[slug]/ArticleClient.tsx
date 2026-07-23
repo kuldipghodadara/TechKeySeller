@@ -56,7 +56,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
                   <User size={20} />
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-slate-400">Written by</p>
+                  <p className="text-xs uppercase tracking-wider text-slate-500">Written by</p>
                   <p className="text-slate-700 font-bold">{post.author}</p>
                 </div>
               </div>
