@@ -84,10 +84,19 @@ export default function Navbar() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
+                    className="flex items-center gap-2 text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap"
+                  >
+                    Login
+                  </motion.button>
+                </Link>
+                <Link href="/register">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     className="flex items-center gap-2 text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap"
                     style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
                   >
-                    Login
+                    Try Now
                     <ArrowRight size={14} />
                   </motion.button>
                 </Link>
@@ -175,8 +184,13 @@ export default function Navbar() {
                 {!isLoggedIn ? (
                   <div className="space-y-3">
                     <Link href="/login" onClick={() => setIsOpen(false)}>
-                      <button className="w-full flex items-center justify-center bg-slate-100 text-slate-700 py-3.5 rounded-2xl text-base font-bold hover:bg-slate-200 transition-all">
+                      <button className="w-full flex items-center justify-center bg-slate-100 text-slate-700 py-3.5 rounded-2xl text-base font-bold hover:bg-slate-200 transition-all mb-3">
                         Login
+                      </button>
+                    </Link>
+                    <Link href="/register" onClick={() => setIsOpen(false)}>
+                      <button className="w-full flex items-center justify-center text-white py-3.5 rounded-2xl text-base font-bold transition-all" style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)' }}>
+                        Try Now
                       </button>
                     </Link>
                   </div>

@@ -183,7 +183,7 @@ export default function LoginClient() {
         <div className="mt-8 text-center text-sm text-slate-500 font-medium">
           Don't have an account?{" "}
           <Link href="/register" className="text-primary hover:text-secondary font-bold transition-colors">
-            Start Free Trial
+            Free Start
           </Link>
         </div>
       </motion.div>

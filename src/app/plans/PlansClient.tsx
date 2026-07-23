@@ -17,11 +17,11 @@ export default function PlansPage() {
     const url = card?.downloadUrl || "YOUR_SERVER_URL_HERE";
 
     setDownloadingId(cardName);
-    toast.info(`ℹ Initializing free trial setup for ${cardName}...`);
+    toast.info(`ℹ Initializing free start setup for ${cardName}...`);
 
     setTimeout(() => {
       setDownloadingId(null);
-      toast.success(`✅ Free trial package download started for ${cardName}!`);
+      toast.success(`✅ Free start package download started for ${cardName}!`);
 
       // Trigger file download using server URL
       const el = document.createElement("a");
@@ -97,7 +97,7 @@ export default function PlansPage() {
 
             </div>
 
-            {/* Trial Button */}
+            {/* Free Start Button */}
             <div className="mt-8 pt-4">
               <button
                 onClick={() => handleTryForFree(card.name)}

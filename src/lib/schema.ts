@@ -11,7 +11,7 @@ export const websiteSchema = {
   alternateName: ["label prime", "label prime india", "labelprime.in"],
   url: "https://www.labelprime.in",
   description:
-    "labelprime (label prime) — Free Meesho & Flipkart label crop tool with courier sorting, SKU filtering, bulk upload, and CSV export. Supports Amazon, Myntra. 7-day free trial.",
+    "labelprime (label prime) — Free Meesho & Flipkart label crop tool with courier sorting, SKU filtering, bulk upload, and CSV export. Supports Amazon, Myntra. Free start.",
   potentialAction: {
     "@type": "SearchAction",
     target: {
@@ -47,14 +47,14 @@ export const organizationSchema = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+91-7623922532",
+      telephone: "+91-6356553524",
       contactType: "customer support",
       availableLanguage: ["English", "Hindi", "Gujarati"],
       areaServed: "IN",
     },
     {
       "@type": "ContactPoint",
-      email: "techkeyseller@gmail.com",
+      email: "labelprime1@gmail.com",
       contactType: "customer service",
     },
   ],
@@ -92,7 +92,7 @@ export const softwareSchema = {
     "@type": "Offer",
     price: "0",
     priceCurrency: "INR",
-    description: "7-day free trial",
+    description: "Free start",
     availability: "https://schema.org/InStock",
   },
   publisher: {
@@ -136,7 +136,7 @@ export const faqSchema = {
       name: "Is labelprime free?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "labelprime offers a 7-day free trial for all marketplace tools including Meesho, Flipkart, Amazon, and Myntra. No credit card required.",
+        text: "labelprime offers a free start for all marketplace tools including Meesho, Flipkart, Amazon, and Myntra. No credit card required.",
       },
     },
     {
@@ -261,10 +261,10 @@ export const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "What happens when my 7-day free trial ends?",
+      name: "What happens when my free start ends?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Once your trial ends, you will need to subscribe to one of our premium plans to continue processing labels. Your account and settings will remain intact.",
+        text: "Once your free start ends, you will need to subscribe to one of our premium plans to continue processing labels. Your account and settings will remain intact.",
       },
     },
     {
@@ -304,7 +304,7 @@ export const faqSchema = {
       name: "What is your refund policy?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We offer refunds if you experience technical issues where our PDF processor fails and our support team cannot resolve the problem within 5 business days. We do not offer refunds for buyer's remorse, as we offer a 7-day free trial to test the software fully.",
+        text: "We offer refunds if you experience technical issues where our PDF processor fails and our support team cannot resolve the problem within 5 business days. We do not offer refunds for buyer's remorse, as we offer a free start to test the software fully.",
       },
     },
     {

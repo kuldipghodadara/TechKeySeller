@@ -28,8 +28,8 @@ const faqs = [
     category: "Billing & Subscriptions",
     questions: [
       {
-        q: "Is there a free trial?",
-        a: "Yes, we offer a 7-day free trial on selected plans so you can thoroughly test our crop algorithms and sorting features with your specific printer setup before committing to a paid plan."
+        q: "Is there a free start?",
+        a: "Yes, we offer a free start on selected plans so you can thoroughly test our crop algorithms and sorting features with your specific printer setup before committing to a paid plan."
       },
       {
         q: "Do you offer refunds?",

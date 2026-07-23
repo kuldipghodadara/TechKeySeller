@@ -148,7 +148,7 @@ export default function RegisterClient() {
         className="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl border border-slate-100"
       >
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-extrabold text-slate-900">Start Free Trial</h2>
+          <h2 className="text-3xl font-extrabold text-slate-900">Free Start</h2>
           <p className="text-slate-500 mt-2">Join 500+ sellers automating their operations</p>
         </div>
 

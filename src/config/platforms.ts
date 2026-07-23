@@ -18,7 +18,7 @@ export const platforms = [
     },
 
     homeBullets: [
-      { text: "7 Days Free trial.", type: "trial" },
+      { text: "Free start.", type: "trial" },
       { text: "Remove Blank Page From PDF.", type: "blank" },
       { text: "SKU Wise labels.", type: "sku" },
       { text: "Multi File Process.", type: "multifile" },
@@ -59,7 +59,7 @@ export const platforms = [
     },
 
     homeBullets: [
-      { text: "7 Days Free trial.", type: "trial" },
+      { text: "Free start.", type: "trial" },
       { text: "Bulk Order Process.", type: "process" },
       { text: "Process IMEI Orders.", type: "imei" },
       { text: "SKU Wise labels.", type: "sku" },
@@ -100,7 +100,7 @@ export const platforms = [
     },
 
     homeBullets: [
-      { text: "7 Days Free trial.", type: "trial" },
+      { text: "Free start.", type: "trial" },
       { text: "Bulk Order Process.", type: "process" },
       { text: "MSKU On labels.", type: "msku" },
       { text: "Order ID On labels.", type: "orderid" },
@@ -141,7 +141,7 @@ export const platforms = [
     },
 
     homeBullets: [
-      { text: "7 Days Free trial.", type: "trial" },
+      { text: "Free start.", type: "trial" },
       { text: "Bulk Order Process.", type: "process" },
       { text: "SKU On labels.", type: "sku" },
       { text: "Split Multi Order.", type: "split" },

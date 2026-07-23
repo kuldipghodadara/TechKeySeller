@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Pricing Plans | labelprime",
   description:
-    "Select the perfect pricing plan tailored to your order volume. Affordable rates for Flipkart, Meesho, and Amazon sellers. Start with a 7 day free trial.",
-  keywords: "pricing plans, labelprime subscription, meesho unlimited plan, flipkart order plan, subscription rates, high qty, 7 day free, login, register, excel report seller wise, meesho page crop, text invoice free",
+    "Select the perfect pricing plan tailored to your order volume. Affordable rates for Flipkart, Meesho, and Amazon sellers. Start with a free start.",
+  keywords: "pricing plans, labelprime subscription, meesho unlimited plan, flipkart order plan, subscription rates, high qty, free start, login, register, excel report seller wise, meesho page crop, text invoice free",
   category: "E-commerce Automation Tool",
   openGraph: {
     title: "Pricing Plans | labelprime",

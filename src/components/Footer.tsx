@@ -72,11 +72,11 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-sm text-slate-400">
               <li className="flex items-center gap-2">
                 <Mail size={16} className="text-primary" />
-                <a href="mailto:techkeyseller@gmail.com" className="hover:text-white transition-colors">techkeyseller@gmail.com</a>
+                <a href="mailto:labelprime1@gmail.com" className="hover:text-white transition-colors">labelprime1@gmail.com</a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone size={16} className="text-primary" />
-                <a href="tel:+919265338711" className="hover:text-white transition-colors">+91 7623922532</a>
+                <a href="tel:+919265338711" className="hover:text-white transition-colors">+91 6356553524</a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="text-primary mt-0.5 shrink-0" />

@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Amazon PDF Label Splitter & Extractor | labelprime",
   description:
-    "Automatically split Amazon shipping labels from tax invoices. Discard even pages and compile clean print-ready labels in one document. Free 7 day trial.",
-  keywords: "amazon, amazon label splitter, remove invoice pdf, amazon pdf crop, amazon seller tool, crop amazon labels, text invoice free, sorting, high qty, excel report seller wise, 7 day free, secure data, 24*7 support",
+    "Automatically split Amazon shipping labels from tax invoices. Discard even pages and compile clean print-ready labels in one document. Free start.",
+  keywords: "amazon, amazon label splitter, remove invoice pdf, amazon pdf crop, amazon seller tool, crop amazon labels, text invoice free, sorting, high qty, excel report seller wise, free start, secure data, 24*7 support",
   category: "E-commerce Automation Tool",
   openGraph: {
     title: "Amazon PDF Label Splitter & Extractor | labelprime",

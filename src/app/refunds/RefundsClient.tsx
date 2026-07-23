@@ -12,10 +12,10 @@ export default function RefundsPage() {
         </section>
 
         <section className="bg-white border border-slate-200/80 p-8 sm:p-12 rounded-[2.5rem] shadow-sm space-y-8 text-slate-600 leading-relaxed">
-          
+
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">1. Commitment to Quality and Evaluation</h2>
-            <p>At LabelPrime, we build robust, high-performance software designed to optimize e-commerce logistics. Because software environments differ (browsers, operating systems, printer drivers), we highly encourage all prospective users to thoroughly evaluate our tools using the free tier or any available free trial periods before committing to a paid subscription.</p>
+            <p>At LabelPrime, we build robust, high-performance software designed to optimize e-commerce logistics. Because software environments differ (browsers, operating systems, printer drivers), we highly encourage all prospective users to thoroughly evaluate our tools using the free tier or any available free start before committing to a paid subscription.</p>
             <p>By offering a free tier, we ensure that you can verify the compatibility of our WebAssembly parsing engine with your specific e-commerce platform outputs (Amazon Seller Flex, Flipkart Smart Fulfillment, Meesho, etc.) and your physical thermal printer hardware.</p>
           </div>
 
@@ -49,7 +49,7 @@ export default function RefundsPage() {
             <h2 className="text-2xl font-bold text-slate-900">5. Refund Request Procedure</h2>
             <p>If you believe your situation qualifies for a refund under our exceptional circumstances policy, please initiate a request by contacting our billing support team:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Email: <a href="mailto:techkeyseller@gmail.com" className="text-blue-600 hover:underline">techkeyseller@gmail.com</a></li>
+              <li>Email: <a href="mailto:labelprime1@gmail.com" className="text-blue-600 hover:underline">labelprime1@gmail.com</a></li>
               <li>Include your registered email address.</li>
               <li>Include your transaction ID or invoice number.</li>
               <li>Provide a detailed technical explanation of the issue, including screenshots or sample PDFs demonstrating the failure.</li>

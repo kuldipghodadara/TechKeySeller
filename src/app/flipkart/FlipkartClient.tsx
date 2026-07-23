@@ -683,7 +683,7 @@ export default function FlipkartPage() {
             />
             <FAQItem
               question="Is this tool free to use?"
-              answer="We offer a robust 7-day free trial granting full access to the Flipkart cropper so you can thoroughly test the sorting algorithms with your actual daily order volume. After the trial, affordable subscription plans are available for high-volume sellers."
+              answer="We offer a robust free start granting full access to the Flipkart cropper so you can thoroughly test the sorting algorithms with your actual daily order volume. After the free start, affordable subscription plans are available for high-volume sellers."
             />
           </div>
         </div>

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="bg-white border border-slate-200/80 p-8 sm:p-12 rounded-[2.5rem] shadow-sm space-y-8 text-slate-600 leading-relaxed">
-          
+
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-slate-900">1. Introduction to Our Privacy Commitment</h2>
             <p>At LabelPrime ("we," "our," or "us"), we are deeply committed to protecting the privacy and security of our users ("you," "your," or "sellers"). We understand that as an e-commerce seller operating on platforms like Amazon, Flipkart, and Meesho, you handle sensitive Personally Identifiable Information (PII) of your end-customers. Our software architecture is explicitly designed to minimize our access to this data, prioritizing a client-side execution model that keeps your business data on your local device. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website (www.labelprime.in) or use our LabelPrime application.</p>
@@ -70,11 +70,11 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-bold text-slate-900">7. Changes to This Privacy Policy</h2>
             <p>We may update this Privacy Policy from time to time in response to changing legal, technical, or business developments. When we update our Privacy Policy, we will take appropriate measures to inform you, consistent with the significance of the changes we make. We will obtain your consent to any material Privacy Policy changes if and where this is required by applicable data protection laws.</p>
           </div>
-          
+
           <div className="space-y-4 pt-6 border-t border-slate-100">
             <h2 className="text-2xl font-bold text-slate-900">8. Contact Us</h2>
             <p>If you have any questions or concerns about this Privacy Policy or our data practices, please contact our Data Protection Officer at:</p>
-            <p className="font-bold text-slate-800">Email: <a href="mailto:techkeyseller@gmail.com" className="text-blue-600 hover:underline">techkeyseller@gmail.com</a></p>
+            <p className="font-bold text-slate-800">Email: <a href="mailto:labelprime1@gmail.com" className="text-blue-600 hover:underline">labelprime1@gmail.com</a></p>
           </div>
 
         </section>

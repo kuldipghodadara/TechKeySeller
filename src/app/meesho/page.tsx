@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title:
     "Meesho Label Crop Tool — Courier Sort, SKU Filter & Bulk Download | labelprime",
   description:
-    "Crop Meesho shipping label PDFs by courier company, SKU, multi-file upload & CSV export. Remove blank pages, add bookmarks. 7-day free trial. 100% client-side privacy.",
+    "Crop Meesho shipping label PDFs by courier company, SKU, multi-file upload & CSV export. Remove blank pages, add bookmarks. Free start. 100% client-side privacy.",
   keywords: [
     "meesho label crop tool",
     "meesho pdf cropper",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title:
       "Meesho Label Crop Tool — Courier Sort, SKU Filter & Bulk Download | labelprime",
     description:
-      "Crop Meesho shipping labels by courier, SKU & multi-file batch. CSV export. 100% data privacy. 7-day free trial.",
+      "Crop Meesho shipping labels by courier, SKU & multi-file batch. CSV export. 100% data privacy. Free start.",
     url: "https://www.labelprime.in/meesho",
     images: [
       {
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Meesho Label Crop Tool | labelprime",
     description:
-      "Crop Meesho labels by courier sort, SKU, bulk upload & CSV export. Free 7-day trial.",
+      "Crop Meesho labels by courier sort, SKU, bulk upload & CSV export. Free start.",
     images: ["https://www.labelprime.in/og-image.png"],
   },
 };

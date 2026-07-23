@@ -308,7 +308,7 @@ export default function MeeshoClient() {
                         showLockedBadge
                         onToggle={() => handleOptionToggle(opt.id)}
                         onLockedClick={() => {
-                          toast.error("Premium Feature Locked! Trial expired or plan doesn't support this.");
+                          toast.error("Premium Feature Locked! Free start expired or plan doesn't support this.");
                           setShowUpgradeModal(true);
                         }}
                       />
@@ -824,7 +824,7 @@ export default function MeeshoClient() {
             />
             <FAQItem
               question="Is this tool free to use?"
-              answer="Basic PDF cropping features are available during our free trial period. Advanced enterprise features like complex SKU sorting algorithms, multi-courier sorting, Excel manifest generation, and dynamic Invoice splitting require an active premium subscription to access."
+              answer="Basic PDF cropping features are available during our free start. Advanced enterprise features like complex SKU sorting algorithms, multi-courier sorting, Excel manifest generation, and dynamic Invoice splitting require an active premium subscription to access."
             />
             <FAQItem
               question="What happens if I upload multiple PDF files at once?"
