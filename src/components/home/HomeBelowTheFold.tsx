@@ -44,7 +44,7 @@ const faqs = [
 
 export default function HomeBelowTheFold() {
   return (
-    <>
+    <div className="space-y-12 sm:space-y-16 w-full">
       {/* WHAT IS LABELPRIME & WHY USE IT */}
       <section className="space-y-12 max-w-4xl mx-auto px-4 text-slate-700">
         <div className="text-center mb-12">
@@ -272,6 +272,6 @@ export default function HomeBelowTheFold() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }

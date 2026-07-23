@@ -34,7 +34,7 @@ export default function AmazonBelowTheFold() {
   const { checkAccess } = useFeatureAccess();
 
   return (
-    <>
+    <div className="space-y-12 sm:space-y-16 w-full">
         <div className="mt-8">
           <ProcessFlowSteps
             steps={[
@@ -175,6 +175,6 @@ export default function AmazonBelowTheFold() {
             </div>
           </div>
         </section>
-    </>
+    </div>
   );
 }

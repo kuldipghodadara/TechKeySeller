@@ -11,7 +11,7 @@ export default function FlipkartBelowTheFold() {
   const { checkAccess } = useFeatureAccess();
 
   return (
-    <>
+    <div className="space-y-12 sm:space-y-16 w-full">
       {/* 2. PROCESS FLOW */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
         <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start">
@@ -221,6 +221,6 @@ export default function FlipkartBelowTheFold() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

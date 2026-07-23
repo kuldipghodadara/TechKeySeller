@@ -4,7 +4,7 @@ import { Settings, Upload, Crop, FileText, HelpCircle } from "lucide-react";
 
 export default function MeeshoBelowTheFold() {
   return (
-    <>
+    <div className="space-y-12 sm:space-y-16 w-full">
         {/* Info Section (moved to bottom) */}
         <div className="mt-8 max-w-4xl mx-auto">
           <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
@@ -158,6 +158,6 @@ export default function MeeshoBelowTheFold() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
