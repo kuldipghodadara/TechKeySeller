@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, KeyRound, ArrowRight, User, LogOut } from "lucide-react";
 import Image from "next/image";
 
@@ -65,11 +64,7 @@ export default function Navbar() {
                 >
                   <span>{item.name}</span>
                   {isActive && (
-                    <motion.span
-                      layoutId="activeTab"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-secondary rounded-full"
-                    />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-secondary rounded-full" />
                   )}
                 </Link>
               );
@@ -81,24 +76,20 @@ export default function Navbar() {
             {!isLoggedIn ? (
               <>
                 <Link href="/login">
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap"
+                  <button
+                    className="flex items-center gap-2 text-slate-700 bg-slate-100 hover:bg-slate-200 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
                   >
                     Login
-                  </motion.button>
+                  </button>
                 </Link>
                 <Link href="/register">
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap"
+                  <button
+                    className="flex items-center gap-2 text-white px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13px] xl:text-sm font-semibold hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer whitespace-nowrap"
                     style={{ background: 'linear-gradient(to right, #2563eb, #8b5cf6)', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.25)' }}
                   >
                     Try Now
                     <ArrowRight size={14} />
-                  </motion.button>
+                  </button>
                 </Link>
               </>
             ) : (
@@ -142,23 +133,11 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
+      {isOpen && (<>
             {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 top-16 bg-slate-900/20 backdrop-blur-sm z-40 lg:hidden"
-            />
+            <div onClick={() => setIsOpen(false)} className="fixed inset-0 top-16 bg-slate-900/20 backdrop-blur-sm z-40 lg:hidden" />
             {/* Menu Drawer */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            <div
               className="fixed right-0 top-16 bottom-0 w-80 max-w-full bg-white shadow-2xl z-50 lg:hidden border-l border-slate-100 flex flex-col p-6"
             >
               <div className="flex flex-col gap-4 flex-1">
@@ -213,10 +192,10 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
+
     </header>
   );
 }
