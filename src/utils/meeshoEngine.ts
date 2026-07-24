@@ -58,28 +58,39 @@ async function copyRecordPageWithRedaction(
   const srcDoc = srcDocs[rec.srcDocIdx];
   const [page] = await targetDoc.copyPages(srcDoc, [rec.pageNum]);
 
-  if (
-    rec.is_bulk &&
-    rec.bulk_x_start !== null && rec.bulk_y_start !== null &&
-    rec.bulk_x_end !== null && rec.bulk_y_end !== null
-  ) {
-    const width = rec.bulk_x_end - rec.bulk_x_start + 10;
-    const height = (rec.bulk_y_end - rec.bulk_y_start) + 10;
+  if (rec.is_bulk) {
+    if (
+      rec.bulk_x_start !== null && rec.bulk_y_start !== null &&
+      rec.bulk_x_end !== null && rec.bulk_y_end !== null
+    ) {
+      const width = rec.bulk_x_end - rec.bulk_x_start + 10;
+      const height = (rec.bulk_y_end - rec.bulk_y_start) + 10;
 
-    page.drawRectangle({
-      x: rec.bulk_x_start - 5,
-      y: rec.bulk_y_start - 5,
-      width,
-      height,
-      color: rgb(1, 1, 1),
-    });
+      page.drawRectangle({
+        x: rec.bulk_x_start - 5,
+        y: rec.bulk_y_start - 5,
+        width,
+        height,
+        color: rgb(1, 1, 1),
+      });
 
-    page.drawText(`[ ${rec.qty} ]`, {
-      x: rec.bulk_x_start - 5,
-      y: rec.bulk_y_start,
-      size: 14,
-      color: rgb(1, 0, 0),
-    });
+      page.drawText(`[ ${rec.qty} ]`, {
+        x: rec.bulk_x_start - 5,
+        y: rec.bulk_y_start,
+        size: 14,
+        color: rgb(1, 0, 0),
+      });
+    } else {
+      // Fallback: If we know it's bulk but couldn't find the exact number's coordinates,
+      // stamp the quantity prominently in the middle of the label area so it's not missed.
+      const drawY = rec.invoiceSplitY ? rec.invoiceSplitY + 80 : 300;
+      page.drawText(`[ QTY: ${rec.qty} ]`, {
+        x: 100,
+        y: drawY,
+        size: 20,
+        color: rgb(1, 0, 0),
+      });
+    }
   }
 
   return page;
@@ -128,10 +139,25 @@ function computeDedupeKey(rec: MergedRecord): string {
   return rec.barcode || `__nokey_${rec.srcDocIdx}_${rec.pageNum}`;
 }
 
+/**
+ * Exact, case-sensitive, character-code comparison. Every byte matters —
+ * spaces, slashes, dots, dashes, @, #, etc. are all significant, and
+ * upper/lower case are distinct.  This replaces localeCompare which
+ * performs locale-aware collation that can fold case or normalize unicode.
+ */
+function exactCompare(a: string, b: string): number {
+  const len = Math.min(a.length, b.length);
+  for (let i = 0; i < len; i++) {
+    const diff = a.charCodeAt(i) - b.charCodeAt(i);
+    if (diff !== 0) return diff;
+  }
+  return a.length - b.length;
+}
+
 function getSortFieldValue(rec: MergedRecord, key: string): string {
   switch (key) {
     case 'Courier': return rec.Courier;
-    case 'SKU': return rec.SKU;
+    case 'SKU': return rec.sku_raw;
     case 'Color': return rec.Color;
     case 'Size': return rec.Size;
     default: return '';
@@ -379,8 +405,9 @@ export async function processMeeshoPDFs(
   onProgress("Sorting by Courier...", 40);
   if (sortOptions[FEATURES.SORT_COURIER] && normalRecords.length > 0) {
     const sorted = [...normalRecords].sort((a, b) => {
-      if (a.Courier !== b.Courier) return a.Courier.localeCompare(b.Courier);
-      return a.SKU.localeCompare(b.SKU);
+      const courierCmp = exactCompare(a.Courier, b.Courier);
+      if (courierCmp !== 0) return courierCmp;
+      return exactCompare(a.sku_raw, b.sku_raw);
     });
     const bytes = await buildPdfVariant(srcDocs, sorted, 'full', crop);
     if (bytes) generatedFiles.push({ filename: "allsortcurrier.pdf", blob: toBlob(bytes, 'application/pdf') });
@@ -405,10 +432,11 @@ export async function processMeeshoPDFs(
         const wa = weightMap[a.sku_raw] ?? Number.MAX_SAFE_INTEGER;
         const wb = weightMap[b.sku_raw] ?? Number.MAX_SAFE_INTEGER;
         if (wa !== wb) return wa - wb;
-      } else if (a.SKU !== b.SKU) {
-        return a.SKU.localeCompare(b.SKU);
+      } else {
+        const skuCmp = exactCompare(a.sku_raw, b.sku_raw);
+        if (skuCmp !== 0) return skuCmp;
       }
-      return a.Courier.localeCompare(b.Courier);
+      return exactCompare(a.Courier, b.Courier);
     });
 
     const bytes = await buildPdfVariant(srcDocs, sorted, 'full', crop);
@@ -422,7 +450,7 @@ export async function processMeeshoPDFs(
     const courierFiles: { filename: string; data: Uint8Array }[] = [];
 
     for (const courier of couriers) {
-      const group = normalRecords.filter(r => r.Courier === courier).sort((a, b) => a.SKU.localeCompare(b.SKU));
+      const group = normalRecords.filter(r => r.Courier === courier).sort((a, b) => exactCompare(a.sku_raw, b.sku_raw));
 
       const full = await buildPdfVariant(srcDocs, group, 'full', crop);
       if (full) courierFiles.push({ filename: `${courier}.pdf`, data: full });
@@ -447,7 +475,7 @@ export async function processMeeshoPDFs(
     const keys = parseSortOrder(advancedSort.fullOrder);
     const sorted = [...allRecords].sort((a, b) => {
       for (const k of keys) {
-        const cmp = getSortFieldValue(a, k).localeCompare(getSortFieldValue(b, k));
+        const cmp = exactCompare(getSortFieldValue(a, k), getSortFieldValue(b, k));
         if (cmp !== 0) return cmp;
       }
       return 0;

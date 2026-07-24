@@ -330,6 +330,17 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
       }
     }
 
+    // 3. Extract SKU, Size, QTY, Color based on positioning
+    let skuBox = null, sizeBox = null, qtyBox = null, colorBox = null;
+
+    for (const w of words) {
+      const txt = w.str.toLowerCase().replace(/[:, ]/g, '');
+      if (txt === "sku" && !skuBox) skuBox = w;
+      else if (txt === "size" && !sizeBox) sizeBox = w;
+      else if (txt === "qty" && !qtyBox) qtyBox = w;
+      else if (txt === "color" && !colorBox) colorBox = w;
+    }
+
     let skuValue = "Unknown";
     let sizeValue = "FreeSize";
     let currentQty = 1;
@@ -338,214 +349,223 @@ export async function parsePdfFile(file: File): Promise<{ data: ExtractedPageDat
     let isBulk = false;
     let bYStart: number | null = null, bYEnd: number | null = null;
     let bXStart: number | null = null, bXEnd: number | null = null;
-    let skuXEnd: number | null = null, skuYStart: number | null = null;
     let zoneValue = "UNKNOWN";
+    let skuXEnd: number | null = null, skuYStart: number | null = null;
 
-    // ──────────────────────────────────────────────────────────────────────────
-    // FLIPKART LABEL PARSING (based on actual label structure):
-    //
-    //  Table header row: "SKU ID | Description"       [QTY column] → "QTY"
-    //  Data row:         "1 Cooler_2 | Product name"  [QTY value]  → "1"
-    //  Bottom-right box: "B3"  ← this is the Zone
-    //
-    // Strategy:
-    //  A) Group all text items into horizontal lines by Y coordinate.
-    //  B) Find the header line containing "sku" + ("description" or "id").
-    //  C) Also find the QTY column header X position on the same header row.
-    //  D) Look at the next 1-3 lines below header for data containing "|".
-    //     Split on "|", first part before pipe gives the SKU token.
-    //  E) For QTY, find any number near the QTY column X in the data rows.
-    //  F) Zone = the tallest/largest short text item in the bottom-right area.
-    // ──────────────────────────────────────────────────────────────────────────
+    if (skuBox) {
+      // In PDF.js, y is from bottom. So items directly below a header have a *lower* y.
+      // Usually, the values are below the headers.
+      const skuMaxX = sizeBox ? sizeBox.x0 - 5 : skuBox.x1 + 120;
+      const sizeMinX = sizeBox ? sizeBox.x0 - 15 : skuBox.x1 + 10;
+      const sizeMaxX = qtyBox ? qtyBox.x0 - 5 : (sizeBox ? sizeBox.x1 + 80 : skuMaxX + 80);
+      const qtyMinX = qtyBox ? qtyBox.x0 - 15 : sizeMaxX + 10;
+      const qtyMaxX = colorBox ? colorBox.x0 - 5 : (qtyBox ? qtyBox.x1 + 50 : qtyMinX + 50);
+      const colorMinX = colorBox ? colorBox.x0 - 15 : qtyMaxX + 10;
+      const colorMaxX = colorBox ? colorBox.x1 + 120 : colorMinX + 120;
 
-    // Group words into lines (tolerance ±4 px on y0)
-    const lineMap = new Map<number, { str: string; x0: number; x1: number; y0: number; y1: number; height: number }[]>();
-    for (const w of words) {
-      let foundKey = -1;
-      for (const k of lineMap.keys()) {
-        if (Math.abs(k - w.y0) < 4) { foundKey = k; break; }
+      const skuWords: string[] = [];
+      const sizeWords: string[] = [];
+      const qtyWords: string[] = [];
+      const colorWords: string[] = [];
+
+      for (const w of words) {
+        // Find words below the header (header.y0 > w.y0) within a certain distance (~35 units)
+        const yDiff = skuBox.y0 - w.y0;
+        if (yDiff > 0 && yDiff < 35) {
+          const centerX = (w.x0 + w.x1) / 2;
+          
+          if (w.x0 >= (skuBox.x0 - 15) && w.x0 <= skuMaxX) skuWords.push(w.str);
+          else if (centerX >= sizeMinX && centerX <= sizeMaxX) sizeWords.push(w.str);
+          else if (centerX >= qtyMinX && centerX <= qtyMaxX) qtyWords.push(w.str);
+          else if (centerX >= colorMinX && centerX <= colorMaxX) colorWords.push(w.str);
+        }
       }
-      if (foundKey === -1) lineMap.set(w.y0, [w]);
-      else lineMap.get(foundKey)!.push(w);
-    }
-    // Sort lines: descending y0 = top of page first (PDF y goes up)
-    const sortedLines = [...lineMap.entries()]
-      .sort((a, b) => b[0] - a[0])
-      .map(([y, ws]) => ({ y, words: ws.sort((a, b) => a.x0 - b.x0) }));
 
-    // --- A: Find the SKU table header row ---
-    let skuHeaderIdx = -1;
-    let qtyColX: number | null = null;
-
-    for (let i = 0; i < sortedLines.length; i++) {
-      const lineText = sortedLines[i].words.map(w => w.str).join(' ').toLowerCase();
-      // Flipkart header: "SKU ID | Description" with "QTY" column to the right
-      if (lineText.includes('sku') && (lineText.includes('description') || lineText.includes('id'))) {
-        skuHeaderIdx = i;
-        // Find QTY column center X in this row (or adjacent rows)
-        for (let j = Math.max(0, i - 1); j <= Math.min(sortedLines.length - 1, i + 1); j++) {
-          for (const w of sortedLines[j].words) {
-            const wl = w.str.toLowerCase().replace(/[^a-z]/g, '');
-            if (wl === 'qty' || wl === 'quantity') {
-              qtyColX = (w.x0 + w.x1) / 2;
-            }
+      if (skuWords.length > 0) skuValue = skuWords.join(" ");
+      if (sizeWords.length > 0) sizeValue = sizeWords.join(" ");
+      if (qtyWords.length > 0) {
+        for (const qw of qtyWords) {
+          const num = parseInt(qw.replace(/\D/g, ''));
+          if (!isNaN(num)) {
+            currentQty = num;
+            break;
           }
         }
-        break;
       }
-    }
-
-    if (skuHeaderIdx !== -1) {
-      // --- B: Scan the next few lines for the data row ---
-      for (let di = skuHeaderIdx + 1; di < Math.min(skuHeaderIdx + 5, sortedLines.length); di++) {
-        const lineWords = sortedLines[di].words;
-        const lineText = lineWords.map(w => w.str).join(' ');
-
-        // Look for the row that contains "|" separator (SKU | Description)
-        if (lineText.includes('|')) {
-          // Full line: "1 Cooler_2 | Sporty Cooling Rechargeable Fan USB Air Cooler"
-          // Split on first "|" to get SKU part
-          const beforePipe = lineText.split('|')[0].trim();
-          // Remove any leading row-number digit (e.g. "1 Cooler_2" → strip "1")
-          const tokens = beforePipe.split(/\s+/).filter(t => t.length > 0);
-          const skuTokens = tokens.filter((t, idx) => !(idx === 0 && /^\d+$/.test(t)));
-          if (skuTokens.length > 0) {
-            skuValue = skuTokens.join(' ').trim();
-            // Record SKU position for [Qty] annotation
-            // Find the word in this line that contains the SKU
-            const firstSkuPart = skuTokens[0];
-            for (const w of lineWords) {
-              if (w.str.includes(firstSkuPart) || firstSkuPart.includes(w.str)) {
-                skuXEnd = w.x1;
-                skuYStart = w.y0;
-                break;
-              }
+      if (colorWords.length > 0) colorValue = colorWords.join(" ");
+      
+      // Determine redaction box for bulk orders
+      if (currentQty > 1) {
+        isBulk = true;
+        for (const w of words) {
+          // Look for the number below the SKU header line (yDiff > -10) but not too far down
+          const yDiff = skuBox.y0 - w.y0;
+          if (yDiff > -10 && yDiff < 50 && w.str.includes(currentQty.toString())) {
+            const centerX = (w.x0 + w.x1) / 2;
+            if (centerX >= qtyMinX && centerX <= qtyMaxX) {
+              // Found the exact text item representing the quantity
+              bXStart = w.x0;
+              bXEnd = w.x1;
+              bYStart = w.y0;
+              bYEnd = w.y1;
+              break;
             }
           }
-
-          // --- C: Extract QTY from the QTY column in this data row ---
-          if (qtyColX !== null) {
-            for (const w of lineWords) {
-              const cx = (w.x0 + w.x1) / 2;
-              if (Math.abs(cx - qtyColX) < 50) {
-                const num = parseInt(w.str.replace(/\D/g, ''), 10);
-                if (!isNaN(num) && num > 0) {
-                  currentQty = num;
-                  if (num > 1) {
-                    isBulk = true;
-                    bXStart = w.x0;
-                    bXEnd = w.x1;
-                    bYStart = w.y0;
-                    bYEnd = w.y1;
-                  }
-                  break;
-                }
-              }
-            }
-          }
-          // Also check next line for standalone qty number under QTY column
-          if (currentQty === 1 && qtyColX !== null && di + 1 < sortedLines.length) {
-            for (const w of sortedLines[di + 1].words) {
-              const cx = (w.x0 + w.x1) / 2;
-              if (Math.abs(cx - qtyColX) < 50) {
-                const num = parseInt(w.str.replace(/\D/g, ''), 10);
-                if (!isNaN(num) && num > 0) {
-                  currentQty = num;
-                  if (num > 1) {
-                    isBulk = true;
-                    bXStart = w.x0; bXEnd = w.x1;
-                    bYStart = w.y0; bYEnd = w.y1;
-                  }
-                  break;
-                }
-              }
-            }
-          }
-          break; // Found data row, stop scanning
         }
       }
     }
 
-    // --- Fallback SKU ---
     if (skuValue === 'Unknown' || skuValue.trim() === '') {
-      // Try to match "SKU_CODE | Description" pattern anywhere in page text
-      const pipeMatch = pageText.match(/(\b[a-z0-9][a-z0-9_-]{1,})\s*\|\s*[a-z]/i);
-      if (pipeMatch) {
-        skuValue = pipeMatch[1];
-      } else {
-        const fsnMatch = pageText.match(/fsn\s*[:\-]?\s*([a-z0-9_-]+)/i);
-        if (fsnMatch) skuValue = fsnMatch[1];
-        else skuValue = extractBarcode(words) || 'Unknown';
+      const lineMap = new Map<number, { str: string; x0: number; x1: number; y0: number; y1: number; height: number }[]>();
+      for (const w of words) {
+        let foundKey = -1;
+        for (const k of lineMap.keys()) {
+          if (Math.abs(k - w.y0) < 4) { foundKey = k; break; }
+        }
+        if (foundKey === -1) lineMap.set(w.y0, [w]);
+        else lineMap.get(foundKey)!.push(w);
       }
-    }
+      const sortedLines = [...lineMap.entries()]
+        .sort((a, b) => b[0] - a[0])
+        .map(([y, ws]) => ({ y, words: ws.sort((a, b) => a.x0 - b.x0) }));
 
-    // --- Fallback QTY ---
-    if (currentQty === 1) {
-      const qtyRx = pageText.match(/\bqty\b\s*(\d+)/i) || pageText.match(/\bquantity\b\s*[:\-]?\s*(\d+)/i);
-      if (qtyRx) {
-        const n = parseInt(qtyRx[1], 10);
-        if (!isNaN(n) && n > 0) currentQty = n;
+      let skuHeaderIdx = -1;
+      let qtyColX: number | null = null;
+
+      for (let i = 0; i < sortedLines.length; i++) {
+        const lineText = sortedLines[i].words.map(w => w.str).join(' ').toLowerCase();
+        if (lineText.includes('sku') && (lineText.includes('description') || lineText.includes('id'))) {
+          skuHeaderIdx = i;
+          for (let j = Math.max(0, i - 1); j <= Math.min(sortedLines.length - 1, i + 1); j++) {
+            for (const w of sortedLines[j].words) {
+              const wl = w.str.toLowerCase().replace(/[^a-z]/g, '');
+              if (wl === 'qty' || wl === 'quantity') {
+                qtyColX = (w.x0 + w.x1) / 2;
+              }
+            }
+          }
+          break;
+        }
       }
-    }
 
-    // ── ZONE EXTRACTION ───────────────────────────────────────────────────────
-    // From the Flipkart label image analysis:
-    //   "Not for resale."  → bottom-left, y ≈ 12 (in 240×385 cropped space)
-    //   "B3"               → bottom-right, y ≈ 27, x ≈ 190, h ≈ 14 (LARGE)
-    //   "Printed at..."    → bottom-center, y ≈ 12
-    //   "FMPC..."          → AWB barcode text, y ≈ 45
-    //
-    // Strategy: anchor on "Not for resale" to find the bottom of the label,
-    // then search for zone pattern (letter + 1-2 digits) within ±80pt in Y,
-    // to the right of the label centre. Falls back to page-percentage if
-    // the anchor text is not found.
-    //
-    // Works for BOTH original full-size pages AND already-cropped 240×385 pages.
-    // ─────────────────────────────────────────────────────────────────────────
+      if (skuHeaderIdx !== -1) {
+        for (let di = skuHeaderIdx + 1; di < Math.min(skuHeaderIdx + 5, sortedLines.length); di++) {
+          const lineWords = sortedLines[di].words;
+          const lineText = lineWords.map(w => w.str).join(' ');
 
-    // Find the anchor: "Not for resale" is always near the zone box
-    let anchorY: number | null = null;
-    for (const w of words) {
-      if (/not\s+for\s+resale/i.test(w.str)) {
-        anchorY = w.y0;
-        break;
+          if (lineText.includes('|')) {
+            const beforePipe = lineText.split('|')[0].trim();
+            const tokens = beforePipe.split(/\s+/).filter(t => t.length > 0);
+            const skuTokens = tokens.filter((t, idx) => !(idx === 0 && /^\d+$/.test(t)));
+            if (skuTokens.length > 0) {
+              skuValue = skuTokens.join(' ').trim();
+              const firstSkuPart = skuTokens[0];
+              for (const w of lineWords) {
+                if (w.str.includes(firstSkuPart) || firstSkuPart.includes(w.str)) {
+                  skuXEnd = w.x1;
+                  skuYStart = w.y0;
+                  break;
+                }
+              }
+            }
+
+            if (qtyColX !== null) {
+              for (const w of lineWords) {
+                const cx = (w.x0 + w.x1) / 2;
+                if (Math.abs(cx - qtyColX) < 50) {
+                  const num = parseInt(w.str.replace(/\D/g, ''), 10);
+                  if (!isNaN(num) && num > 0) {
+                    currentQty = num;
+                    if (num > 1) {
+                      isBulk = true;
+                      bXStart = w.x0;
+                      bXEnd = w.x1;
+                      bYStart = w.y0;
+                      bYEnd = w.y1;
+                    }
+                    break;
+                  }
+                }
+              }
+            }
+            if (currentQty === 1 && qtyColX !== null && di + 1 < sortedLines.length) {
+              for (const w of sortedLines[di + 1].words) {
+                const cx = (w.x0 + w.x1) / 2;
+                if (Math.abs(cx - qtyColX) < 50) {
+                  const num = parseInt(w.str.replace(/\D/g, ''), 10);
+                  if (!isNaN(num) && num > 0) {
+                    currentQty = num;
+                    if (num > 1) {
+                      isBulk = true;
+                      bXStart = w.x0; bXEnd = w.x1;
+                      bYStart = w.y0; bYEnd = w.y1;
+                    }
+                    break;
+                  }
+                }
+              }
+            }
+            break; 
+          }
+        }
       }
-    }
 
-    // Zone search bounds (relative to anchorY)
-    const ZONE_ABOVE_ANCHOR = 80;   // Zone box is ~15-80pt ABOVE "Not for resale"
-    const ZONE_BELOW_ANCHOR = 5;    // Small tolerance below anchor
-    const zoneYMin = anchorY !== null ? anchorY - ZONE_BELOW_ANCHOR : 0;
-    const zoneYMax = anchorY !== null ? anchorY + ZONE_ABOVE_ANCHOR : pageHeight * 0.35;
+      if (skuValue === 'Unknown' || skuValue.trim() === '') {
+        const pipeMatch = pageText.match(/(\b[a-z0-9][a-z0-9_-]{1,})\s*\|\s*[a-z]/i);
+        if (pipeMatch) {
+          skuValue = pipeMatch[1];
+        } else {
+          const fsnMatch = pageText.match(/fsn\s*[:\-]?\s*([a-z0-9_-]+)/i);
+          if (fsnMatch) skuValue = fsnMatch[1];
+          else skuValue = extractBarcode(words) || 'Unknown';
+        }
+      }
 
-    // The zone must be on the RIGHT side of the label.
-    // For cropped pages (W≈240): x > 140; For original pages (W≈595+): x > cropX + 140
-    // Using 55% of page width as safe threshold in all cases
-    const zoneXMin = pageWidth * 0.55;
+      if (currentQty === 1) {
+        const qtyRx = pageText.match(/\bqty\b\s*(\d+)/i) || pageText.match(/\bquantity\b\s*[:\-]?\s*(\d+)/i);
+        if (qtyRx) {
+          const n = parseInt(qtyRx[1], 10);
+          if (!isNaN(n) && n > 0) {
+             currentQty = n;
+             if (n > 1) isBulk = true;
+          }
+        }
+      }
 
-    // EXACT zone pattern: one letter followed by 1-2 digits (e.g. B3, A1, C12)
-    const ZONE_EXACT_RE = /^[A-Za-z]\d{1,2}$/;
+      let anchorY: number | null = null;
+      for (const w of words) {
+        if (/not\s+for\s+resale/i.test(w.str)) {
+          anchorY = w.y0;
+          break;
+        }
+      }
 
-    let exactZoneCandidates = words.filter(w =>
-      w.y0 >= zoneYMin &&
-      w.y0 <= zoneYMax &&
-      w.x0 >= zoneXMin &&
-      ZONE_EXACT_RE.test(w.str.trim())
-    );
+      const ZONE_ABOVE_ANCHOR = 80;
+      const ZONE_BELOW_ANCHOR = 5;
+      const zoneYMin = anchorY !== null ? anchorY - ZONE_BELOW_ANCHOR : 0;
+      const zoneYMax = anchorY !== null ? anchorY + ZONE_ABOVE_ANCHOR : pageHeight * 0.35;
+      const zoneXMin = pageWidth * 0.55;
+      const ZONE_EXACT_RE = /^[A-Za-z]\d{1,2}$/;
 
-    // If no anchor was found, widen to full bottom-35% of page
-    if (anchorY === null) {
-      exactZoneCandidates = words.filter(w =>
-        w.y0 < pageHeight * 0.35 &&
+      let exactZoneCandidates = words.filter(w =>
+        w.y0 >= zoneYMin &&
+        w.y0 <= zoneYMax &&
         w.x0 >= zoneXMin &&
         ZONE_EXACT_RE.test(w.str.trim())
       );
-    }
 
-    if (exactZoneCandidates.length > 0) {
-      // Pick the one with the largest font height (zone box is always the boldest text)
-      exactZoneCandidates.sort((a, b) => b.height - a.height);
-      zoneValue = exactZoneCandidates[0].str.trim().toUpperCase();
+      if (anchorY === null) {
+        exactZoneCandidates = words.filter(w =>
+          w.y0 < pageHeight * 0.35 &&
+          w.x0 >= zoneXMin &&
+          ZONE_EXACT_RE.test(w.str.trim())
+        );
+      }
+
+      if (exactZoneCandidates.length > 0) {
+        exactZoneCandidates.sort((a, b) => b.height - a.height);
+        zoneValue = exactZoneCandidates[0].str.trim().toUpperCase();
+      }
     }
 
     const skuValueClean = skuValue.replace(/[\\/*?\[\]:|<>"]/g, '_').trim();
