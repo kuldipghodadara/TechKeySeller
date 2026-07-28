@@ -177,7 +177,11 @@ export default function HomePage() {
                   </div>
                   <div className="mt-8 border-t border-slate-100 pt-4 flex items-center justify-center gap-3 text-xs font-bold">
                     {card.isReadMoreActive ? (
-                      <Link href={card.route} className="text-primary hover:text-secondary transition-colors inline-flex items-center gap-1">
+                      <Link 
+                        href={card.route} 
+                        className="text-primary hover:text-secondary transition-colors inline-flex items-center gap-1"
+                        aria-label={`Go to ${card.name} Tool`}
+                      >
                         Go to Tool <ArrowRight size={14} />
                       </Link>
                     ) : (
