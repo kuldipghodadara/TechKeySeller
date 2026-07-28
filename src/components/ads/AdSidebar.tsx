@@ -91,7 +91,7 @@ export default function AdSidebar({ position, className = "", responsive = true 
         ref={insRef}
         className="adsbygoogle"
         style={{ display: "block", minWidth: "160px", minHeight: "600px" }}
-        data-ad-client="ca-pub-6905643454506078"
+        data-ad-client={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT}
         data-ad-slot={slot}
         data-ad-format="auto"
         data-full-width-responsive="true"

@@ -42,7 +42,7 @@ export default function PageWithAdsLayout({ children }: { children: React.ReactN
       {/* Main Content Area - Completely Unchanged */}
       <div className="relative z-10 w-full">
         {children}
-        
+
         {/* Mobile/Tablet Bottom Responsive Ad */}
         {/* Hidden on screens where sidebars are visible */}
         <div className="mt-12 min-[1632px]:hidden">

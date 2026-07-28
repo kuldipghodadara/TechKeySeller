@@ -1,6 +1,5 @@
 "use client";
 
-import AdResponsive from '@/components/ads/AdResponsive';
 
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -302,7 +301,6 @@ export default function ContactPage() {
 
         </section>
 
-        <AdResponsive adSlot="ad-in-content-contact-1" />
 
         {/* FREQUENTLY ASKED SUPPORT QUESTIONS */}
         <section className="space-y-8">

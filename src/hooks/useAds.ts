@@ -1,15 +1,17 @@
 "use client";
 
 import { useAuth } from "@/contexts/AuthContext";
+import { usePathname } from "next/navigation";
 
 export function useAds() {
   const { user } = useAuth();
+  const pathname = usePathname();
 
-  // Currently, Google AdSense is shown to ALL users.
-  // This includes Guests, Free, Trial, Paid, and Admin users.
-  // If you want to change this later (e.g. hide for paid users),
-  // you can check `user?.plan` here.
-  const shouldShowAds = true;
+  // Define allowed paths for ads
+  const allowedPaths = ["/", "/meesho", "/flipkart", "/amazon"];
+  
+  // Show ads only on allowed paths
+  const shouldShowAds = pathname ? allowedPaths.includes(pathname) : false;
 
   return { shouldShowAds };
 }

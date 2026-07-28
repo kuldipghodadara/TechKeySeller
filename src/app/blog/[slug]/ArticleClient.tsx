@@ -1,6 +1,5 @@
 "use client";
 
-import AdResponsive from '@/components/ads/AdResponsive';
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -30,10 +29,10 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        
+
         {/* Back Navigation */}
-        <Link 
-          href="/blog" 
+        <Link
+          href="/blog"
           className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-blue-600 transition-colors mb-8"
         >
           <ArrowLeft size={16} /> Back to Blog
@@ -51,7 +50,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
             <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
               {post.title}
             </h1>
-            
+
             <div className="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-slate-200 text-slate-500 font-medium">
               <div className="flex items-center gap-2">
                 <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
@@ -75,7 +74,6 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
           </motion.div>
         </header>
 
-        <AdResponsive adSlot="ad-in-content-article-1" />
 
         {/* Article Content */}
         <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:text-blue-500 prose-img:rounded-2xl prose-img:shadow-lg prose-p:leading-relaxed">
@@ -85,7 +83,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
         {/* AdSense In-Content Slot 2 */}
         <div className="w-full flex justify-center mt-16 pt-16 border-t border-slate-200">
           <div id="ad-in-content-article-2" className="w-full">
-            
+
           </div>
         </div>
 

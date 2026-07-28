@@ -1,6 +1,5 @@
 "use client";
 
-import AdResponsive from '@/components/ads/AdResponsive';
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -29,7 +28,6 @@ export default function BlogClient() {
           </p>
         </div>
 
-        <AdResponsive adSlot="ad-in-content-blog-1" />
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -48,15 +46,15 @@ export default function BlogClient() {
                         {post.category}
                       </span>
                     </div>
-                    
+
                     <h2 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-blue-600 transition-colors line-clamp-2">
                       {post.title}
                     </h2>
-                    
+
                     <p className="text-slate-600 leading-relaxed mb-6 line-clamp-3 flex-grow">
                       {post.excerpt}
                     </p>
-                    
+
                     <div className="pt-6 border-t border-slate-100 flex items-center justify-between mt-auto">
                       <div className="flex items-center gap-4 text-sm text-slate-500 font-medium">
                         <div className="flex items-center gap-1.5">
@@ -69,7 +67,7 @@ export default function BlogClient() {
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="mt-6 flex items-center gap-2 text-blue-600 font-bold text-sm group-hover:translate-x-1 transition-transform">
                       Read Full Article <ArrowRight size={16} />
                     </div>
@@ -80,7 +78,6 @@ export default function BlogClient() {
           ))}
         </div>
 
-        <AdResponsive adSlot="ad-in-content-blog-2" />
 
       </div>
     </PageWithAdsLayout>
