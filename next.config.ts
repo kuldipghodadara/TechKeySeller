@@ -2,14 +2,15 @@ import type { NextConfig } from "next";
 
 const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://adservice.google.com https://www.googletagmanager.com https://va.vercel-scripts.com;
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://adservice.google.com https://www.googletagmanager.com https://va.vercel-scripts.com https://apis.google.com https://www.gstatic.com;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' blob: data: https://pagead2.googlesyndication.com https://www.googletagmanager.com;
     font-src 'self' https://fonts.gstatic.com;
+    connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://techkeysellermeesho.vercel.app https://*.vercel.app;
     object-src 'none';
     base-uri 'self';
     form-action 'self';
-    frame-src 'self' https://googleads.g.doubleclick.com https://tpc.googlesyndication.com https://www.google.com;
+    frame-src 'self' https://googleads.g.doubleclick.com https://tpc.googlesyndication.com https://www.google.com https://*.firebaseapp.com;
     frame-ancestors 'none';
     upgrade-insecure-requests;
 `;

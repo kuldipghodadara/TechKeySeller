@@ -33,6 +33,28 @@ export default function RegisterClient() {
       const result = await signInWithPopup(auth, googleProvider);
       const token = await result.user.getIdToken();
       
+      // Try to log the user in FIRST. If they are already fully registered,
+      // we bypass the registration form and take them straight to the app.
+      const machineId = ApiClient.getMachineId();
+      const hardwareFingerprint = ApiClient.getHardwareFingerprint();
+
+      const loginRes = await ApiClient.post("/api/google-login", {
+        idToken: token,
+        machineId,
+        hardwareFingerprint,
+        user: "web",
+        source: "web"
+      });
+
+      if (loginRes.status === 200 && loginRes.data.success) {
+        toast.success("Welcome back! You were already registered.");
+        login({ token: loginRes.data.token });
+        router.push("/");
+        return; // Stop here, don't show the register form
+      }
+
+      // If login failed (e.g., 404), it means they need to complete registration.
+      // We show the rest of the form to collect their mobile and password.
       setGoogleIdToken(token);
       setIsGoogleFlow(true);
       
@@ -100,33 +122,36 @@ export default function RegisterClient() {
       });
 
       if (res.status === 200 && res.data.success) {
-        if (res.data.token) {
-          // Register endpoint already issued a session token.
-          toast.success(res.data.message || "Account created successfully!");
-          login({ token: res.data.token });
-          router.push("/");
-          return;
+        // After successful registration, explicitly log the user in to get a full session token.
+        // We do this instead of relying on any token returned by the register endpoint,
+        // which might have different scopes or cause logout on refresh.
+        let loginRes;
+        
+        if (isGoogleFlow) {
+          loginRes = await ApiClient.post("/api/google-login", {
+            idToken: googleIdToken,
+            machineId,
+            hardwareFingerprint,
+            user: "web",
+            source: "web"
+          });
+        } else {
+          loginRes = await ApiClient.post("/api/login", {
+            mobile,
+            password,
+            machineId,
+            hardwareFingerprint,
+            user: "web",
+            source: "web"
+          });
         }
-
-        // The register endpoint doesn't return a token today. Immediately
-        // sign the user in with the credentials they just submitted, using
-        // the existing login endpoint, so they never see the login screen.
-        const loginRes = await ApiClient.post("/api/login", {
-          mobile,
-          password,
-          machineId,
-          hardwareFingerprint,
-          user: "web",
-          source: "web"
-        });
 
         if (loginRes.status === 200 && loginRes.data.success && loginRes.data.token) {
           toast.success(res.data.message || "Account created successfully!");
           login({ token: loginRes.data.token });
           router.push("/");
         } else {
-          // Fallback: account exists but auto-login failed for some reason
-          // (e.g. requires verification). Don't strand the user silently.
+          // Fallback: account exists but auto-login failed
           toast.success(res.data.message || "Account created successfully! Please login.");
           router.push("/login");
         }
