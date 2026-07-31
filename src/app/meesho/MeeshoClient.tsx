@@ -54,6 +54,7 @@ export default function MeeshoClient() {
   const { user, isLoading } = useAuth();
 
   const [files, setFiles] = useState<File[]>([]);
+  const [isDragActive, setIsDragActive] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
@@ -97,6 +98,39 @@ export default function MeeshoClient() {
       setSortOptions(prev => ({ ...prev, [FEATURES.HIGH_QTY]: true }));
     }
   }
+
+  const addFiles = (newFiles: File[]) => {
+    const validFiles = newFiles.filter(f => {
+      const isPdf = f.type === 'application/pdf';
+      if (!isPdf) toast.warning(`⚠ Invalid PDF: "${f.name}" is not a valid PDF document.`);
+      return isPdf;
+    });
+    if (validFiles.length === 0) return;
+    setFiles(prev => {
+      const existingNames = new Set(prev.map(f => f.name));
+      const uniqueNew = validFiles.filter(f => !existingNames.has(f.name));
+      return [...prev, ...uniqueNew];
+    });
+  };
+
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setIsDragActive(true);
+    } else if (e.type === "dragleave") {
+      setIsDragActive(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragActive(false);
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      addFiles(Array.from(e.dataTransfer.files));
+    }
+  };
 
   const handleOptionToggle = (key: string) => {
     // If turning ON, check access
@@ -518,14 +552,7 @@ export default function MeeshoClient() {
                 type="file"
                 ref={fileInputRef}
                 onChange={(e) => {
-                  if (e.target.files) {
-                    const newFiles = Array.from(e.target.files).filter(f => f.type === 'application/pdf');
-                    setFiles(prev => {
-                      const existingNames = new Set(prev.map(f => f.name));
-                      const uniqueNew = newFiles.filter(f => !existingNames.has(f.name));
-                      return [...prev, ...uniqueNew];
-                    });
-                  }
+                  if (e.target.files) addFiles(Array.from(e.target.files));
                   // Reset input value so the same file can be selected again if needed
                   if (fileInputRef.current) fileInputRef.current.value = '';
                 }}
@@ -536,11 +563,15 @@ export default function MeeshoClient() {
 
               {!isProcessing && !completedStats && (
                 <div
+                  onDragEnter={handleDrag}
+                  onDragOver={handleDrag}
+                  onDragLeave={handleDrag}
+                  onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50 rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'}`}
+                  className={`border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'} ${isDragActive ? 'border-blue-500 bg-blue-500/5 scale-[0.99]' : 'border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50'}`}
                 >
-                  <div className={`bg-white rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'}`}>
-                    <Upload size={files.length > 0 ? 24 : 28} className="text-slate-500" />
+                  <div className={`rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'} ${isDragActive ? 'bg-blue-100 text-blue-600' : 'bg-white'}`}>
+                    <Upload size={files.length > 0 ? 24 : 28} className={isDragActive ? '' : 'text-slate-500'} />
                   </div>
                   <h3 className={`${files.length > 0 ? 'text-md' : 'text-lg'} font-bold text-slate-700 mb-1`}>
                     {files.length > 0 ? 'Add More Labels' : 'Upload Meesho Labels'}
