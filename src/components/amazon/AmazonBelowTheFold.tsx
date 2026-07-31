@@ -59,10 +59,10 @@ export default function AmazonBelowTheFold() {
           <div className="space-y-6">
             <h2 className="text-3xl font-extrabold text-slate-900">Amazon Label Splitting: Remove Invoices Automatically</h2>
             <p className="leading-relaxed text-lg">
-              Welcome to the ultimate solution for Amazon shipping label automation. As an Amazon seller participating in Seller Flex, FBA (Fulfillment by Amazon), or Amazon Easy Ship, you understand the daily struggle of logistics management. The standard shipping documents provided by the Amazon Seller Central dashboard bundle the critical shipping label (AWB) and the customer's tax invoice into a single, multi-page PDF document. Typically, the AWB is situated on the first page, the tax invoice on the second, the next AWB on the third, and so forth. While this is fine for a handful of orders, printing these mixed documents in bulk on a standard thermal printer results in operational chaos, wasted thermal paper, and massive delays. The <strong>labelprime Amazon Label Tool</strong> solves this instantly by separating the labels from the invoices with clinical precision.
+              Welcome to the ultimate solution for Amazon shipping label automation. As an Amazon seller participating in Seller Flex, FBA (Fulfillment by Amazon), or Amazon Easy Ship, you understand the daily struggle of logistics management. The standard shipping documents provided by the Amazon Seller Central dashboard bundle the critical shipping label (AWB) and the customer&apos;s tax invoice into a single, multi-page PDF document. Typically, the AWB is situated on the first page, the tax invoice on the second, the next AWB on the third, and so forth. While this is fine for a handful of orders, printing these mixed documents in bulk on a standard thermal printer results in operational chaos, wasted thermal paper, and massive delays. The <strong>labelprime Amazon Label Tool</strong> solves this instantly by separating the labels from the invoices with clinical precision.
             </p>
             <p className="leading-relaxed text-lg">
-              Our powerful, bespoke client-side extraction engine identifies the structural layout of Amazon's bulk PDFs instantly. With a single click, it strips away every even page (the tax invoices), leaving you with a pristine, perfectly formatted PDF consisting solely of shipping labels ready for your 4x6 thermal printer. Best of all, because the processing runs natively in your web browser using cutting-edge WebAssembly, your buyer's sensitive contact information remains completely secure on your own machine.
+              Our powerful, bespoke client-side extraction engine identifies the structural layout of Amazon&apos;s bulk PDFs instantly. With a single click, it strips away every even page (the tax invoices), leaving you with a pristine, perfectly formatted PDF consisting solely of shipping labels ready for your 4x6 thermal printer. Best of all, because the processing runs natively in your web browser using cutting-edge WebAssembly, your buyer&apos;s sensitive contact information remains completely secure on your own machine.
             </p>
           </div>
 
@@ -79,10 +79,10 @@ export default function AmazonBelowTheFold() {
                 <strong>The Manual Deletion Nightmare:</strong> Sellers without access to automated tools are forced to open PDFs in a viewer (like Adobe Acrobat), manually select and delete the even pages one by one, and re-save the document. If you process 500 orders a day, this means manually deleting 500 pages. This is highly tedious, prone to human error, and wastes hours of valuable time.
               </li>
               <li>
-                <strong>Severe Data Privacy Concerns:</strong> Many sellers resort to using free online "PDF splitter" websites. Uploading Amazon invoices—which contain legally protected personally identifiable information (PII) like customer names, delivery addresses, and phone numbers—to random online servers is a massive violation of strict data protection policies and Amazon's terms of service.
+                <strong>Severe Data Privacy Concerns:</strong> Many sellers resort to using free online &quot;PDF splitter&quot; websites. Uploading Amazon invoices—which contain legally protected personally identifiable information (PII) like customer names, delivery addresses, and phone numbers—to random online servers is a massive violation of strict data protection policies and Amazon&apos;s terms of service.
               </li>
               <li>
-                <strong>Increased Packaging Errors:</strong> When labels and invoices are printed together on standard A4 paper, warehouse staff have to manually cut the paper, match the label to the invoice, and tape it to the box. This manual matching process is the leading cause of "wrong item shipped" complaints on Amazon.
+                <strong>Increased Packaging Errors:</strong> When labels and invoices are printed together on standard A4 paper, warehouse staff have to manually cut the paper, match the label to the invoice, and tape it to the box. This manual matching process is the leading cause of &quot;wrong item shipped&quot; complaints on Amazon.
               </li>
             </ul>
           </div>
@@ -112,7 +112,7 @@ export default function AmazonBelowTheFold() {
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                 </div>
                 <h4 className="font-bold text-slate-900 text-lg mb-2">Instant Offline Speed</h4>
-                <p className="text-slate-600 leading-relaxed">Since no files are being uploaded to the internet, processing a massive 50MB PDF takes exactly as long as your device's CPU takes to read it—usually under three seconds.</p>
+                <p className="text-slate-600 leading-relaxed">Since no files are being uploaded to the internet, processing a massive 50MB PDF takes exactly as long as your device&apos;s CPU takes to read it—usually under three seconds.</p>
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4">
@@ -130,13 +130,13 @@ export default function AmazonBelowTheFold() {
             <h3 className="text-2xl font-bold text-slate-900 mb-6">How to Process Amazon Shipping Labels: A Step-by-Step Guide</h3>
             <ol className="list-decimal pl-6 space-y-6">
               <li className="leading-relaxed">
-                <strong>Download from Seller Central:</strong> Log into your Amazon Seller Central dashboard. Navigate to Manage Orders, select the orders you wish to fulfill, and click 'Print Packing Slips and More'. Save the generated PDF file to your local computer.
+                <strong>Download from Seller Central:</strong> Log into your Amazon Seller Central dashboard. Navigate to Manage Orders, select the orders you wish to fulfill, and click &apos;Print Packing Slips and More&apos;. Save the generated PDF file to your local computer.
               </li>
               <li className="leading-relaxed">
                 <strong>Upload to LabelPrime:</strong> Open the Amazon tool on LabelPrime. Drag and drop the PDF you just downloaded from Amazon into the upload dropzone. You can add multiple PDF files if you generated them in batches.
               </li>
               <li className="leading-relaxed">
-                <strong>Initiate Extraction:</strong> Click the 'Process Amazon Labels' button. Our local WebAssembly engine will instantly analyze the document, detect the tax invoices, and strip them away. The remaining shipping labels will be dynamically cropped perfectly around their contents.
+                <strong>Initiate Extraction:</strong> Click the &apos;Process Amazon Labels&apos; button. Our local WebAssembly engine will instantly analyze the document, detect the tax invoices, and strip them away. The remaining shipping labels will be dynamically cropped perfectly around their contents.
               </li>
               <li className="leading-relaxed">
                 <strong>Download & Print:</strong> Once processing is complete (usually in less than 2 seconds), click the download button. Open the new file, set your printer to 4x6 dimensions, and click print. The result is a perfect stack of thermal shipping labels ready for your packages.

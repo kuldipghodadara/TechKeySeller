@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     description: "labelprime offers a free start on all seller tools, with clear refund guidelines.",
     images: [{ url: "/api/og?title=Refund%20Policy%20%7C%20labelprime", width: 1200, height: 630, alt: "labelprime" }],
   },
+  alternates: {
+    canonical: "https://www.labelprime.in/refunds",
+  },
 };
 
 export default function Page() {

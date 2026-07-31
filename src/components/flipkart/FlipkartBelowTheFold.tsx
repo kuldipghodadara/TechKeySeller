@@ -122,10 +122,10 @@ export default function FlipkartBelowTheFold() {
               <strong>The Manual Sorting Nightmare:</strong> When you generate and download a batch of 500 orders from the Flipkart Seller Portal, they are usually output in a completely random sequence. Picking the right item for the right label sequentially requires a picker to walk back and forth across the entire warehouse hundreds of times. This disjointed movement leads to mismatched packages and devastatingly high return rates due to incorrect item dispatch.
             </li>
             <li>
-              <strong>Dangerously Slow Processing Speeds:</strong> Uploading heavy, 100-page PDF files to generic, remote "PDF cropper" servers takes minutes and consumes massive internet bandwidth. If the server crashes, you have to start over. Our client-side WASM engine processes 1,000 pages almost instantaneously because the file never leaves your machine.
+              <strong>Dangerously Slow Processing Speeds:</strong> Uploading heavy, 100-page PDF files to generic, remote &quot;PDF cropper&quot; servers takes minutes and consumes massive internet bandwidth. If the server crashes, you have to start over. Our client-side WASM engine processes 1,000 pages almost instantaneously because the file never leaves your machine.
             </li>
             <li>
-              <strong>IMEI and Serial Number Complexity:</strong> Handling electronics and mobile phones requires strict IMEI and serial number tracking. A generic cropper might accidentally cut off critical identifying information. labelprime is calibrated specifically for Flipkart's exact coordinates, ensuring every barcode remains pristine.
+              <strong>IMEI and Serial Number Complexity:</strong> Handling electronics and mobile phones requires strict IMEI and serial number tracking. A generic cropper might accidentally cut off critical identifying information. labelprime is calibrated specifically for Flipkart&apos;s exact coordinates, ensuring every barcode remains pristine.
             </li>
           </ul>
         </div>
@@ -173,19 +173,19 @@ export default function FlipkartBelowTheFold() {
           <h3 className="text-2xl font-bold text-slate-900 mb-6">How to Process Flipkart Shipping Labels: A Step-by-Step Guide</h3>
           <ol className="list-decimal pl-6 space-y-6">
             <li className="leading-relaxed">
-              <strong>Download from Flipkart Seller Hub:</strong> Log into your Flipkart Seller dashboard. Navigate to your active orders, select the items ready for dispatch, and click 'Download Labels'. Save the resulting PDF file to your local machine.
+              <strong>Download from Flipkart Seller Hub:</strong> Log into your Flipkart Seller dashboard. Navigate to your active orders, select the items ready for dispatch, and click &apos;Download Labels&apos;. Save the resulting PDF file to your local machine.
             </li>
             <li className="leading-relaxed">
               <strong>Upload to LabelPrime:</strong> Open the Flipkart Tool page on LabelPrime. Drag and drop the downloaded PDF into the designated upload zone. You can select multiple PDFs if you generated several batches.
             </li>
             <li className="leading-relaxed">
-              <strong>Select Sorting Mode:</strong> Choose your preferred sorting algorithm. For maximum warehouse efficiency, we recommend the 'SKU → Zone' sorting mode to group identical products together.
+              <strong>Select Sorting Mode:</strong> Choose your preferred sorting algorithm. For maximum warehouse efficiency, we recommend the &apos;SKU → Zone&apos; sorting mode to group identical products together.
             </li>
             <li className="leading-relaxed">
-              <strong>Initiate Cropping:</strong> Click the 'Process Flipkart Labels' button. The WebAssembly engine will securely analyze, crop, and sort your documents within seconds directly on your device.
+              <strong>Initiate Cropping:</strong> Click the &apos;Process Flipkart Labels&apos; button. The WebAssembly engine will securely analyze, crop, and sort your documents within seconds directly on your device.
             </li>
             <li className="leading-relaxed">
-              <strong>Download & Print:</strong> Once the success screen appears, click 'Download Processed PDF'. Open this new file, ensure your thermal printer settings are configured for 4x6 or 4x4 dimensions, and hit print.
+              <strong>Download & Print:</strong> Once the success screen appears, click &apos;Download Processed PDF&apos;. Open this new file, ensure your thermal printer settings are configured for 4x6 or 4x4 dimensions, and hit print.
             </li>
           </ol>
         </div>

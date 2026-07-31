@@ -24,16 +24,18 @@ export default function AdSidebar({ position, className = "", responsive = true 
 
     const observer = new ResizeObserver(() => {
       // Wait until the ins element has a valid measurable size and is connected to the DOM
-      if (currentIns && currentIns.isConnected && currentIns.offsetWidth > 0 && !adLoaded.current) {
-        adLoaded.current = true;
-        observer.disconnect();
-        
-        try {
-          // @ts-expect-error - Google AdSense global
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (err) {
-          // Gracefully handle AdBlockers without throwing console errors
-          console.warn("AdSense initialization skipped. AdBlock may be active.");
+      if (currentIns && currentIns.isConnected && currentIns.offsetParent !== null && currentIns.offsetWidth > 100 && !adLoaded.current) {
+        if (!currentIns.getAttribute('data-adsbygoogle-status')) {
+          adLoaded.current = true;
+          observer.disconnect();
+          
+          try {
+            // @ts-expect-error - Google AdSense global
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (err) {
+            // Gracefully handle AdBlockers without throwing console errors
+            console.warn("AdSense initialization skipped. AdBlock may be active.");
+          }
         }
       }
     });
@@ -78,7 +80,7 @@ export default function AdSidebar({ position, className = "", responsive = true 
       <div className={`flex flex-col justify-center items-center bg-slate-50 border-2 border-dashed border-slate-300 text-slate-400 rounded-2xl w-full h-[600px] ${className}`}>
         <span className="text-sm font-bold">Google Ad</span>
         <span className="text-sm font-bold">Placeholder</span>
-        <span className="mt-4 text-xs font-bold px-3 py-1 bg-slate-200 text-slate-500 rounded-full">300 × 600</span>
+        <span className="mt-4 text-xs font-bold px-3 py-1 bg-slate-200 text-slate-500 rounded-full">160 × 600</span>
       </div>
     );
   }

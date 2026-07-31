@@ -6,13 +6,13 @@ import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AdScriptManager from "@/components/ads/AdScriptManager";
+import AdSidebar from "@/components/ads/AdSidebar";
 import JsonLd from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import {
   websiteSchema,
   organizationSchema,
   softwareSchema,
-  faqSchema,
 } from "@/lib/schema";
 
 const geistSans = Geist({
@@ -42,6 +42,8 @@ export const metadata: Metadata = {
     "labelprime (label prime) — Free Meesho label crop tool. Sort by courier, SKU, bulk upload & export CSV. Supports Flipkart, Amazon & Myntra. Free start. 100% data privacy.",
   applicationName: "labelprime",
   authors: [{ name: "labelprime", url: "https://www.labelprime.in" }],
+  creator: "TechKeySeller",
+  publisher: "TechKeySeller",
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   category: "E-commerce Software",
@@ -118,7 +120,6 @@ export default function RootLayout({
         <JsonLd data={websiteSchema} />
         <JsonLd data={organizationSchema} />
         <JsonLd data={softwareSchema} />
-        <JsonLd data={faqSchema} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>

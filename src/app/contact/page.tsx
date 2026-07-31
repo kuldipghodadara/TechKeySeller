@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     description: "Reach out to labelprime support for any queries regarding Flipkart, Meesho, or Amazon label cropping tools.",
     images: [{ url: "/api/og?title=Contact%20Support%20%7C%2024*7%20labelprime%20Help%20Desk", width: 1200, height: 630, alt: "labelprime" }],
   },
+  alternates: {
+    canonical: "https://www.labelprime.in/contact",
+  },
 };
 
 export default function Page() {

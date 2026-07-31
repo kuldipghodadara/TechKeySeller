@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     description: "Your privacy is our priority. Read our policy to understand how we protect your customer data using 100% client-side execution.",
     images: [{ url: "/api/og?title=Privacy%20Policy%20%7C%20100%25%20Secure%20Data%20at%20labelprime", width: 1200, height: 630, alt: "labelprime" }],
   },
+  alternates: {
+    canonical: "https://www.labelprime.in/privacy",
+  },
 };
 
 export default function Page() {

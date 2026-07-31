@@ -72,7 +72,7 @@ export default function HomeBelowTheFold() {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6">Powerful Features Built for Sellers</h2>
           <p className="text-lg text-slate-600">
-            We don't just crop PDFs. We provide an end-to-end operational upgrade for your warehouse. Discover why top sellers trust LabelPrime for their daily dispatch operations.
+            We don&apos;t just crop PDFs. We provide an end-to-end operational upgrade for your warehouse. Discover why top sellers trust LabelPrime for their daily dispatch operations.
           </p>
         </div>
 
@@ -138,7 +138,7 @@ export default function HomeBelowTheFold() {
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6">Why Ecommerce Sellers Choose Us</h2>
           <p className="text-lg leading-relaxed max-w-3xl mx-auto">
-            LabelPrime isn't just a basic cropping tool; it's a comprehensive logistics partner. We understand the nuanced pain points of Indian eCommerce, from chaotic courier handovers to strict SLA deadlines. Here is why thousands of sellers trust us daily.
+            LabelPrime isn&apos;t just a basic cropping tool; it&apos;s a comprehensive logistics partner. We understand the nuanced pain points of Indian eCommerce, from chaotic courier handovers to strict SLA deadlines. Here is why thousands of sellers trust us daily.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export default function HomeBelowTheFold() {
               Comprehensive Data Privacy
             </h3>
             <p className="leading-relaxed text-slate-600">
-              Customer data privacy is non-negotiable. Because our engine runs entirely inside your browser's sandbox, your shipping labels (which contain sensitive personally identifiable information like names, addresses, and phone numbers) are never transmitted across the internet. We provide an enterprise-level zero-trust architecture right out of the box.
+              Customer data privacy is non-negotiable. Because our engine runs entirely inside your browser&apos;s sandbox, your shipping labels (which contain sensitive personally identifiable information like names, addresses, and phone numbers) are never transmitted across the internet. We provide an enterprise-level zero-trust architecture right out of the box.
             </p>
           </div>
 

@@ -45,7 +45,7 @@ export default function MeeshoBelowTheFold() {
             Meesho has rapidly grown into one of the largest and most dynamic e-commerce platforms in India, empowering millions of resellers, direct suppliers, and small businesses to reach a nationwide audience. However, as your order volumes scale from tens to hundreds or even thousands of daily shipments, managing the physical packing and dispatch process becomes exponentially more complex. Downloading hundreds of A4 PDF labels, manually cutting them down to size, and organizing them for various courier partners takes hours of grueling manual labor every single day. The <strong>labelprime Meesho Label Crop Tool</strong> is engineered specifically to eliminate this bottleneck, providing a seamless, automated, and highly secure way to process your daily shipping manifests.
           </p>
           <p className="leading-relaxed text-lg">
-            Unlike traditional cloud-based PDF manipulation tools that require you to upload your sensitive customer data to a remote server (which can take a long time, consume massive bandwidth, and pose a severe privacy risk), labelprime runs entirely within your web browser. Powered by advanced WebAssembly (WASM), our tool parses, crops, and sorts your Meesho labels instantly utilizing your own device's processing power. Your data never leaves your computer, ensuring absolute privacy and lightning-fast speeds.
+            Unlike traditional cloud-based PDF manipulation tools that require you to upload your sensitive customer data to a remote server (which can take a long time, consume massive bandwidth, and pose a severe privacy risk), labelprime runs entirely within your web browser. Powered by advanced WebAssembly (WASM), our tool parses, crops, and sorts your Meesho labels instantly utilizing your own device&apos;s processing power. Your data never leaves your computer, ensuring absolute privacy and lightning-fast speeds.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default function MeeshoBelowTheFold() {
           </p>
           <ul className="list-disc pl-6 space-y-4 leading-relaxed mt-4">
             <li>
-              <strong>Thermal Printer Incompatibility:</strong> Meesho's default PDFs are designed for standard desktop A4 printers. Printing these directly on 4x6 or 4x4 thermal sticker rolls results in microscopic, unreadable text, blurry barcodes, or massive, wasted white margins that consume expensive thermal paper rapidly. We perfectly crop the label bounding box to fit your thermal printer while maintaining crystal-clear vector barcode resolution.
+              <strong>Thermal Printer Incompatibility:</strong> Meesho&apos;s default PDFs are designed for standard desktop A4 printers. Printing these directly on 4x6 or 4x4 thermal sticker rolls results in microscopic, unreadable text, blurry barcodes, or massive, wasted white margins that consume expensive thermal paper rapidly. We perfectly crop the label bounding box to fit your thermal printer while maintaining crystal-clear vector barcode resolution.
             </li>
             <li>
               <strong>Chaotic Courier Segregation:</strong> Handing over a mixed, unsorted pile of packages to different logistics partners like Ecom Express, Delhivery, XpressBees, and Shadowfax leads to misplaced shipments and severe dispatch delays. Our Courier Sort feature automatically groups labels by the assigned logistics partner, allowing you to hand over a single, pre-sorted and sealed bag to each pickup agent accurately.
@@ -81,7 +81,7 @@ export default function MeeshoBelowTheFold() {
                 <Settings size={24} />
               </div>
               <h4 className="font-bold text-slate-900 text-lg mb-2">Advanced Sort Matrix</h4>
-              <p className="text-slate-600 leading-relaxed">Don't settle for simple one-dimensional sorting. Create a multi-level, nested sorting logic. For example: First sort by Courier, then within each courier batch, sort sequentially by SKU, and finally by Size. This ensures maximum, unparalleled efficiency on the packing floor.</p>
+              <p className="text-slate-600 leading-relaxed">Don&apos;t settle for simple one-dimensional sorting. Create a multi-level, nested sorting logic. For example: First sort by Courier, then within each courier batch, sort sequentially by SKU, and finally by Size. This ensures maximum, unparalleled efficiency on the packing floor.</p>
             </div>
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
               <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
@@ -116,13 +116,13 @@ export default function MeeshoBelowTheFold() {
               <strong>Download in Bulk:</strong> Instead of processing 10 orders at a time throughout the day, wait until a designated cutoff time when you have a large batch (e.g., 500+ orders) in your Meesho dashboard before downloading the master PDF.
             </li>
             <li className="leading-relaxed">
-              <strong>Apply Advanced Sorting Logic:</strong> Drag the PDF into LabelPrime. We highly recommend using the Advanced Sort Matrix to group by Courier first, and SKU second. Check the "Crop 4x4" option.
+              <strong>Apply Advanced Sorting Logic:</strong> Drag the PDF into LabelPrime. We highly recommend using the Advanced Sort Matrix to group by Courier first, and SKU second. Check the &quot;Crop 4x4&quot; option.
             </li>
             <li className="leading-relaxed">
               <strong>Process and Print:</strong> Click Process. The WebAssembly engine will execute your commands instantly. Download the resulting PDF and print it on your thermal printer.
             </li>
             <li className="leading-relaxed">
-              <strong>Print & Pick Strategy:</strong> Because the labels are now perfectly sorted by SKU, your warehouse staff can take the physical stack of labels, walk directly to the bin for SKU A, pick 30 units, pack them efficiently, stick the labels, and place them straight into the designated Courier's dispatch bag.
+              <strong>Print & Pick Strategy:</strong> Because the labels are now perfectly sorted by SKU, your warehouse staff can take the physical stack of labels, walk directly to the bin for SKU A, pick 30 units, pack them efficiently, stick the labels, and place them straight into the designated Courier&apos;s dispatch bag.
             </li>
           </ol>
         </div>

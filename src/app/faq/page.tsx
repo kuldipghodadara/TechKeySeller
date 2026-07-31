@@ -1,5 +1,7 @@
 import FaqClient from "./FaqClient";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | labelprime",
@@ -12,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <FaqClient />;
+  return (
+    <>
+      <JsonLd data={faqSchema} />
+      <FaqClient />
+    </>
+  );
 }

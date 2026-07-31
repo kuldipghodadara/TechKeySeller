@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     description: "Automatically split Amazon shipping labels from tax invoices. Discard even pages and compile clean print-ready labels.",
     images: [{ url: "/api/og?title=Amazon%20PDF%20Label%20Splitter%20%26%20Extractor%20%7C%20labelprime", width: 1200, height: 630, alt: "labelprime" }],
   },
+  alternates: {
+    canonical: "https://www.labelprime.in/amazon",
+  },
 };
 
 export default function Page() {

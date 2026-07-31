@@ -26,16 +26,19 @@ export default function AdBanner({ adSlot, adFormat = "auto", className = "", re
       const { width, height } = entries[0].contentRect;
       
       // Wait until the container has a valid measurable size
-      if (width > 0 && height > 0 && !adLoaded.current) {
-        adLoaded.current = true;
-        observer.disconnect();
-        
-        try {
-          // @ts-expect-error - Google AdSense global
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (err) {
-          // Gracefully handle AdBlockers without throwing console errors
-          console.warn("AdSense initialization skipped. AdBlock may be active.");
+      if (currentContainer.offsetParent !== null && width > 0 && height > 0 && !adLoaded.current) {
+        const insElement = currentContainer.querySelector('ins');
+        if (insElement && !insElement.getAttribute('data-adsbygoogle-status')) {
+          adLoaded.current = true;
+          observer.disconnect();
+          
+          try {
+            // @ts-expect-error - Google AdSense global
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (err) {
+            // Gracefully handle AdBlockers without throwing console errors
+            console.warn("AdSense initialization skipped. AdBlock may be active.");
+          }
         }
       }
     });

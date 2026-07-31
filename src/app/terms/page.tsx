@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     description: "Read the terms of service and conditions for using labelprime's marketplace automation tools.",
     images: [{ url: "/api/og?title=Terms%20of%20Service%20%7C%20labelprime", width: 1200, height: 630, alt: "labelprime" }],
   },
+  alternates: {
+    canonical: "https://www.labelprime.in/terms",
+  },
 };
 
 export default function Page() {
