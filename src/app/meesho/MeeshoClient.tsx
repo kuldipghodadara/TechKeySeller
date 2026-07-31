@@ -284,77 +284,77 @@ export default function MeeshoClient() {
         <div className="min-h-screen bg-slate-50 pb-20 rounded-[2rem] overflow-hidden shadow-sm">
           <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
           <div className="max-w-6xl mx-auto px-4 md:px-6 pt-10">
-          <div className="mb-10">
-          <HeroSection
-            kicker="Meesho Label Tool"
-            title="Meesho Label Processing"
-            description="Upload your Meesho shipping labels for instant sorting and customized reports."
-            kickerClassName="bg-pink-100 border border-pink-200 text-pink-700"
-          />
-        </div>
+            <div className="mb-10">
+              <HeroSection
+                kicker="Meesho Label Tool"
+                title="Meesho Label Processing"
+                description="Upload your Meesho shipping labels for instant sorting and customized reports."
+                kickerClassName="bg-pink-100 border border-pink-200 text-pink-700"
+              />
+            </div>
 
-        {!user && (
-          <div className="mb-6 flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-5 py-4">
-            <Unlock size={20} className="shrink-0" />
-            <p className="text-sm font-medium">
-              You&apos;re not logged in. Only <b>Crop Without Login</b> is available (if enabled by admin) &mdash; every other feature requires an account.
-            </p>
-          </div>
-        )}
-
-        {user && user.expiry_date && new Date(user.expiry_date).getTime() < Date.now() && (
-          <div className="mb-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl px-5 py-4 shadow-sm">
-            <Unlock size={20} className="shrink-0" />
-            <p className="text-sm font-medium">
-              <b>Your plan has expired!</b> Premium features are disabled. Please renew your subscription to unlock them.
-            </p>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-          {/* Main Processing Area */}
-          <div className="lg:col-span-8">
-
-            {/* Checkboxes UI Section */}
-            <m.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
-            >
-              <div className="flex items-center gap-2 mb-6">
-                <Settings size={20} className="text-slate-500" />
-                <h2 className="text-lg font-bold text-slate-800">Label Processing Options</h2>
+            {!user && (
+              <div className="mb-6 flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-5 py-4">
+                <Unlock size={20} className="shrink-0" />
+                <p className="text-sm font-medium">
+                  You&apos;re not logged in. Only <b>Crop Without Login</b> is available &mdash; every other feature requires an account.
+                </p>
               </div>
+            )}
 
-              <div className="space-y-6">
+            {user && user.expiry_date && new Date(user.expiry_date).getTime() < Date.now() && (
+              <div className="mb-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl px-5 py-4 shadow-sm">
+                <Unlock size={20} className="shrink-0" />
+                <p className="text-sm font-medium">
+                  <b>Your plan has expired!</b> Premium features are disabled. Please renew your subscription to unlock them.
+                </p>
+              </div>
+            )}
 
-                {/* PRIMARY SORTING */}
-                <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
-                  <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-                    {[
-                      { id: FEATURES.SORT_COURIER, label: "Pickup Sorting (Courier Sort)" },
-                      { id: FEATURES.SORT_SKU, label: "SKU Sorting" }
-                    ].map(opt => (
-                      <OptionCheckbox
-                        key={opt.id}
-                        label={opt.label}
-                        checked={sortOptions[opt.id]}
-                        allowed={hasAccess(opt.id)}
-                        showLockedBadge
-                        onToggle={() => handleOptionToggle(opt.id)}
-                        onLockedClick={() => {
-                          toast.error("Premium Feature Locked! Free start expired or plan doesn't support this.");
-                          setShowUpgradeModal(true);
-                        }}
-                      />
-                    ))}
+              {/* Main Processing Area */}
+              <div className="lg:col-span-8">
+
+                {/* Checkboxes UI Section */}
+                <m.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
+                >
+                  <div className="flex items-center gap-2 mb-6">
+                    <Settings size={20} className="text-slate-500" />
+                    <h2 className="text-lg font-bold text-slate-800">Label Processing Options</h2>
                   </div>
 
-                  {/* Priority SKU Excel Upload */}
-                  {sortOptions[FEATURES.SORT_SKU] && hasAccess(FEATURES.SORT_SKU) && (
+                  <div className="space-y-6">
+
+                    {/* PRIMARY SORTING */}
+                    <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
+                      <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                        {[
+                          { id: FEATURES.SORT_COURIER, label: "Pickup Sorting (Courier Sort)" },
+                          { id: FEATURES.SORT_SKU, label: "SKU Sorting" }
+                        ].map(opt => (
+                          <OptionCheckbox
+                            key={opt.id}
+                            label={opt.label}
+                            checked={sortOptions[opt.id]}
+                            allowed={hasAccess(opt.id)}
+                            showLockedBadge
+                            onToggle={() => handleOptionToggle(opt.id)}
+                            onLockedClick={() => {
+                              toast.error("Premium Feature Locked! Login required.");
+                              // setShowUpgradeModal(true);
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Priority SKU Excel Upload */}
+                      {/*  {sortOptions[FEATURES.SORT_SKU] && hasAccess(FEATURES.SORT_SKU) && (
                     <div className="mt-4 pt-4 border-t border-slate-200">
                       <OptionCheckbox
                         label="Priority SKU Excel"
@@ -388,339 +388,339 @@ export default function MeeshoClient() {
                         </div>
                       )}
                     </div>
-                  )}
-                </div>
-
-                {/* ADVANCED SORTING MATRIX */}
-                <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}>
-                  <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
-                    <input
-                      type="checkbox"
-                      className="hidden"
-                      checked={!!sortOptions[FEATURES.SORT_ADVANCED]}
-                      onChange={() => {
-                        if (!hasAccess(FEATURES.SORT_COURIER)) {
-                          toast.error("Premium Feature Locked!");
-                          setShowUpgradeModal(true);
-                          return;
-                        }
-                        handleOptionToggle(FEATURES.SORT_ADVANCED);
-                        if (sortOptions[FEATURES.SORT_ADVANCED]) {
-                           // Turning off
-                           setSortFullOrder("");
-                           setSortPrimaryFactor("");
-                        }
-                      }}
-                    />
-                    <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-800 text-white' : 'bg-white border border-slate-300'}`}>
-                      {sortOptions[FEATURES.SORT_ADVANCED] && <Check size={10} />}
+                  )} */}
                     </div>
-                    Advanced Sort Matrix
-                  </label>
 
-                  {sortOptions[FEATURES.SORT_ADVANCED] && (
-                    <div className="space-y-3 mt-3">
-                      {SORT_FACTORS.map((factor) => {
-                        const isOpen = activeSortMatrixGroups[factor];
-                        return (
-                          <div key={factor} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-                          <button
-                            onClick={() => toggleMatrixGroup(factor)}
-                            className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors"
-                          >
-                            <span className="font-bold text-slate-800 text-sm">{factor} Primary Factors</span>
-                            {isOpen ? <ChevronUp size={18} className="text-slate-500" /> : <ChevronDown size={18} className="text-slate-500" />}
-                          </button>
+                    {/* ADVANCED SORTING MATRIX */}
+                    <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}>
+                      <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
+                        <input
+                          type="checkbox"
+                          className="hidden"
+                          checked={!!sortOptions[FEATURES.SORT_ADVANCED]}
+                          onChange={() => {
+                            if (!hasAccess(FEATURES.SORT_COURIER)) {
+                              toast.error("Premium Feature Locked!");
+                              // setShowUpgradeModal(true);
+                              return;
+                            }
+                            handleOptionToggle(FEATURES.SORT_ADVANCED);
+                            if (sortOptions[FEATURES.SORT_ADVANCED]) {
+                              // Turning off
+                              setSortFullOrder("");
+                              setSortPrimaryFactor("");
+                            }
+                          }}
+                        />
+                        <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-800 text-white' : 'bg-white border border-slate-300'}`}>
+                          {sortOptions[FEATURES.SORT_ADVANCED] && <Check size={10} />}
+                        </div>
+                        Advanced Sort Matrix
+                      </label>
 
-                          {isOpen && (
-                            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white border-t border-slate-100">
-                              {permutationsForPrimary(factor).map((order) => {
-                                const isChecked = sortOptions[FEATURES.SORT_ADVANCED] && sortFullOrder === order && hasAccess(FEATURES.SORT_COURIER);
-                                const allowed = hasAccess(FEATURES.SORT_COURIER);
-                                return (
-                                  <label
-                                    key={order}
-                                    className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${!allowed ? 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-slate-300 hover:bg-slate-50 ' + (isChecked ? 'border-slate-300 bg-slate-100/60' : 'border-slate-100')}`}
-                                    onClick={(e) => {
-                                      if (!allowed) {
-                                        e.preventDefault();
-                                        toast.error("Premium Feature Locked!");
-                                        setShowUpgradeModal(true);
-                                      }
-                                    }}
-                                  >
-                                    <input
-                                      type="checkbox"
-                                      className="hidden"
-                                      checked={isChecked}
-                                      disabled={!allowed}
-                                      onChange={() => { if (allowed) handleMatrixSortSelect(factor, order); }}
-                                    />
-                                    <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                                      {isChecked && <Check size={12} className="text-white" />}
-                                    </div>
-                                    <span className="text-xs font-semibold text-slate-600 truncate">{order}</span>
-                                  </label>
-                                );
-                              })}
+                      {sortOptions[FEATURES.SORT_ADVANCED] && (
+                        <div className="space-y-3 mt-3">
+                          {SORT_FACTORS.map((factor) => {
+                            const isOpen = activeSortMatrixGroups[factor];
+                            return (
+                              <div key={factor} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                                <button
+                                  onClick={() => toggleMatrixGroup(factor)}
+                                  className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors"
+                                >
+                                  <span className="font-bold text-slate-800 text-sm">{factor} Primary Factors</span>
+                                  {isOpen ? <ChevronUp size={18} className="text-slate-500" /> : <ChevronDown size={18} className="text-slate-500" />}
+                                </button>
+
+                                {isOpen && (
+                                  <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white border-t border-slate-100">
+                                    {permutationsForPrimary(factor).map((order) => {
+                                      const isChecked = sortOptions[FEATURES.SORT_ADVANCED] && sortFullOrder === order && hasAccess(FEATURES.SORT_COURIER);
+                                      const allowed = hasAccess(FEATURES.SORT_COURIER);
+                                      return (
+                                        <label
+                                          key={order}
+                                          className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${!allowed ? 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-slate-300 hover:bg-slate-50 ' + (isChecked ? 'border-slate-300 bg-slate-100/60' : 'border-slate-100')}`}
+                                          onClick={(e) => {
+                                            if (!allowed) {
+                                              e.preventDefault();
+                                              toast.error("Premium Feature Locked!");
+                                              // setShowUpgradeModal(true);
+                                            }
+                                          }}
+                                        >
+                                          <input
+                                            type="checkbox"
+                                            className="hidden"
+                                            checked={isChecked}
+                                            disabled={!allowed}
+                                            onChange={() => { if (allowed) handleMatrixSortSelect(factor, order); }}
+                                          />
+                                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
+                                            {isChecked && <Check size={12} className="text-white" />}
+                                          </div>
+                                          <span className="text-xs font-semibold text-slate-600 truncate">{order}</span>
+                                        </label>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* REPORTS & INVOICE SECTION */}
+                    <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
+                      <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4">
+                        {[
+                          { id: FEATURES.EXCEL, label: "Excel Report (SKU & Order Summary)" },
+                          { id: FEATURES.HIGH_QTY, label: "High Qty Separate" },
+                        ].map(opt => (
+                          <OptionCheckbox
+                            key={opt.id}
+                            label={opt.label}
+                            checked={sortOptions[opt.id]}
+                            allowed={hasAccess(opt.id)}
+                            onToggle={() => handleOptionToggle(opt.id)}
+                            onLockedClick={() => {
+                              toast.error("Premium Feature Locked!");
+                              // setShowUpgradeModal(true);
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Invoice Checkbox */}
+                      <div className="pt-4 border-t border-slate-200">
+                        <OptionCheckbox
+                          label="Invoice"
+                          checked={isInvoiceChecked}
+                          onToggle={() => setIsInvoiceChecked(!isInvoiceChecked)}
+                          className="w-full sm:w-auto mb-2"
+                        />
+
+                        {/* Invoice Split Settings (Free Features as per user) */}
+                        {isInvoiceChecked && (
+                          <div className="bg-[#f8fafc] border border-[#e2e8f0] p-[15px] rounded-[14px] mt-2">
+                            <div className="text-[13px] font-bold mb-[12px] text-[#0f172a]">
+                              🧾 Invoice & Text Generation Options
                             </div>
-                          )}
-                        </div>
-                      );
-                    })}
+                            <div className="flex flex-col gap-3">
+                              <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
+                                <input
+                                  type="checkbox"
+                                  checked={withoutTextInvoice}
+                                  onChange={() => setWithoutTextInvoice(!withoutTextInvoice)}
+                                  className="w-4 h-4 cursor-pointer accent-slate-700"
+                                />
+                                Without Text Invoice (Shipping Label Only)
+                              </label>
+                              <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
+                                <input
+                                  type="checkbox"
+                                  checked={onlyTextInvoice}
+                                  onChange={() => setOnlyTextInvoice(!onlyTextInvoice)}
+                                  className="w-4 h-4 cursor-pointer accent-slate-700"
+                                />
+                                Only Text Invoice (Tax Invoice Only)
+                              </label>
+                            </div>
+                            <p className="text-[11px] text-slate-500 mt-3 leading-relaxed p-2 bg-white rounded-lg border border-slate-200">
+                              💡 If checked, separate PDF files will be created in the final output folders. First option gives top half, second option gives bottom half.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                  </div>
+                </m.div>
+
+              </div>
+
+              {/* Upload & Process Area */}
+              <div className="lg:col-span-4 space-y-6">
+
+                {/* File Upload Zone */}
+                <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={(e) => {
+                      if (e.target.files) addFiles(Array.from(e.target.files));
+                      // Reset input value so the same file can be selected again if needed
+                      if (fileInputRef.current) fileInputRef.current.value = '';
+                    }}
+                    className="hidden"
+                    multiple
+                    accept=".pdf"
+                  />
+
+                  {!isProcessing && !completedStats && (
+                    <div
+                      onDragEnter={handleDrag}
+                      onDragOver={handleDrag}
+                      onDragLeave={handleDrag}
+                      onDrop={handleDrop}
+                      onClick={() => fileInputRef.current?.click()}
+                      className={`border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'} ${isDragActive ? 'border-blue-500 bg-blue-500/5 scale-[0.99]' : 'border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50'}`}
+                    >
+                      <div className={`rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'} ${isDragActive ? 'bg-blue-100 text-blue-600' : 'bg-white'}`}>
+                        <Upload size={files.length > 0 ? 24 : 28} className={isDragActive ? '' : 'text-slate-500'} />
+                      </div>
+                      <h3 className={`${files.length > 0 ? 'text-md' : 'text-lg'} font-bold text-slate-700 mb-1`}>
+                        {files.length > 0 ? 'Add More Labels' : 'Upload Meesho Labels'}
+                      </h3>
+                      {!files.length && <p className="text-slate-500 text-sm max-w-xs">Drag and drop your PDF shipping labels here or click to browse files from your device.</p>}
+                    </div>
+                  )}
+
+                  {files.length > 0 && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-lg font-bold text-slate-800">Selected Files ({files.length})</h3>
+                        <button
+                          onClick={() => setFiles([])}
+                          className="text-rose-500 hover:bg-rose-50 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1"
+                        >
+                          <Trash2 size={16} /> Clear All
+                        </button>
+                      </div>
+                      <div className="max-h-48 overflow-y-auto space-y-2 pr-2">
+                        {files.map((f, i) => (
+                          <div key={i} className="flex items-center justify-between bg-slate-50 border border-slate-100 p-3 rounded-xl">
+                            <div className="flex items-center gap-3 overflow-hidden">
+                              <FileText size={20} className="text-slate-500 shrink-0" />
+                              <span className="text-sm font-medium text-slate-700 truncate">{f.name}</span>
+                            </div>
+                            <div className="flex items-center gap-3 shrink-0">
+                              <span className="text-xs text-slate-400">{(f.size / 1024 / 1024).toFixed(2)} MB</span>
+                              <button
+                                onClick={() => setFiles(prev => prev.filter((_, idx) => idx !== i))}
+                                className="p-1 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-colors"
+                                title="Remove file"
+                              >
+                                <X size={16} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* REPORTS & INVOICE SECTION */}
-                <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
-                  <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4">
-                    {[
-                      { id: FEATURES.EXCEL, label: "Excel Report (SKU & Order Summary)" },
-                      { id: FEATURES.HIGH_QTY, label: "High Qty Separate" },
-                    ].map(opt => (
-                      <OptionCheckbox
-                        key={opt.id}
-                        label={opt.label}
-                        checked={sortOptions[opt.id]}
-                        allowed={hasAccess(opt.id)}
-                        onToggle={() => handleOptionToggle(opt.id)}
-                        onLockedClick={() => {
-                          toast.error("Premium Feature Locked!");
-                          setShowUpgradeModal(true);
-                        }}
+                {/* Processing and Actions */}
+                {!completedStats && (
+                  <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
+                    <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100'}`}>
+                      <input
+                        type="checkbox"
+                        className="hidden"
+                        checked={crop4x4}
+                        onChange={() => setCrop4x4(prev => !prev)}
                       />
-                    ))}
-                  </div>
-
-                  {/* Invoice Checkbox */}
-                  <div className="pt-4 border-t border-slate-200">
-                    <OptionCheckbox
-                      label="Invoice"
-                      checked={isInvoiceChecked}
-                      onToggle={() => setIsInvoiceChecked(!isInvoiceChecked)}
-                      className="w-full sm:w-auto mb-2"
-                    />
-
-                    {/* Invoice Split Settings (Free Features as per user) */}
-                    {isInvoiceChecked && (
-                      <div className="bg-[#f8fafc] border border-[#e2e8f0] p-[15px] rounded-[14px] mt-2">
-                        <div className="text-[13px] font-bold mb-[12px] text-[#0f172a]">
-                          🧾 Invoice & Text Generation Options
-                        </div>
-                        <div className="flex flex-col gap-3">
-                          <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
-                            <input
-                              type="checkbox"
-                              checked={withoutTextInvoice}
-                              onChange={() => setWithoutTextInvoice(!withoutTextInvoice)}
-                              className="w-4 h-4 cursor-pointer accent-slate-700"
-                            />
-                            Without Text Invoice (Shipping Label Only)
-                          </label>
-                          <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
-                            <input
-                              type="checkbox"
-                              checked={onlyTextInvoice}
-                              onChange={() => setOnlyTextInvoice(!onlyTextInvoice)}
-                              className="w-4 h-4 cursor-pointer accent-slate-700"
-                            />
-                            Only Text Invoice (Tax Invoice Only)
-                          </label>
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-3 leading-relaxed p-2 bg-white rounded-lg border border-slate-200">
-                          💡 If checked, separate PDF files will be created in the final output folders. First option gives top half, second option gives bottom half.
-                        </p>
+                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${crop4x4 ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
+                        {crop4x4 && <Check size={14} className="text-white" />}
+                      </div>
+                      <span className={`text-sm font-medium ${crop4x4 ? 'text-slate-800' : 'text-slate-600'}`}>
+                        Crop 4x4 (default)
+                      </span>
+                    </label>
+                    <button
+                      onClick={handleProcess}
+                      disabled={isProcessing}
+                      className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl text-lg font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                      style={{
+                        background: 'linear-gradient(to right, #2563eb, #4f46e5)',
+                        color: '#ffffff',
+                        boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.25), 0 4px 6px -4px rgba(59, 130, 246, 0.1)'
+                      }}
+                    >
+                      {isProcessing ? (
+                        <>
+                          <RefreshCw className="animate-spin" size={24} />
+                          {progressMessage} ({progress}%)
+                        </>
+                      ) : (
+                        <>
+                          <Crop size={24} />
+                          Process & Crop Labels
+                        </>
+                      )}
+                    </button>
+                    {isProcessing && (
+                      <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}></div>
                       </div>
                     )}
                   </div>
-                </div>
+                )}
 
-              </div>
-            </m.div>
+                {/* Success Area */}
+                {completedStats && (
+                  <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-6 rounded-3xl text-white shadow-xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #1e293b, #0f172a)' }}>
+                    <div className="absolute -top-12 -right-12 text-white opacity-10">
+                      <CheckCircle2 size={140} />
+                    </div>
+                    <div className="relative z-10">
+                      <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <CheckCircle2 size={32} className="text-blue-600" />
+                      </div>
+                      <h2 className="text-xl font-bold mb-2">Processing Complete!</h2>
+                      <p className="text-slate-300 text-sm mb-6">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
 
-          </div>
-
-          {/* Upload & Process Area */}
-          <div className="lg:col-span-4 space-y-6">
-
-            {/* File Upload Zone */}
-            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200">
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={(e) => {
-                  if (e.target.files) addFiles(Array.from(e.target.files));
-                  // Reset input value so the same file can be selected again if needed
-                  if (fileInputRef.current) fileInputRef.current.value = '';
-                }}
-                className="hidden"
-                multiple
-                accept=".pdf"
-              />
-
-              {!isProcessing && !completedStats && (
-                <div
-                  onDragEnter={handleDrag}
-                  onDragOver={handleDrag}
-                  onDragLeave={handleDrag}
-                  onDrop={handleDrop}
-                  onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'} ${isDragActive ? 'border-blue-500 bg-blue-500/5 scale-[0.99]' : 'border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50'}`}
-                >
-                  <div className={`rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'} ${isDragActive ? 'bg-blue-100 text-blue-600' : 'bg-white'}`}>
-                    <Upload size={files.length > 0 ? 24 : 28} className={isDragActive ? '' : 'text-slate-500'} />
-                  </div>
-                  <h3 className={`${files.length > 0 ? 'text-md' : 'text-lg'} font-bold text-slate-700 mb-1`}>
-                    {files.length > 0 ? 'Add More Labels' : 'Upload Meesho Labels'}
-                  </h3>
-                  {!files.length && <p className="text-slate-500 text-sm max-w-xs">Drag and drop your PDF shipping labels here or click to browse files from your device.</p>}
-                </div>
-              )}
-
-              {files.length > 0 && (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-bold text-slate-800">Selected Files ({files.length})</h3>
-                    <button
-                      onClick={() => setFiles([])}
-                      className="text-rose-500 hover:bg-rose-50 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1"
-                    >
-                      <Trash2 size={16} /> Clear All
-                    </button>
-                  </div>
-                  <div className="max-h-48 overflow-y-auto space-y-2 pr-2">
-                    {files.map((f, i) => (
-                      <div key={i} className="flex items-center justify-between bg-slate-50 border border-slate-100 p-3 rounded-xl">
-                        <div className="flex items-center gap-3 overflow-hidden">
-                          <FileText size={20} className="text-slate-500 shrink-0" />
-                          <span className="text-sm font-medium text-slate-700 truncate">{f.name}</span>
+                      <div className="grid grid-cols-3 gap-2 mb-6">
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Labels</p>
+                          <p className="text-xl font-bold">{completedStats.totalLabels}</p>
                         </div>
-                        <div className="flex items-center gap-3 shrink-0">
-                          <span className="text-xs text-slate-400">{(f.size / 1024 / 1024).toFixed(2)} MB</span>
-                          <button
-                            onClick={() => setFiles(prev => prev.filter((_, idx) => idx !== i))}
-                            className="p-1 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-colors"
-                            title="Remove file"
-                          >
-                            <X size={16} />
-                          </button>
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">High Qty</p>
+                          <p className="text-xl font-bold">{completedStats.higherQtyTotal}</p>
+                        </div>
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Dupes</p>
+                          <p className="text-xl font-bold">{completedStats.duplicateCount}</p>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+
+                      <div className="flex flex-col items-center justify-center gap-3">
+                        <button
+                          onClick={handleDownload}
+                          className="w-full px-6 py-3 bg-white text-blue-600 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2"
+                        >
+                          <Download size={20} />
+                          Download Files
+                        </button>
+                        <button
+                          onClick={resetToIdle}
+                          className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-400 rounded-xl font-bold transition-all"
+                        >
+                          Process Another
+                        </button>
+                      </div>
+                    </div>
+                  </m.div>
+                )}
+
+
+
+              </div>
+
             </div>
 
-            {/* Processing and Actions */}
-            {!completedStats && (
-              <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
-                <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100'}`}>
-                  <input
-                    type="checkbox"
-                    className="hidden"
-                    checked={crop4x4}
-                    onChange={() => setCrop4x4(prev => !prev)}
-                  />
-                  <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${crop4x4 ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
-                    {crop4x4 && <Check size={14} className="text-white" />}
-                  </div>
-                  <span className={`text-sm font-medium ${crop4x4 ? 'text-slate-800' : 'text-slate-600'}`}>
-                    Crop 4x4 (default)
-                  </span>
-                </label>
-                <button
-                  onClick={handleProcess}
-                  disabled={isProcessing}
-                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl text-lg font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
-                  style={{ 
-                    background: 'linear-gradient(to right, #2563eb, #4f46e5)', 
-                    color: '#ffffff',
-                    boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.25), 0 4px 6px -4px rgba(59, 130, 246, 0.1)' 
-                  }}
-                >
-                  {isProcessing ? (
-                    <>
-                      <RefreshCw className="animate-spin" size={24} />
-                      {progressMessage} ({progress}%)
-                    </>
-                  ) : (
-                    <>
-                      <Crop size={24} />
-                      Process & Crop Labels
-                    </>
-                  )}
-                </button>
-                {isProcessing && (
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}></div>
-                  </div>
-                )}
-              </div>
-            )}
+            <AdResponsive adSlot="ad-in-content-meesho-process" />
 
-            {/* Success Area */}
-            {completedStats && (
-              <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-6 rounded-3xl text-white shadow-xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #1e293b, #0f172a)' }}>
-                <div className="absolute -top-12 -right-12 text-white opacity-10">
-                  <CheckCircle2 size={140} />
-                </div>
-                <div className="relative z-10">
-                  <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <CheckCircle2 size={32} className="text-blue-600" />
-                  </div>
-                  <h2 className="text-xl font-bold mb-2">Processing Complete!</h2>
-                  <p className="text-slate-300 text-sm mb-6">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
-
-                  <div className="grid grid-cols-3 gap-2 mb-6">
-                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
-                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Labels</p>
-                      <p className="text-xl font-bold">{completedStats.totalLabels}</p>
-                    </div>
-                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
-                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">High Qty</p>
-                      <p className="text-xl font-bold">{completedStats.higherQtyTotal}</p>
-                    </div>
-                    <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
-                      <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Dupes</p>
-                      <p className="text-xl font-bold">{completedStats.duplicateCount}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-center justify-center gap-3">
-                    <button
-                      onClick={handleDownload}
-                      className="w-full px-6 py-3 bg-white text-blue-600 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2"
-                    >
-                      <Download size={20} />
-                      Download Files
-                    </button>
-                    <button
-                      onClick={resetToIdle}
-                      className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-400 rounded-xl font-bold transition-all"
-                    >
-                      Process Another
-                    </button>
-                  </div>
-                </div>
-              </m.div>
-            )}
-
-
+            {/* Info Section (moved to bottom) */}
+            <MeeshoBelowTheFold />
 
           </div>
-
-        </div>
-
-        <AdResponsive adSlot="ad-in-content-meesho-process" />
-
-        {/* Info Section (moved to bottom) */}
-        <MeeshoBelowTheFold />
-
-        </div>
         </div>
       </LazyMotion>
     </PageWithAdsLayout>
