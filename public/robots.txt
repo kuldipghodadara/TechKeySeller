@@ -9,7 +9,6 @@ Disallow: /login
 Disallow: /register
 Disallow: /profile
 Disallow: /api/
-Disallow: /_next/
 
 # Block search result pages
 Disallow: /search?
@@ -24,3 +23,7 @@ Disallow: /login
 Disallow: /register
 Disallow: /profile
 Disallow: /api/
+
+# AdSense specific directives
+User-agent: Mediapartners-Google
+Allow: /

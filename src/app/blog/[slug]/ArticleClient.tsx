@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { BlogPost } from "@/lib/blogData";
 import { Clock, Calendar, ArrowLeft, User } from "lucide-react";
 import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
+import AdInContent from "@/components/ads/AdInContent";
 import { articleSchema } from "@/lib/schema";
 import Script from "next/script";
 
@@ -83,7 +84,7 @@ export default function ArticleClient({ post }: { post: BlogPost }) {
         {/* AdSense In-Content Slot 2 */}
         <div className="w-full flex justify-center mt-16 pt-16 border-t border-slate-200">
           <div id="ad-in-content-article-2" className="w-full">
-
+            <AdInContent adSlot="5374198873" />
           </div>
         </div>
 

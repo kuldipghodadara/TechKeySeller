@@ -8,10 +8,10 @@ export function useAds() {
   const pathname = usePathname();
 
   // Define allowed paths for ads
-  const allowedPaths = ["/", "/meesho", "/flipkart", "/amazon"];
+  const allowedPaths = ["/", "/meesho", "/flipkart", "/amazon", "/blog"];
   
-  // Show ads only on allowed paths
-  const shouldShowAds = pathname ? allowedPaths.includes(pathname) : false;
+  // Show ads only on allowed paths or any blog post
+  const shouldShowAds = pathname ? (allowedPaths.includes(pathname) || pathname.startsWith("/blog/")) : false;
 
   return { shouldShowAds };
 }

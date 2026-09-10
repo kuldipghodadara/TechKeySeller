@@ -162,5 +162,44 @@ export const platforms = [
 
     downloadDescription: "Automate your order handling with our desktop client designed for high-volume.",
     downloadButtonText: "Download Client",
+  },
+  {
+    id: "dropxcel",
+    name: "Dropxcel",
+    desktopName: "Dropxcel Desktop",
+    logoSrc: "/dropxcel.png",
+    downloadUrl: "https://drive.usercontent.google.com/download?id=1PSolY2YQ1EzbvpE60B-9FLe9Yt_sGi03&export=download",
+    isDownloadActive: true,
+    isReadMoreActive: true,
+    route: "/dropxcel/read-more",
+
+    colors: {
+      border: "border-t-4 border-t-indigo-600",
+      gradient: "from-blue-600 to-indigo-600",
+      shadow: "shadow-indigo-500/20",
+      text: "text-indigo-600",
+      bgLight: "bg-indigo-50"
+    },
+
+    homeBullets: [
+      { text: "Free start.", type: "trial" },
+      { text: "Generate Folder SKU.", type: "sku" },
+      { text: "Image Link Excel.", type: "excel" },
+      { text: "Simple Process.", type: "process" },
+      { text: "Select Folder to Download.", type: "folder" },
+      { text: "Add Logo Image.", type: "logo" },
+      { text: "100% data privacy.", type: "privacy" },
+      { text: "Single PC Support.", type: "support" }
+    ],
+
+    pricingTiers: [
+      "500 Rs - Unlimited (1 Month)",
+      "1450 Rs - Unlimited (3 Month)",
+      "2800 Rs - Unlimited (6 Month)",
+      "5500 Rs - Unlimited (12 Month)"
+    ],
+
+    downloadDescription: "Desktop app to seamlessly generate folder SKUs and image link Excel files.",
+    downloadButtonText: "Download Client",
   }
 ];
