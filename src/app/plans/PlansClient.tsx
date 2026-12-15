@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Check, Download, Sparkles } from "lucide-react";
 
 import { platforms } from "@/config/platforms";
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
 export default function PlansPage() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -16,11 +17,11 @@ export default function PlansPage() {
     const url = card?.downloadUrl || "YOUR_SERVER_URL_HERE";
 
     setDownloadingId(cardName);
-    toast.info(`ℹ Initializing free trial setup for ${cardName}...`);
+    toast.info(`ℹ Initializing free start setup for ${cardName}...`);
 
     setTimeout(() => {
       setDownloadingId(null);
-      toast.success(`✅ Free trial package download started for ${cardName}!`);
+      toast.success(`✅ Free start package download started for ${cardName}!`);
 
       // Trigger file download using server URL
       const el = document.createElement("a");
@@ -33,7 +34,8 @@ export default function PlansPage() {
   };
 
   return (
-    <div className="space-y-16 max-w-6xl mx-auto">
+    <PageWithAdsLayout>
+      <div className="space-y-16 max-w-6xl mx-auto">
 
       {/* HEADER SECTION */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
@@ -95,7 +97,7 @@ export default function PlansPage() {
 
             </div>
 
-            {/* Trial Button */}
+            {/* Free Start Button */}
             <div className="mt-8 pt-4">
               <button
                 onClick={() => handleTryForFree(card.name)}
@@ -121,6 +123,7 @@ export default function PlansPage() {
         ))}
       </section>
 
-    </div>
+      </div>
+    </PageWithAdsLayout>
   );
 }

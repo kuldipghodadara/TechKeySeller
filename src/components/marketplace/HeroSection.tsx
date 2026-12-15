@@ -1,0 +1,36 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+interface HeroSectionProps {
+  kicker: string;
+  title: string;
+  description: string;
+  /** Full Tailwind classes for the kicker pill's background/border/text color. */
+  kickerClassName?: string;
+}
+
+export default function HeroSection({
+  kicker,
+  title,
+  description,
+  kickerClassName = "bg-blue-100 border border-blue-200 text-blue-600",
+}: HeroSectionProps) {
+  return (
+    <section className="text-center space-y-2">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${kickerClassName}`}
+      >
+        {kicker}
+      </motion.div>
+      <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        {title}
+      </h1>
+      <p className="text-sm sm:text-base text-slate-600 font-medium max-w-2xl mx-auto">
+        {description}
+      </p>
+    </section>
+  );
+}

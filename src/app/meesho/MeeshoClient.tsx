@@ -1,50 +1,118 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
-import { PDFDocument } from "pdf-lib";
-import { useQuery } from "@tanstack/react-query";
+import AdResponsive from '@/components/ads/AdResponsive';
+import React, { useState, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import {
   Upload, FileText, Trash2, CheckCircle2,
-  ArrowRight, RefreshCw, AlertCircle, FileDown,
-  Crop, Download, Settings, Layers, HelpCircle,
-  ChevronDown, ChevronUp, Sparkles, Check
-} from "lucide-react";
+  RefreshCw, Crop, Download, Settings,
+  Check, Unlock, ChevronDown, ChevronUp, X
+} from 'lucide-react';
+import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion';
+import type { ExtractedPageData } from '@/utils/pdfParser';
+import type { GeneratedFile, AdvancedSortSelection } from '@/utils/meeshoEngine';
+import { CropSettings } from '@/constants/cropConfig';
+import { SORT_FACTORS, SortFactor, permutationsForPrimary } from '@/constants/sortPermutations';
+import { useFeatureAccess } from '@/hooks/useFeatureAccess';
+import { useAuth } from '@/contexts/AuthContext';
+import { useRouter } from 'next/navigation';
+import { FEATURES } from '@/constants/features';
+import { UpgradeModal } from '@/components/UpgradeModal';
 
-interface Plan {
-  id: string;
-  name: string;
-  duration: number;
-  price: number; // in paise
-  features: string[];
-  is_active: boolean;
-}
+const MeeshoBelowTheFold = dynamic(() => import('@/components/meesho/MeeshoBelowTheFold'), { ssr: true });
+import { toast } from 'sonner';
+import { triggerStaggeredDownloads } from '@/utils/downloadFile';
+import HeroSection from '@/components/marketplace/HeroSection';
+import OptionCheckbox from '@/components/meesho/OptionCheckbox';
+import PageWithAdsLayout from "@/components/layout/PageWithAdsLayout";
 
-const fetchPlans = async (): Promise<Plan[]> => {
-  const res = await fetch("https://techkeysellermeesho.vercel.app/api/plans");
-  if (!res.ok) throw new Error("Failed to fetch plans");
-  return res.json();
+const DEFAULT_SORT_OPTIONS: Record<string, boolean> = {
+  [FEATURES.CROP]: false,
+  [FEATURES.CROP_WITHOUT_LOGIN]: false,
+  [FEATURES.AUTO_CROP]: false,
+  [FEATURES.SORT_COURIER]: false,
+  [FEATURES.SORT_SKU]: false,
+  [FEATURES.PRIORITY_SKU_EXCEL]: false,
+  [FEATURES.SORT_ADVANCED]: false,
+  [FEATURES.INVOICE_LABEL_ONLY]: false,
+  [FEATURES.INVOICE_TEXT_ONLY]: false,
+  [FEATURES.EXCEL]: false,
+  [FEATURES.SELLER_EXCEL]: false,
+  [FEATURES.ORDER_SUMMARY]: false,
+  [FEATURES.PDF]: false,
+  [FEATURES.HIGH_QTY]: false,
+  [FEATURES.BARCODE]: false,
+  [FEATURES.DUPLICATE_CHECK]: false,
+  [FEATURES.REMOVE_DUPLICATE]: false,
+  [FEATURES.MERGE]: false,
+  [FEATURES.IMAGE_RENAME]: false,
 };
 
-export default function MeeshoPage() {
-  const { data: plans } = useQuery<Plan[]>({
-    queryKey: ["plans"],
-    queryFn: fetchPlans,
-  });
+export default function MeeshoClient() {
+  const router = useRouter();
+  const { checkAccess, hasAccess, showUpgradeModal, setShowUpgradeModal } = useFeatureAccess();
+  const { user, isLoading } = useAuth();
 
   const [files, setFiles] = useState<File[]>([]);
   const [isDragActive, setIsDragActive] = useState(false);
-  const [processState, setProcessState] = useState<"idle" | "processing" | "completed">("idle");
-  const [loaderMessage, setLoaderMessage] = useState("");
-  const [loaderProgress, setLoaderProgress] = useState(0);
-  const [croppedPdfBlob, setCroppedPdfBlob] = useState<Blob | null>(null);
-  const [totalLabels, setTotalLabels] = useState(0);
-  const [expandedPlanId, setExpandedPlanId] = useState<string | null>(null);
-  const [downloadingPlanId, setDownloadingPlanId] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressMessage, setProgressMessage] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Drag-and-drop handlers
+  const [completedStats, setCompletedStats] = useState<{
+    higherQtyTotal: number;
+    totalLabels: number;
+    duplicateCount: number;
+    generatedFiles: GeneratedFile[];
+  } | null>(null);
+
+  const [crop4x4, setCrop4x4] = useState(true);
+
+  const [sortPrimaryFactor, setSortPrimaryFactor] = useState<SortFactor | "">("");
+  const [sortFullOrder, setSortFullOrder] = useState("");
+
+  const [activeSortMatrixGroups, setActiveSortMatrixGroups] = useState<Record<string, boolean>>({
+    Courier: false,
+    SKU: false,
+    Size: false,
+    Color: false,
+  });
+
+  const [isInvoiceChecked, setIsInvoiceChecked] = useState(false);
+  const [withoutTextInvoice, setWithoutTextInvoice] = useState(false);
+  const [onlyTextInvoice, setOnlyTextInvoice] = useState(false);
+
+  const [priorityExcelFile, setPriorityExcelFile] = useState<File | null>(null);
+  const priorityExcelInputRef = useRef<HTMLInputElement>(null);
+
+  const [sortOptions, setSortOptions] = useState<Record<string, boolean>>(DEFAULT_SORT_OPTIONS);
+
+  const [highQtyDefaultApplied, setHighQtyDefaultApplied] = useState(false);
+
+  // Adjust state during render (per React's recommended pattern) once auth
+  // finishes loading, instead of syncing it via an Effect.
+  if (!isLoading && !highQtyDefaultApplied) {
+    setHighQtyDefaultApplied(true);
+    if (user && hasAccess(FEATURES.HIGH_QTY)) {
+      setSortOptions(prev => ({ ...prev, [FEATURES.HIGH_QTY]: true }));
+    }
+  }
+
+  const addFiles = (newFiles: File[]) => {
+    const validFiles = newFiles.filter(f => {
+      const isPdf = f.type === 'application/pdf';
+      if (!isPdf) toast.warning(`⚠ Invalid PDF: "${f.name}" is not a valid PDF document.`);
+      return isPdf;
+    });
+    if (validFiles.length === 0) return;
+    setFiles(prev => {
+      const existingNames = new Set(prev.map(f => f.name));
+      const uniqueNew = validFiles.filter(f => !existingNames.has(f.name));
+      return [...prev, ...uniqueNew];
+    });
+  };
+
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -59,581 +127,602 @@ export default function MeeshoPage() {
     e.preventDefault();
     e.stopPropagation();
     setIsDragActive(false);
-
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       addFiles(Array.from(e.dataTransfer.files));
     }
   };
 
-  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      addFiles(Array.from(e.target.files));
+  const handleOptionToggle = (key: string) => {
+    // If turning ON, check access
+    if (!sortOptions[key]) {
+      const accessKey = key === FEATURES.SORT_ADVANCED ? FEATURES.SORT_COURIER : key;
+      if (!checkAccess(accessKey)) return;
     }
+    setSortOptions(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const addFiles = (newFiles: File[]) => {
-    const validFiles = newFiles.filter(file => {
-      const isPdf = file.type === "application/pdf";
-      if (!isPdf) {
-        toast.warning(`⚠ Invalid PDF: "${file.name}" is not a valid PDF document.`);
-      }
-      return isPdf;
-    });
-
-    if (validFiles.length === 0) return;
-
-    setFiles(prev => {
-      // Prevent duplicates
-      const uniqueFiles = [...prev];
-      validFiles.forEach(vf => {
-        if (!uniqueFiles.some(uf => uf.name === vf.name)) {
-          uniqueFiles.push(vf);
-        }
-      });
-      return uniqueFiles;
-    });
+  const triggerDownload = (generatedFiles: GeneratedFile[]) => {
+    if (generatedFiles.length === 0) return;
+    triggerStaggeredDownloads(generatedFiles);
+    toast.success(`Started downloading ${generatedFiles.length} file(s)!`);
   };
 
-  const removeFile = (index: number) => {
-    setFiles(prev => prev.filter((_, i) => i !== index));
-  };
-
-  // Perform PDF Crop
-  const handleCrop = async () => {
+  const handleProcess = async () => {
     if (files.length === 0) {
-      toast.warning("⚠ Invalid PDF: Please upload at least one PDF file.");
+      toast.error("Please upload a PDF first.");
       return;
     }
 
-    setProcessState("processing");
-    toast.info("ℹ Processing Started");
+    const autoCropOn = sortOptions[FEATURES.AUTO_CROP] && hasAccess(FEATURES.AUTO_CROP);
+
+    setIsProcessing(true);
+    setProgress(10);
+    setProgressMessage("Initializing PDF parsers...");
 
     try {
-      const messages = [
-        { msg: "Uploading PDF...", progress: 20 },
-        { msg: "Processing PDF...", progress: 40 },
-        { msg: "Cropping Pages...", progress: 70 },
-        { msg: "Preparing Download...", progress: 90 },
-      ];
+      setProgress(20);
+      setProgressMessage("Extracting text coordinates...");
 
-      // Step-by-step progress UI simulation
-      for (const item of messages) {
-        setLoaderMessage(item.msg);
-        setLoaderProgress(item.progress);
-        await new Promise(r => setTimeout(r, 600));
+      const { parsePdfFile } = await import('@/utils/pdfParser');
+      const { processMeeshoPDFs } = await import('@/utils/meeshoEngine');
+      const { parsePriorityExcelFile } = await import('@/utils/priorityExcel');
+
+      let extractedDataArray: { data: ExtractedPageData[], srcBlob: ArrayBuffer, fileName: string }[] = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const { data, srcBlob } = await parsePdfFile(files[i]);
+        extractedDataArray.push({ data, srcBlob, fileName: files[i].name });
+        setProgress(20 + Math.floor((i / files.length) * 30));
       }
 
-      // PDF crop logic
-      const finalDoc = await PDFDocument.create();
-      let labelCount = 0;
+      setProgress(55);
+      setProgressMessage("Generating custom reports...");
 
-      for (const file of files) {
-        const arrayBuffer = await file.arrayBuffer();
-        const srcDoc = await PDFDocument.load(arrayBuffer);
-        const pageIndices = srcDoc.getPageIndices();
-
-        for (const pageIdx of pageIndices) {
-          const [copiedPage] = await finalDoc.copyPages(srcDoc, [pageIdx]);
-          const { height } = copiedPage.getSize();
-
-          // Crop configuration
-          const DIM = 600.36;
-          copiedPage.setCropBox(0, height - DIM, DIM, DIM);
-
-          finalDoc.addPage(copiedPage);
-          labelCount++;
+      const validSortOptions: Record<string, boolean> = {};
+      for (const [k, v] of Object.entries(sortOptions)) {
+        if (v) {
+          if (k === FEATURES.SORT_ADVANCED) {
+            if (hasAccess(FEATURES.SORT_COURIER)) validSortOptions[k] = true;
+          } else if (hasAccess(k)) {
+            validSortOptions[k] = true;
+          }
         }
       }
 
-      if (labelCount === 0) {
-        throw new Error("No pages found to crop.");
+      // Free features
+      validSortOptions[FEATURES.CROP] = true;
+      validSortOptions[FEATURES.CROP_WITHOUT_LOGIN] = true;
+
+      if (isInvoiceChecked) {
+        if (withoutTextInvoice) validSortOptions[FEATURES.INVOICE_LABEL_ONLY] = true;
+        if (onlyTextInvoice) validSortOptions[FEATURES.INVOICE_TEXT_ONLY] = true;
       }
 
-      const pdfBytes = await finalDoc.save();
-      const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
+      let priorityExcelSkus: string[] | undefined;
+      if (validSortOptions[FEATURES.SORT_SKU] && validSortOptions[FEATURES.PRIORITY_SKU_EXCEL] && priorityExcelFile) {
+        priorityExcelSkus = await parsePriorityExcelFile(priorityExcelFile);
+      }
 
-      setCroppedPdfBlob(blob);
-      setTotalLabels(labelCount);
-      setLoaderMessage("Download Ready");
-      setLoaderProgress(100);
+      const crop: CropSettings = autoCropOn
+        ? { mode: 'auto' }
+        : crop4x4
+          ? { mode: 'manual', manualSize: '4x4' }
+          : { mode: 'none' };
 
-      await new Promise(r => setTimeout(r, 400));
-      setProcessState("completed");
-      toast.success("✅ PDF Cropped Successfully");
+      const advancedSort: AdvancedSortSelection = {
+        enabled: !!validSortOptions[FEATURES.SORT_ADVANCED] && !!sortFullOrder,
+        fullOrder: sortFullOrder,
+      };
 
+      const stats = await processMeeshoPDFs(
+        extractedDataArray,
+        { sortOptions: validSortOptions, crop, advancedSort, priorityExcelSkus },
+        (msg, pct) => {
+          setProgressMessage(msg);
+          setProgress(55 + Math.floor((pct / 100) * 45));
+        }
+      );
+
+      setFiles([]);
+      setCompletedStats(stats);
+      triggerDownload(stats.generatedFiles);
+      setTimeout(() => resetToIdle(), 3000);
     } catch (err: any) {
-      console.error("Meesho processing failed:", err);
-      setProcessState("idle");
-      toast.error(`❌ Processing Failed: ${err.message || "An unexpected error occurred."}`);
+      console.error(err);
+      toast.error("Processing failed: " + err.message);
+    } finally {
+      setIsProcessing(false);
+      setProgress(100);
     }
   };
 
-  // Download Cropped PDF
   const handleDownload = () => {
-    if (!croppedPdfBlob) return;
-    const url = URL.createObjectURL(croppedPdfBlob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `TechKeySeller_Meesho_Cropped_${Date.now()}.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    if (completedStats?.generatedFiles) {
+      triggerDownload(completedStats.generatedFiles);
+    }
   };
 
-  // Reset Cropper
-  const handleReset = () => {
+  const resetToIdle = () => {
     setFiles([]);
-    setProcessState("idle");
-    setCroppedPdfBlob(null);
-    setTotalLabels(0);
-    setLoaderProgress(0);
-    setLoaderMessage("");
+    setCompletedStats(null);
+    setProgress(0);
+    setProgressMessage("");
+    setCrop4x4(true);
+    setSortOptions({
+      ...DEFAULT_SORT_OPTIONS,
+      [FEATURES.HIGH_QTY]: !!(user && hasAccess(FEATURES.HIGH_QTY)),
+    });
+    setSortPrimaryFactor("");
+    setSortFullOrder("");
+    setActiveSortMatrixGroups({ Courier: false, SKU: false, Size: false, Color: false });
+    setIsInvoiceChecked(false);
+    setWithoutTextInvoice(false);
+    setOnlyTextInvoice(false);
+    setPriorityExcelFile(null);
+  };
+
+  const toggleMatrixGroup = (group: string) => {
+    setActiveSortMatrixGroups(prev => ({ ...prev, [group]: !prev[group] }));
+  };
+
+  const handleMatrixSortSelect = (factor: SortFactor, fullOrder: string) => {
+    if (!checkAccess(FEATURES.SORT_COURIER)) return;
+    if (sortOptions[FEATURES.SORT_ADVANCED] && sortFullOrder === fullOrder) {
+      setSortOptions(prev => ({ ...prev, [FEATURES.SORT_ADVANCED]: false }));
+      setSortFullOrder("");
+      setSortPrimaryFactor("");
+    } else {
+      setSortOptions(prev => ({ ...prev, [FEATURES.SORT_ADVANCED]: true }));
+      setSortPrimaryFactor(factor);
+      setSortFullOrder(fullOrder);
+    }
   };
 
   return (
-    <div className="space-y-12 max-w-4xl mx-auto">
+    <PageWithAdsLayout>
+      <LazyMotion features={domAnimation}>
+        <div className="min-h-screen bg-slate-50 pb-20 rounded-[2rem] overflow-hidden shadow-sm">
+          <UpgradeModal isOpen={showUpgradeModal} onClose={() => setShowUpgradeModal(false)} />
+          <div className="max-w-6xl mx-auto px-4 md:px-6 pt-10">
+            <div className="mb-10">
+              <HeroSection
+                kicker="Meesho Label Tool"
+                title="Meesho Label Processing"
+                description="Upload your Meesho shipping labels for instant sorting and customized reports."
+                kickerClassName="bg-pink-100 border border-pink-200 text-pink-700"
+              />
+            </div>
 
-      {/* 1. HERO SECTION */}
-      <section className="text-center space-y-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-xs font-bold text-pink-600 uppercase tracking-wider"
-        >
-          Meesho Label Tool
-        </motion.div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Meesho PDF Crop & Download Tool
-        </h1>
-        <p className="text-base sm:text-lg text-slate-600 font-medium max-w-2xl mx-auto">
-          Crop, Process and Download Meesho shipping labels instantly. Our tool automatically converts labels to 4x4 thermal format.
-        </p>
-      </section>
-
-      {/* 2. PROCESS FLOW */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start">
-          <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center font-bold text-lg shrink-0">
-            1
-          </div>
-          <div>
-            <h3 className="font-bold text-slate-900 mb-1">Crop PDF</h3>
-            <p className="text-sm text-slate-500 font-medium">
-              Upload your shipping label files. We crop them dynamically to standard 600.36 x 600.36 crop dimensions.
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex gap-4 items-start">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold text-lg shrink-0">
-            2
-          </div>
-          <div>
-            <h3 className="font-bold text-slate-900 mb-1">Download PDF</h3>
-            <p className="text-sm text-slate-500 font-medium">
-              Get clean, print-ready cropped labels in one merged file. Instantly ready for shipping tags.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CORE TOOL CONTAINER */}
-      <section className="bg-white rounded-3xl border border-slate-200/70 shadow-sm p-6 sm:p-10 relative overflow-hidden">
-
-        <AnimatePresence mode="wait">
-
-          {/* STATE A: IDLE (Upload Form) */}
-          {processState === "idle" && (
-            <motion.div
-              key="idle"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              className="space-y-8"
-            >
-              {/* Drag and Drop Zone */}
-              <div
-                onDragEnter={handleDrag}
-                onDragOver={handleDrag}
-                onDragLeave={handleDrag}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center gap-4 ${isDragActive
-                    ? "border-pink-500 bg-pink-500/5 scale-[0.99]"
-                    : "border-slate-300 hover:border-pink-500 hover:bg-slate-50"
-                  }`}
-              >
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleFileInput}
-                  accept="application/pdf"
-                  multiple
-                  className="hidden"
-                />
-
-                <div className="w-16 h-16 rounded-2xl bg-pink-500/10 text-pink-500 flex items-center justify-center shadow-inner">
-                  <Upload size={28} />
-                </div>
-
-                <div className="space-y-1">
-                  <p className="text-base font-bold text-slate-800">
-                    Drag & drop your PDF label files here
-                  </p>
-                  <p className="text-sm text-slate-400 font-medium">
-                    or click to browse your local device
-                  </p>
-                </div>
-
-                <span className="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
-                  Supports multiple PDF documents
-                </span>
+            {!user && (
+              <div className="mb-6 flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-5 py-4">
+                <Unlock size={20} className="shrink-0" />
+                <p className="text-sm font-medium">
+                  You&apos;re not logged in. Only <b>Crop Without Login</b> is available &mdash; every other feature requires an account.
+                </p>
               </div>
+            )}
 
-              {/* Uploaded Files List */}
-              {files.length > 0 && (
-                <div className="space-y-3">
-                  <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
-                    <FileText size={16} className="text-pink-500" />
-                    Selected Documents ({files.length})
-                  </h4>
-                  <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl">
-                    {files.map((file, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-3.5 bg-slate-50/50">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <FileText size={18} className="text-slate-400 shrink-0" />
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold text-slate-700 truncate">{file.name}</p>
-                            <p className="text-xs text-slate-400 font-medium">
-                              {(file.size / 1024).toFixed(1)} KB
+            {user && user.expiry_date && new Date(user.expiry_date).getTime() < Date.now() && (
+              <div className="mb-6 flex items-center gap-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl px-5 py-4 shadow-sm">
+                <Unlock size={20} className="shrink-0" />
+                <p className="text-sm font-medium">
+                  <b>Your plan has expired!</b> Premium features are disabled. Please renew your subscription to unlock them.
+                </p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+              {/* Main Processing Area */}
+              <div className="lg:col-span-8">
+
+                {/* Checkboxes UI Section */}
+                <m.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}
+                >
+                  <div className="flex items-center gap-2 mb-6">
+                    <Settings size={20} className="text-slate-500" />
+                    <h2 className="text-lg font-bold text-slate-800">Label Processing Options</h2>
+                  </div>
+
+                  <div className="space-y-6">
+
+                    {/* PRIMARY SORTING */}
+                    <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
+                      <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Primary Sorting</span>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                        {[
+                          { id: FEATURES.SORT_COURIER, label: "Pickup Sorting (Courier Sort)" },
+                          { id: FEATURES.SORT_SKU, label: "SKU Sorting" }
+                        ].map(opt => (
+                          <OptionCheckbox
+                            key={opt.id}
+                            label={opt.label}
+                            checked={sortOptions[opt.id]}
+                            allowed={hasAccess(opt.id)}
+                            showLockedBadge
+                            onToggle={() => handleOptionToggle(opt.id)}
+                            onLockedClick={() => {
+                              toast.error("Premium Feature Locked! Login required.");
+                              // setShowUpgradeModal(true);
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Priority SKU Excel Upload */}
+                      {/*  {sortOptions[FEATURES.SORT_SKU] && hasAccess(FEATURES.SORT_SKU) && (
+                    <div className="mt-4 pt-4 border-t border-slate-200">
+                      <OptionCheckbox
+                        label="Priority SKU Excel"
+                        checked={sortOptions[FEATURES.PRIORITY_SKU_EXCEL]}
+                        allowed={hasAccess(FEATURES.PRIORITY_SKU_EXCEL)}
+                        onToggle={() => handleOptionToggle(FEATURES.PRIORITY_SKU_EXCEL)}
+                        onLockedClick={() => {
+                          toast.error("Premium Feature Locked!");
+                          setShowUpgradeModal(true);
+                        }}
+                      />
+
+                      {sortOptions[FEATURES.PRIORITY_SKU_EXCEL] && hasAccess(FEATURES.PRIORITY_SKU_EXCEL) && (
+                        <div className="mt-3 flex items-center gap-3">
+                          <input
+                            type="file"
+                            ref={priorityExcelInputRef}
+                            accept=".xlsx,.xls"
+                            className="hidden"
+                            onChange={(e) => setPriorityExcelFile(e.target.files?.[0] || null)}
+                          />
+                          <button
+                            onClick={() => priorityExcelInputRef.current?.click()}
+                            className="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                          >
+                            {priorityExcelFile ? "Change File" : "Upload Priority Excel"}
+                          </button>
+                          {priorityExcelFile && (
+                            <span className="text-xs text-slate-500 truncate">{priorityExcelFile.name}</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )} */}
+                    </div>
+
+                    {/* ADVANCED SORTING MATRIX */}
+                    <div className={`border rounded-2xl p-5 relative mt-4 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'border-slate-300 bg-slate-50' : 'border-slate-200 bg-white'}`}>
+                      <label className={`absolute -top-3 left-4 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider cursor-pointer flex items-center gap-2 transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
+                        <input
+                          type="checkbox"
+                          className="hidden"
+                          checked={!!sortOptions[FEATURES.SORT_ADVANCED]}
+                          onChange={() => {
+                            if (!hasAccess(FEATURES.SORT_COURIER)) {
+                              toast.error("Premium Feature Locked!");
+                              // setShowUpgradeModal(true);
+                              return;
+                            }
+                            handleOptionToggle(FEATURES.SORT_ADVANCED);
+                            if (sortOptions[FEATURES.SORT_ADVANCED]) {
+                              // Turning off
+                              setSortFullOrder("");
+                              setSortPrimaryFactor("");
+                            }
+                          }}
+                        />
+                        <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center transition-colors ${sortOptions[FEATURES.SORT_ADVANCED] ? 'bg-slate-800 text-white' : 'bg-white border border-slate-300'}`}>
+                          {sortOptions[FEATURES.SORT_ADVANCED] && <Check size={10} />}
+                        </div>
+                        Advanced Sort Matrix
+                      </label>
+
+                      {sortOptions[FEATURES.SORT_ADVANCED] && (
+                        <div className="space-y-3 mt-3">
+                          {SORT_FACTORS.map((factor) => {
+                            const isOpen = activeSortMatrixGroups[factor];
+                            return (
+                              <div key={factor} className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+                                <button
+                                  onClick={() => toggleMatrixGroup(factor)}
+                                  className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 transition-colors"
+                                >
+                                  <span className="font-bold text-slate-800 text-sm">{factor} Primary Factors</span>
+                                  {isOpen ? <ChevronUp size={18} className="text-slate-500" /> : <ChevronDown size={18} className="text-slate-500" />}
+                                </button>
+
+                                {isOpen && (
+                                  <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white border-t border-slate-100">
+                                    {permutationsForPrimary(factor).map((order) => {
+                                      const isChecked = sortOptions[FEATURES.SORT_ADVANCED] && sortFullOrder === order && hasAccess(FEATURES.SORT_COURIER);
+                                      const allowed = hasAccess(FEATURES.SORT_COURIER);
+                                      return (
+                                        <label
+                                          key={order}
+                                          className={`flex items-center gap-2 p-2 rounded-lg border transition-all ${!allowed ? 'bg-slate-50 border-slate-100 opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-slate-300 hover:bg-slate-50 ' + (isChecked ? 'border-slate-300 bg-slate-100/60' : 'border-slate-100')}`}
+                                          onClick={(e) => {
+                                            if (!allowed) {
+                                              e.preventDefault();
+                                              toast.error("Premium Feature Locked!");
+                                              // setShowUpgradeModal(true);
+                                            }
+                                          }}
+                                        >
+                                          <input
+                                            type="checkbox"
+                                            className="hidden"
+                                            checked={isChecked}
+                                            disabled={!allowed}
+                                            onChange={() => { if (allowed) handleMatrixSortSelect(factor, order); }}
+                                          />
+                                          <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${isChecked ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
+                                            {isChecked && <Check size={12} className="text-white" />}
+                                          </div>
+                                          <span className="text-xs font-semibold text-slate-600 truncate">{order}</span>
+                                        </label>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* REPORTS & INVOICE SECTION */}
+                    <div className="border border-slate-200 bg-slate-50 rounded-2xl p-5 relative mt-4">
+                      <span className="absolute -top-3 left-4 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Reports & Extra Features</span>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2 mb-4">
+                        {[
+                          { id: FEATURES.EXCEL, label: "Excel Report (SKU & Order Summary)" },
+                          { id: FEATURES.HIGH_QTY, label: "High Qty Separate" },
+                        ].map(opt => (
+                          <OptionCheckbox
+                            key={opt.id}
+                            label={opt.label}
+                            checked={sortOptions[opt.id]}
+                            allowed={hasAccess(opt.id)}
+                            onToggle={() => handleOptionToggle(opt.id)}
+                            onLockedClick={() => {
+                              toast.error("Premium Feature Locked!");
+                              // setShowUpgradeModal(true);
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Invoice Checkbox */}
+                      <div className="pt-4 border-t border-slate-200">
+                        <OptionCheckbox
+                          label="Invoice"
+                          checked={isInvoiceChecked}
+                          onToggle={() => setIsInvoiceChecked(!isInvoiceChecked)}
+                          className="w-full sm:w-auto mb-2"
+                        />
+
+                        {/* Invoice Split Settings (Free Features as per user) */}
+                        {isInvoiceChecked && (
+                          <div className="bg-[#f8fafc] border border-[#e2e8f0] p-[15px] rounded-[14px] mt-2">
+                            <div className="text-[13px] font-bold mb-[12px] text-[#0f172a]">
+                              🧾 Invoice & Text Generation Options
+                            </div>
+                            <div className="flex flex-col gap-3">
+                              <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
+                                <input
+                                  type="checkbox"
+                                  checked={withoutTextInvoice}
+                                  onChange={() => setWithoutTextInvoice(!withoutTextInvoice)}
+                                  className="w-4 h-4 cursor-pointer accent-slate-700"
+                                />
+                                Without Text Invoice (Shipping Label Only)
+                              </label>
+                              <label className="flex items-center gap-3 text-[13px] font-semibold cursor-pointer text-[#334155]">
+                                <input
+                                  type="checkbox"
+                                  checked={onlyTextInvoice}
+                                  onChange={() => setOnlyTextInvoice(!onlyTextInvoice)}
+                                  className="w-4 h-4 cursor-pointer accent-slate-700"
+                                />
+                                Only Text Invoice (Tax Invoice Only)
+                              </label>
+                            </div>
+                            <p className="text-[11px] text-slate-500 mt-3 leading-relaxed p-2 bg-white rounded-lg border border-slate-200">
+                              💡 If checked, separate PDF files will be created in the final output folders. First option gives top half, second option gives bottom half.
                             </p>
                           </div>
-                        </div>
+                        )}
+                      </div>
+                    </div>
+
+                  </div>
+                </m.div>
+
+              </div>
+
+              {/* Upload & Process Area */}
+              <div className="lg:col-span-4 space-y-6">
+
+                {/* File Upload Zone */}
+                <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={(e) => {
+                      if (e.target.files) addFiles(Array.from(e.target.files));
+                      // Reset input value so the same file can be selected again if needed
+                      if (fileInputRef.current) fileInputRef.current.value = '';
+                    }}
+                    className="hidden"
+                    multiple
+                    accept=".pdf"
+                  />
+
+                  {!isProcessing && !completedStats && (
+                    <div
+                      onDragEnter={handleDrag}
+                      onDragOver={handleDrag}
+                      onDragLeave={handleDrag}
+                      onDrop={handleDrop}
+                      onClick={() => fileInputRef.current?.click()}
+                      className={`border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all flex flex-col items-center justify-center ${files.length > 0 ? 'p-6 min-h-[120px] mb-6' : 'p-10 min-h-[220px]'} ${isDragActive ? 'border-blue-500 bg-blue-500/5 scale-[0.99]' : 'border-slate-200 hover:border-slate-400 hover:bg-slate-100/60 bg-slate-50'}`}
+                    >
+                      <div className={`rounded-full shadow-sm flex items-center justify-center ${files.length > 0 ? 'w-12 h-12 mb-3' : 'w-16 h-16 mb-4'} ${isDragActive ? 'bg-blue-100 text-blue-600' : 'bg-white'}`}>
+                        <Upload size={files.length > 0 ? 24 : 28} className={isDragActive ? '' : 'text-slate-500'} />
+                      </div>
+                      <h3 className={`${files.length > 0 ? 'text-md' : 'text-lg'} font-bold text-slate-700 mb-1`}>
+                        {files.length > 0 ? 'Add More Labels' : 'Upload Meesho Labels'}
+                      </h3>
+                      {!files.length && <p className="text-slate-500 text-sm max-w-xs">Drag and drop your PDF shipping labels here or click to browse files from your device.</p>}
+                    </div>
+                  )}
+
+                  {files.length > 0 && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-lg font-bold text-slate-800">Selected Files ({files.length})</h3>
                         <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            removeFile(idx);
-                          }}
-                          className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          onClick={() => setFiles([])}
+                          className="text-rose-500 hover:bg-rose-50 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1"
                         >
-                          <Trash2 size={16} />
+                          <Trash2 size={16} /> Clear All
                         </button>
                       </div>
-                    ))}
-                  </div>
+                      <div className="max-h-48 overflow-y-auto space-y-2 pr-2">
+                        {files.map((f, i) => (
+                          <div key={i} className="flex items-center justify-between bg-slate-50 border border-slate-100 p-3 rounded-xl">
+                            <div className="flex items-center gap-3 overflow-hidden">
+                              <FileText size={20} className="text-slate-500 shrink-0" />
+                              <span className="text-sm font-medium text-slate-700 truncate">{f.name}</span>
+                            </div>
+                            <div className="flex items-center gap-3 shrink-0">
+                              <span className="text-xs text-slate-400">{(f.size / 1024 / 1024).toFixed(2)} MB</span>
+                              <button
+                                onClick={() => setFiles(prev => prev.filter((_, idx) => idx !== i))}
+                                className="p-1 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-md transition-colors"
+                                title="Remove file"
+                              >
+                                <X size={16} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
 
-              {/* Crop Trigger Button */}
-              <button
-                onClick={handleCrop}
-                disabled={files.length === 0}
-                className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:shadow-lg hover:shadow-pink-500/25 disabled:from-slate-200 disabled:to-slate-300 disabled:shadow-none text-white py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3 transition-all cursor-pointer"
-              >
-                <Crop size={22} />
-                Crop Meesho Labels
-              </button>
-
-            </motion.div>
-          )}
-
-          {/* STATE B: PROCESSING (Animated Loader & Console log) */}
-          {processState === "processing" && (
-            <motion.div
-              key="processing"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="py-12 flex flex-col items-center justify-center text-center space-y-8"
-            >
-              {/* Spinner */}
-              <div className="relative w-24 h-24">
-                <div className="absolute inset-0 rounded-full border-4 border-slate-100" />
-                <div className="absolute inset-0 rounded-full border-4 border-t-pink-500 border-r-pink-500 animate-spin" />
-                <div className="absolute inset-2 bg-white rounded-full flex items-center justify-center shadow-inner">
-                  <Crop size={28} className="text-pink-500 animate-pulse" />
-                </div>
-              </div>
-
-              {/* Progress Bar & Text */}
-              <div className="space-y-3 w-full max-w-md">
-                <h3 className="text-xl font-bold text-slate-800 tracking-tight">
-                  {loaderMessage}
-                </h3>
-                <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative border border-slate-200/50">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${loaderProgress}%` }}
-                    className="h-full bg-gradient-to-r from-pink-500 to-purple-600"
-                  />
-                </div>
-                <p className="text-xs text-slate-400 font-mono">
-                  Progress: {loaderProgress}% | Processing on sandbox engine
-                </p>
-              </div>
-
-              {/* Skeleton Loaders */}
-              <div className="w-full max-w-md border border-slate-100 rounded-2xl p-4 bg-slate-50/50 space-y-3">
-                <div className="h-4 bg-slate-200/80 rounded-lg w-1/3 animate-pulse" />
-                <div className="h-3 bg-slate-200/80 rounded-lg w-full animate-pulse" />
-                <div className="h-3 bg-slate-200/80 rounded-lg w-3/4 animate-pulse" />
-              </div>
-
-            </motion.div>
-          )}
-
-          {/* STATE C: COMPLETED */}
-          {processState === "completed" && (
-            <motion.div
-              key="completed"
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 15 }}
-              className="py-10 flex flex-col items-center justify-center text-center space-y-8"
-            >
-              <div className="w-20 h-20 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/10 border border-emerald-500/20">
-                <CheckCircle2 size={42} />
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-2xl font-extrabold text-slate-900">
-                  Crop Process Complete!
-                </h3>
-                <p className="text-slate-500 font-medium">
-                  We successfully compiled and formatted your Meesho labels.
-                </p>
-              </div>
-
-              {/* Success Stats Card */}
-              <div className="grid grid-cols-2 gap-4 w-full max-w-sm bg-slate-50 border border-slate-100 rounded-2xl p-4">
-                <div className="text-center p-2">
-                  <p className="text-xs text-slate-400 font-semibold uppercase">Total Pages</p>
-                  <p className="text-2xl font-extrabold text-slate-800">{totalLabels}</p>
-                </div>
-                <div className="text-center p-2 border-l border-slate-200">
-                  <p className="text-xs text-slate-400 font-semibold uppercase">File Size</p>
-                  <p className="text-2xl font-extrabold text-slate-800">
-                    {croppedPdfBlob ? `${(croppedPdfBlob.size / 1024).toFixed(1)} KB` : "N/A"}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md pt-2">
-                <button
-                  onClick={handleDownload}
-                  className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:shadow-lg hover:shadow-emerald-500/20 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-base"
-                >
-                  <FileDown size={20} />
-                  Download Crop PDF
-                </button>
-                <button
-                  onClick={handleReset}
-                  className="px-6 py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-colors text-sm"
-                >
-                  <RefreshCw size={16} />
-                  Crop More Files
-                </button>
-              </div>
-
-            </motion.div>
-          )}
-
-        </AnimatePresence>
-
-      </section>
-
-      {/* NEW SECTION: "our new features we build great." (From third image) */}
-      <section className="space-y-10 pt-8 border-t border-slate-100">
-        <div className="text-center space-y-3">
-          <span className="text-xs font-bold text-pink-600 bg-pink-50 px-3 py-1 rounded-full uppercase tracking-wider">
-            Features
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-            our new features we build great.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              title: "Remove Blank Page From PDF",
-              desc: "Automatically detects and deletes blank pages or extra billing invoices from your labels."
-            },
-            {
-              title: "SKU & Courier Company wise label",
-              desc: "Sort labels dynamically by SKU categories and Courier partner groups for quick sorting."
-            },
-            {
-              title: "Get Summary File",
-              desc: "Generate and download a summarized CSV report containing total quantities, SKU tallies, and labels count."
-            },
-            {
-              title: "Multi Account File Process",
-              desc: "Process files from multiple different seller accounts simultaneously without crossing data inputs."
-            }
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center font-bold mb-4">
-                  {idx + 1}
-                </div>
-                <h3 className="font-bold text-slate-900 mb-2 text-base leading-tight">{item.title}</h3>
-                <p className="text-xs text-slate-500 font-medium leading-relaxed">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* DESKTOP APPLICATION MOCKUP (From third image) */}
-      <section className="relative glass border border-slate-200/50 rounded-3xl p-6 sm:p-10 shadow-sm overflow-hidden flex flex-col lg:flex-row gap-8 items-center">
-        <div className="flex-1 space-y-4 text-left">
-          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">
-            Meesho Invoice Cropper Desktop
-          </h3>
-          <p className="text-sm text-slate-600 font-medium leading-relaxed">
-            Prefer an offline solution? Download our lightweight desktop utility client. Drag and drop PDF label sheets instantly right from your Windows desktop.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              onClick={() => {
-                toast.success("✅ Download Started: techkeyseller_meesho_cropper.exe");
-                toast.info("ℹ Starting client package installer download...");
-                window.open("YOUR_SERVER_URL_HERE", "_blank"); // PASTE YOUR ORIGINAL SERVER URL HERE
-              }}
-              className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
-            >
-              Download Desktop Client (Windows)
-            </button>
-          </div>
-        </div>
-
-        {/* Windows Mockup */}
-        <div className="flex-1 w-full max-w-md bg-slate-950 rounded-2xl border border-slate-800 p-2 shadow-2xl relative">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 border-b border-slate-900/60">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-            <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-            <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-            <span className="text-[10px] text-slate-600 font-mono ml-4 select-none">MeeshoInvoiceCropper v1.0.6</span>
-          </div>
-          <div className="p-6 text-center space-y-4">
-            <div className="border border-dashed border-slate-850 rounded-xl p-8 bg-slate-900/40 flex flex-col items-center justify-center gap-3">
-              <Upload className="text-pink-500 animate-bounce" size={24} />
-              <p className="text-xs text-slate-400 font-mono">Drag & Drop Files Here</p>
-            </div>
-            <div className="flex justify-between items-center text-[10px] text-slate-500 font-mono pt-2">
-              <span>Client ID: 156</span>
-              <span className="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">Update Plan</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PLANS & SUBSCRIPTION LIST (API Integration - from second image pricing page) */}
-      <section className="space-y-8 pt-8">
-        <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Meesho Subscription Pricing
-          </h2>
-          <p className="text-sm text-slate-500 font-medium">
-            Choose a plan that fits your packing frequency. Get instant cropping, sorting, and reporting tools.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {plans && plans.map((plan) => {
-            const isExpanded = expandedPlanId === plan.id;
-            const isDownloading = downloadingPlanId === plan.id;
-            const formattedPrice = (plan.price / 100).toLocaleString("en-IN", {
-              style: "currency",
-              currency: "INR",
-              maximumFractionDigits: 2
-            });
-
-            return (
-              <div
-                key={plan.id}
-                className={`bg-white rounded-[2rem] p-6 border transition-all duration-300 flex flex-col justify-between hover:shadow-xl ${plan.is_active ? "border-slate-200/80 shadow-sm" : "border-slate-200/40 opacity-70"
-                  }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-extrabold uppercase bg-pink-100 text-pink-700 px-2.5 py-1 rounded-full">
-                      {plan.is_active ? "Active Model" : "Inactive"}
-                    </span>
-                    {plan.is_active && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                {/* Processing and Actions */}
+                {!completedStats && (
+                  <div className={`bg-white rounded-3xl p-6 border border-slate-100 shadow-xl shadow-slate-200 flex flex-col gap-4 transition-all ${isProcessing ? 'opacity-60 pointer-events-none' : ''}`}>
+                    <label className={`flex items-center gap-3 p-3 rounded-xl border transition-all cursor-pointer w-full ${isProcessing ? 'opacity-60 border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100'}`}>
+                      <input
+                        type="checkbox"
+                        className="hidden"
+                        checked={crop4x4}
+                        onChange={() => setCrop4x4(prev => !prev)}
+                      />
+                      <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${crop4x4 ? 'bg-slate-800 border-slate-800' : 'border-slate-300'}`}>
+                        {crop4x4 && <Check size={14} className="text-white" />}
+                      </div>
+                      <span className={`text-sm font-medium ${crop4x4 ? 'text-slate-800' : 'text-slate-600'}`}>
+                        Crop 4x4 (default)
+                      </span>
+                    </label>
+                    <button
+                      onClick={handleProcess}
+                      disabled={isProcessing}
+                      className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl text-lg font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                      style={{
+                        background: 'linear-gradient(to right, #2563eb, #4f46e5)',
+                        color: '#ffffff',
+                        boxShadow: '0 10px 15px -3px rgba(59, 130, 246, 0.25), 0 4px 6px -4px rgba(59, 130, 246, 0.1)'
+                      }}
+                    >
+                      {isProcessing ? (
+                        <>
+                          <RefreshCw className="animate-spin" size={24} />
+                          {progressMessage} ({progress}%)
+                        </>
+                      ) : (
+                        <>
+                          <Crop size={24} />
+                          Process & Crop Labels
+                        </>
+                      )}
+                    </button>
+                    {isProcessing && (
+                      <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div className="h-full transition-all duration-300" style={{ width: `${progress}%`, background: 'linear-gradient(to right, #2563eb, #4f46e5)' }}></div>
+                      </div>
                     )}
                   </div>
+                )}
 
-                  <div>
-                    <h3 className="text-lg font-extrabold text-slate-900 capitalize">
-                      {plan.name} Plan
-                    </h3>
-                    <p className="text-xs text-slate-400 font-semibold font-mono">
-                      Validity: {plan.duration} {plan.duration === 1 ? "Month" : "Months"}
-                    </p>
-                  </div>
+                {/* Success Area */}
+                {completedStats && (
+                  <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="p-6 rounded-3xl text-white shadow-xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #1e293b, #0f172a)' }}>
+                    <div className="absolute -top-12 -right-12 text-white opacity-10">
+                      <CheckCircle2 size={140} />
+                    </div>
+                    <div className="relative z-10">
+                      <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <CheckCircle2 size={32} className="text-blue-600" />
+                      </div>
+                      <h2 className="text-xl font-bold mb-2">Processing Complete!</h2>
+                      <p className="text-slate-300 text-sm mb-6">Successfully sorted and customized {completedStats.totalLabels} labels.</p>
 
-                  <div className="py-2">
-                    <p className="text-2xl font-extrabold text-slate-900">{formattedPrice}</p>
-                    <p className="text-[10px] font-bold text-slate-400 mt-0.5 uppercase">Inclusive of server fees</p>
-                  </div>
+                      <div className="grid grid-cols-3 gap-2 mb-6">
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Labels</p>
+                          <p className="text-xl font-bold">{completedStats.totalLabels}</p>
+                        </div>
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">High Qty</p>
+                          <p className="text-xl font-bold">{completedStats.higherQtyTotal}</p>
+                        </div>
+                        <div className="rounded-2xl p-3 backdrop-blur-sm border" style={{ backgroundColor: 'rgba(0, 0, 0, 0.1)', borderColor: 'rgba(255, 255, 255, 0.1)' }}>
+                          <p className="text-slate-300 text-[10px] font-bold uppercase mb-1">Dupes</p>
+                          <p className="text-xl font-bold">{completedStats.duplicateCount}</p>
+                        </div>
+                      </div>
 
-                  <hr className="border-slate-100" />
+                      <div className="flex flex-col items-center justify-center gap-3">
+                        <button
+                          onClick={handleDownload}
+                          className="w-full px-6 py-3 bg-white text-blue-600 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2"
+                        >
+                          <Download size={20} />
+                          Download Files
+                        </button>
+                        <button
+                          onClick={resetToIdle}
+                          className="w-full px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-400 rounded-xl font-bold transition-all"
+                        >
+                          Process Another
+                        </button>
+                      </div>
+                    </div>
+                  </m.div>
+                )}
 
-                  {/* Features List */}
-                  <div>
-                    <span className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider py-1.5 mb-1">
-                      Included Features
-                    </span>
-                    <ul className="space-y-2">
-                      {plan.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-center gap-2 text-xs text-slate-600 font-medium">
-                          <Check size={12} className="text-emerald-500 shrink-0" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
 
-                <div className="mt-6 flex flex-col gap-2">
-                  {/*     <button
-                    onClick={() => {
-                      setDownloadingPlanId(plan.id);
-                      setTimeout(() => {
-                        setDownloadingPlanId(null);
-                        toast.success("✅ Free trial download started!");
-                        // Trigger file download using server URL
-                        const el = document.createElement("a");
-                        el.href = "YOUR_SERVER_URL_HERE"; // PASTE YOUR ORIGINAL SERVER URL HERE
-                        el.target = "_blank";
-                        document.body.appendChild(el);
-                        el.click();
-                        document.body.removeChild(el);
-                      }, 1200);
-                    }}
-                    disabled={isDownloading || !plan.is_active}
-                    className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:shadow-md text-white py-3 rounded-xl text-xs font-bold cursor-pointer flex items-center justify-center gap-2 transition-all"
-                  >
-                    {isDownloading ? (
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    ) : "Try For Free"}
-                  </button> */}
 
-                </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
 
-    </div>
+            </div>
+
+            <AdResponsive adSlot="ad-in-content-meesho-process" />
+
+            {/* Info Section (moved to bottom) */}
+            <MeeshoBelowTheFold />
+
+          </div>
+        </div>
+      </LazyMotion>
+    </PageWithAdsLayout>
   );
 }

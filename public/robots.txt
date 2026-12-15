@@ -1,0 +1,29 @@
+# labelprime.in — robots.txt
+# https://www.labelprime.in
+
+User-agent: *
+Allow: /
+
+# Block private/auth pages from indexing (saves crawl budget)
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /api/
+
+# Block search result pages
+Disallow: /search?
+
+# Sitemap location
+Sitemap: https://www.labelprime.in/sitemap.xml
+
+# Googlebot specific directives
+User-agent: Googlebot
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /api/
+
+# AdSense specific directives
+User-agent: Mediapartners-Google
+Allow: /
