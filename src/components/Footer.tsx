@@ -63,6 +63,7 @@ export default function Footer() {
               <li><Link href="/meesho" className="hover:text-white transition-colors">Meesho Crop Tool</Link></li>
               <li><Link href="/flipkart" className="hover:text-white transition-colors">Flipkart Crop Tool</Link></li>
               <li><Link href="/amazon" className="hover:text-white transition-colors">Amazon Crop Tool</Link></li>
+              <li><Link href="/suppliers-pilot" className="hover:text-white transition-colors">Supplier&apos;s Pilot App</Link></li>
             </ul>
           </div>
 
